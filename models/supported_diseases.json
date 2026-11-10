@@ -1,0 +1,312 @@
+{
+  "dataset": "DigiGreen/Crop_Disease_Images",
+  "items": [
+    {
+      "name": "Anthracnose",
+      "unique_image_count": 32,
+      "threshold": 0.5777807831764221,
+      "crops": [
+        "Chilli",
+        "Guava",
+        "Mango",
+        "Papaya"
+      ]
+    },
+    {
+      "name": "Aphids",
+      "unique_image_count": 58,
+      "threshold": 0.5577023029327393,
+      "crops": [
+        "Arhar",
+        "Bean",
+        "Bitter gourd",
+        "Bottle gourd",
+        "Cowpea",
+        "Groundnut",
+        "Mustard",
+        "Potato",
+        "Pumpkin"
+      ]
+    },
+    {
+      "name": "Bacterial Wilt",
+      "unique_image_count": 11,
+      "threshold": 0.41510534286499023,
+      "crops": [
+        "Potato",
+        "Tomato"
+      ]
+    },
+    {
+      "name": "Common Scab",
+      "unique_image_count": 8,
+      "threshold": 0.1,
+      "crops": [
+        "Potato"
+      ]
+    },
+    {
+      "name": "Downy Mildew",
+      "unique_image_count": 11,
+      "threshold": 0.018256114795804024,
+      "crops": [
+        "Bitter gourd",
+        "Cauliflower",
+        "Maize",
+        "Mustard",
+        "Onion"
+      ]
+    },
+    {
+      "name": "Early Blight",
+      "unique_image_count": 16,
+      "threshold": 0.5231560468673706,
+      "crops": [
+        "Potato",
+        "Tomato"
+      ]
+    },
+    {
+      "name": "Fall Armyworm",
+      "unique_image_count": 50,
+      "threshold": 0.9,
+      "crops": [
+        "Maize"
+      ]
+    },
+    {
+      "name": "Healthy",
+      "unique_image_count": 296,
+      "threshold": 0.5668789148330688,
+      "crops": [
+        "Arhar",
+        "Banana",
+        "Bean",
+        "Bitter gourd",
+        "Bottle gourd",
+        "Brinjal",
+        "Cauliflower",
+        "Chickpea",
+        "Chilli",
+        "Citrus",
+        "Cowpea",
+        "Groundnut",
+        "Guava",
+        "Maize",
+        "Mango",
+        "Mustard",
+        "Onion",
+        "Paddy",
+        "Papaya",
+        "Potato",
+        "Pumpkin",
+        "Rice",
+        "Rose",
+        "Tobacco",
+        "Tomato",
+        "Wheat"
+      ]
+    },
+    {
+      "name": "Late Blight",
+      "unique_image_count": 12,
+      "threshold": 0.4372488260269165,
+      "crops": [
+        "Potato",
+        "Tomato"
+      ]
+    },
+    {
+      "name": "Leaf Curl Virus",
+      "unique_image_count": 80,
+      "threshold": 0.89913010597229,
+      "crops": [
+        "Chilli",
+        "Tomato"
+      ]
+    },
+    {
+      "name": "Leaf Miner",
+      "unique_image_count": 19,
+      "threshold": 0.5618254542350769,
+      "crops": [
+        "Bean",
+        "Citrus",
+        "Groundnut",
+        "Tomato"
+      ]
+    },
+    {
+      "name": "Leaf Spot",
+      "unique_image_count": 14,
+      "threshold": 0.8,
+      "crops": [
+        "Groundnut"
+      ]
+    },
+    {
+      "name": "Mango Hopper",
+      "unique_image_count": 10,
+      "threshold": 0.4,
+      "crops": [
+        "Mango"
+      ]
+    },
+    {
+      "name": "Mealybugs",
+      "unique_image_count": 8,
+      "threshold": 0.4610435962677002,
+      "crops": [
+        "Guava",
+        "Mango"
+      ]
+    },
+    {
+      "name": "Mites",
+      "unique_image_count": 47,
+      "threshold": 0.7870624661445618,
+      "crops": [
+        "Bean",
+        "Brinjal",
+        "Chilli"
+      ]
+    },
+    {
+      "name": "Mosaic Virus",
+      "unique_image_count": 24,
+      "threshold": 0.8467568159103394,
+      "crops": [
+        "Bean",
+        "Bottle gourd",
+        "Cowpea",
+        "Pumpkin"
+      ]
+    },
+    {
+      "name": "Nitrogen Deficiency",
+      "unique_image_count": 20,
+      "threshold": 0.5314421653747559,
+      "crops": [
+        "Bean",
+        "Chickpea",
+        "Chilli",
+        "Citrus",
+        "Maize",
+        "Mustard",
+        "Papaya",
+        "Pumpkin",
+        "Tomato",
+        "Wheat"
+      ]
+    },
+    {
+      "name": "Papaya Ring Spot Virus",
+      "unique_image_count": 16,
+      "threshold": 0.6,
+      "crops": [
+        "Papaya"
+      ]
+    },
+    {
+      "name": "Phomopsis Blight",
+      "unique_image_count": 13,
+      "threshold": 0.5916600823402405,
+      "crops": [
+        "Brinjal"
+      ]
+    },
+    {
+      "name": "Potassium Deficiency",
+      "unique_image_count": 10,
+      "threshold": 0.11578348278999329,
+      "crops": [
+        "Brinjal",
+        "Guava",
+        "Mango",
+        "Paddy",
+        "Potato",
+        "Tobacco",
+        "Tomato"
+      ]
+    },
+    {
+      "name": "Powdery Mildew",
+      "unique_image_count": 48,
+      "threshold": 0.7651239037513733,
+      "crops": [
+        "Bean",
+        "Bitter gourd",
+        "Bottle gourd",
+        "Mango",
+        "Papaya",
+        "Pumpkin",
+        "Rose"
+      ]
+    },
+    {
+      "name": "Shoot and Fruit Borer",
+      "unique_image_count": 30,
+      "threshold": 0.7948516607284546,
+      "crops": [
+        "Brinjal"
+      ]
+    },
+    {
+      "name": "Sigatoka Leaf Spot",
+      "unique_image_count": 9,
+      "threshold": 0.4867807626724243,
+      "crops": [
+        "Banana"
+      ]
+    },
+    {
+      "name": "Stem Borer",
+      "unique_image_count": 11,
+      "threshold": 0.8,
+      "crops": [
+        "Maize",
+        "Paddy",
+        "Rice"
+      ]
+    },
+    {
+      "name": "Thrips",
+      "unique_image_count": 65,
+      "threshold": 0.6923250555992126,
+      "crops": [
+        "Chickpea",
+        "Chilli",
+        "Onion",
+        "Rice",
+        "Rose",
+        "Tomato"
+      ]
+    },
+    {
+      "name": "Tobacco Mosaic Virus",
+      "unique_image_count": 12,
+      "threshold": 0.9719635248184204,
+      "crops": [
+        "Tobacco"
+      ]
+    },
+    {
+      "name": "Whiteflies",
+      "unique_image_count": 13,
+      "threshold": 0.7,
+      "crops": [
+        "Bitter gourd",
+        "Tobacco",
+        "Tomato"
+      ]
+    },
+    {
+      "name": "Wilt",
+      "unique_image_count": 16,
+      "threshold": 0.574665367603302,
+      "crops": [
+        "Brinjal"
+      ]
+    }
+  ]
+}

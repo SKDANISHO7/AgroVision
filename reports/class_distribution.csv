@@ -1,0 +1,163 @@
+﻿task,label,unique_image_count,supported_for_training
+crop,Aparajita,1,False
+crop,Arhar,8,True
+crop,Banana,20,True
+crop,Barley,1,False
+crop,Bean,29,True
+crop,Bhindi,3,False
+crop,Bitter gourd,9,True
+crop,Bottle gourd,11,True
+crop,Brinjal,80,True
+crop,Broad bean,1,False
+crop,Cabbage,7,False
+crop,Canola,3,False
+crop,Capsicum,1,False
+crop,Carrot,1,False
+crop,Cauliflower,25,True
+crop,Chickpea,17,True
+crop,Chikoo,1,False
+crop,Chili,1,False
+crop,Chilli,116,True
+crop,Citrus,12,True
+crop,Coriander,3,False
+crop,Cotton,4,False
+crop,Cowpea,8,True
+crop,Crossandra,1,False
+crop,Cucumber,4,False
+crop,Curry leaf,1,False
+crop,Custard apple,1,False
+crop,Fruit trees,1,False
+crop,Garlic,6,False
+crop,Gram,2,False
+crop,Green gram,1,False
+crop,Groundnut,26,True
+crop,Guava,16,True
+crop,Gum,1,False
+crop,Jamun,1,False
+crop,Kidney bean,4,False
+crop,Lemon,4,False
+crop,Lemongrass,1,False
+crop,Maize,74,True
+crop,Mango,63,True
+crop,Marigold,1,False
+crop,Medicinal plants,1,False
+crop,Moong,1,False
+crop,Moringa,2,False
+crop,Mustard,32,True
+crop,Okra,2,False
+crop,Onion,23,True
+crop,Paddy,12,True
+crop,Papaya,42,True
+crop,Pea,3,False
+crop,Pearl millet,1,False
+crop,Peas,5,False
+crop,Pepper,1,False
+crop,Pigeon Pea,2,False
+crop,Pomegranate,2,False
+crop,Potato,96,True
+crop,Pumpkin,14,True
+crop,Radish,2,False
+crop,Rahi,1,False
+crop,Red gram,2,False
+crop,Rice,18,True
+crop,Ridge gourd,6,False
+crop,Rose,8,True
+crop,Sorghum,1,False
+crop,Soybean,2,False
+crop,Spinach,1,False
+crop,Sponge gourd,2,False
+crop,Squash,1,False
+crop,Strawberry,1,False
+crop,Tobacco,21,True
+crop,Tomato,47,True
+crop,Turmeric,2,False
+crop,Watermelon,3,False
+crop,Wheat,38,True
+diagnosis,Alternaria Blight,2,False
+diagnosis,Anthracnose,32,True
+diagnosis,Aphids,58,True
+diagnosis,Armyworm,1,False
+diagnosis,Ascochyta Blight,2,False
+diagnosis,Bacterial Blight,2,False
+diagnosis,Bacterial Canker,4,False
+diagnosis,Bacterial Wilt,11,True
+diagnosis,Banana Aphid,1,False
+diagnosis,Banana Weevil,5,False
+diagnosis,Banded Leaf and Sheath Blight,2,False
+diagnosis,Bark Eating Caterpillar,2,False
+diagnosis,Bean Beetle,1,False
+diagnosis,Black Rot,3,False
+diagnosis,Blast,5,False
+diagnosis,Bollworm,1,False
+diagnosis,Boron Deficiency,6,False
+diagnosis,Botrytis Gray Mold,4,False
+diagnosis,Brown Spot,1,False
+diagnosis,Cabbage Looper,1,False
+diagnosis,Calcium Deficiency,3,False
+diagnosis,Cercospora Leaf Spot,1,False
+diagnosis,Citrus Canker,2,False
+diagnosis,Citrus Psyllid,6,False
+diagnosis,Collar Rot,4,False
+diagnosis,Common Scab,8,True
+diagnosis,Cucumber Beetle,2,False
+diagnosis,Cutworms,6,False
+diagnosis,Diamondback Moth,4,False
+diagnosis,Downy Mildew,11,True
+diagnosis,Dry Root Rot,1,False
+diagnosis,Early Blight,16,True
+diagnosis,Fall Armyworm,50,True
+diagnosis,Fruit Borer,5,False
+diagnosis,Fruit Fly,5,False
+diagnosis,Fusarium Wilt,2,False
+diagnosis,Grain Mold,1,False
+diagnosis,Healthy,296,True
+diagnosis,Jassids,4,False
+diagnosis,Late Blight,12,True
+diagnosis,Leaf Curl Virus,80,True
+diagnosis,Leaf Hopper,1,False
+diagnosis,Leaf Miner,19,True
+diagnosis,Leaf Spot,14,True
+diagnosis,Loose Smut,1,False
+diagnosis,Magnesium Deficiency,1,False
+diagnosis,Mango Hopper,10,True
+diagnosis,Mealybugs,8,True
+diagnosis,Melanose,1,False
+diagnosis,Mites,47,True
+diagnosis,Mosaic Virus,24,True
+diagnosis,Nitrogen Deficiency,20,True
+diagnosis,Onion Maggot,1,False
+diagnosis,Panama Wilt,4,False
+diagnosis,Papaya Mealybug,7,False
+diagnosis,Papaya Ring Spot Virus,16,True
+diagnosis,Phomopsis Blight,13,True
+diagnosis,Phosphorus Deficiency,6,False
+diagnosis,Phytophthora Blight,1,False
+diagnosis,Pod Borer,4,False
+diagnosis,Potassium Deficiency,10,True
+diagnosis,Potato Tuber Moth,1,False
+diagnosis,Powdery Mildew,48,True
+diagnosis,Purple Blotch,3,False
+diagnosis,Red Pumpkin Beetle,2,False
+diagnosis,Rice Bug,3,False
+diagnosis,Root Rot,1,False
+diagnosis,Rust,5,False
+diagnosis,Scab,1,False
+diagnosis,Scale Insects,5,False
+diagnosis,Sheath Blight,2,False
+diagnosis,Shoot and Fruit Borer,30,True
+diagnosis,Sigatoka Leaf Spot,9,True
+diagnosis,Smut,1,False
+diagnosis,Sooty Mold,1,False
+diagnosis,Spider Mites,1,False
+diagnosis,Squash Bug,1,False
+diagnosis,Stem Borer,11,True
+diagnosis,Stemphylium Blight,1,False
+diagnosis,Sterility Mosaic,1,False
+diagnosis,Stripe Rust,1,False
+diagnosis,Thrips,65,True
+diagnosis,Tobacco Caterpillar,1,False
+diagnosis,Tobacco Mosaic Virus,12,True
+diagnosis,Turcicum Leaf Blight,5,False
+diagnosis,White Rust,1,False
+diagnosis,Whiteflies,13,True
+diagnosis,Wilt,16,True

@@ -1,0 +1,399 @@
+{
+  "model_version": "efficientnet_b0-digigreen-v1",
+  "architecture": "efficientnet_b0",
+  "dataset_provenance": {
+    "source": "https://huggingface.co/datasets/DigiGreen/Crop_Disease_Images",
+    "repository": "DigiGreen/Crop_Disease_Images",
+    "revision": "2b18be861bddeb525c83cf2d7e07eb7f649dfed9",
+    "license": "CC-BY-4.0",
+    "attribution": "Digital Green, Crop Disease Expert Annotations (2026)"
+  },
+  "split": {
+    "train": 668,
+    "validation": 143,
+    "test": 144,
+    "unit": "sha256 image content; expert annotations grouped before split",
+    "seed": 42
+  },
+  "supported_crop_count": 26,
+  "supported_diagnosis_count": 28,
+  "selection_criterion": "0.5 validation crop accuracy + 0.5 validation macro disease F1",
+  "architecture_comparison": [
+    {
+      "architecture": "mobilenet_v3_small",
+      "validation_selection_score": 0.27004036921737934,
+      "best_epoch": 6,
+      "validation_history": [
+        {
+          "epoch": 1,
+          "train_loss": 4.1143374157522965,
+          "validation_loss": 3.856981160757425,
+          "crop_accuracy": 0.2,
+          "disease_macro_f1": 0.05122310773905749,
+          "selection_score": 0.12561155386952874,
+          "seconds": 41.31
+        },
+        {
+          "epoch": 2,
+          "train_loss": 3.6165384703767516,
+          "validation_loss": 3.4603219649174832,
+          "crop_accuracy": 0.3230769230769231,
+          "disease_macro_f1": 0.07818912452359442,
+          "selection_score": 0.20063302380025877,
+          "seconds": 36.9
+        },
+        {
+          "epoch": 3,
+          "train_loss": 3.1677407661597887,
+          "validation_loss": 3.183113046459385,
+          "crop_accuracy": 0.3384615384615385,
+          "disease_macro_f1": 0.071949609718333,
+          "selection_score": 0.20520557408993573,
+          "seconds": 40.96
+        },
+        {
+          "epoch": 4,
+          "train_loss": 2.7894833958791403,
+          "validation_loss": 3.032161230807538,
+          "crop_accuracy": 0.35384615384615387,
+          "disease_macro_f1": 0.08121709765362117,
+          "selection_score": 0.21753162574988752,
+          "seconds": 40.83
+        },
+        {
+          "epoch": 5,
+          "train_loss": 2.476630363635674,
+          "validation_loss": 2.918328558648383,
+          "crop_accuracy": 0.36923076923076925,
+          "disease_macro_f1": 0.15746180821072955,
+          "selection_score": 0.2633462887207494,
+          "seconds": 40.49
+        },
+        {
+          "epoch": 6,
+          "train_loss": 2.1655784709724837,
+          "validation_loss": 2.7636377761414,
+          "crop_accuracy": 0.3769230769230769,
+          "disease_macro_f1": 0.1631576615116818,
+          "selection_score": 0.27004036921737934,
+          "seconds": 41.0
+        }
+      ]
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "validation_selection_score": 0.4102662473536295,
+      "best_epoch": 6,
+      "validation_history": [
+        {
+          "epoch": 1,
+          "train_loss": 4.032221104570492,
+          "validation_loss": 3.72018315241887,
+          "crop_accuracy": 0.2230769230769231,
+          "disease_macro_f1": 0.07595617803681066,
+          "selection_score": 0.14951655055686688,
+          "seconds": 87.09
+        },
+        {
+          "epoch": 2,
+          "train_loss": 3.229969030368828,
+          "validation_loss": 3.2921229742623708,
+          "crop_accuracy": 0.35384615384615387,
+          "disease_macro_f1": 0.11421568807954154,
+          "selection_score": 0.2340309209628477,
+          "seconds": 88.89
+        },
+        {
+          "epoch": 3,
+          "train_loss": 2.600624891098388,
+          "validation_loss": 2.8108458769071354,
+          "crop_accuracy": 0.46923076923076923,
+          "disease_macro_f1": 0.13839209132064764,
+          "selection_score": 0.30381143027570845,
+          "seconds": 87.35
+        },
+        {
+          "epoch": 4,
+          "train_loss": 2.077795224989246,
+          "validation_loss": 2.569874410029058,
+          "crop_accuracy": 0.5307692307692308,
+          "disease_macro_f1": 0.16953196970577358,
+          "selection_score": 0.35015060023750216,
+          "seconds": 52.46
+        },
+        {
+          "epoch": 5,
+          "train_loss": 1.5954237705219292,
+          "validation_loss": 2.436968881767113,
+          "crop_accuracy": 0.5230769230769231,
+          "disease_macro_f1": 0.22336847771495189,
+          "selection_score": 0.3732227003959375,
+          "seconds": 54.09
+        },
+        {
+          "epoch": 6,
+          "train_loss": 1.2936863064052102,
+          "validation_loss": 2.2528334772670187,
+          "crop_accuracy": 0.5692307692307692,
+          "disease_macro_f1": 0.25130172547648977,
+          "selection_score": 0.4102662473536295,
+          "seconds": 56.08
+        }
+      ]
+    },
+    {
+      "architecture": "resnet50",
+      "validation_selection_score": 0.35603938389067624,
+      "best_epoch": 6,
+      "validation_history": [
+        {
+          "epoch": 1,
+          "train_loss": 4.063213997972226,
+          "validation_loss": 3.7557322345413526,
+          "crop_accuracy": 0.2230769230769231,
+          "disease_macro_f1": 0.05784805268631467,
+          "selection_score": 0.14046248788161889,
+          "seconds": 101.63
+        },
+        {
+          "epoch": 2,
+          "train_loss": 3.1553170309809153,
+          "validation_loss": 3.0686768118318146,
+          "crop_accuracy": 0.4,
+          "disease_macro_f1": 0.11898809642243595,
+          "selection_score": 0.25949404821121796,
+          "seconds": 103.52
+        },
+        {
+          "epoch": 3,
+          "train_loss": 2.3290875457717988,
+          "validation_loss": 2.8531492256618045,
+          "crop_accuracy": 0.5,
+          "disease_macro_f1": 0.174400076598374,
+          "selection_score": 0.337200038299187,
+          "seconds": 108.24
+        },
+        {
+          "epoch": 4,
+          "train_loss": 1.71034549952981,
+          "validation_loss": 2.6750581764674686,
+          "crop_accuracy": 0.45384615384615384,
+          "disease_macro_f1": 0.2477534269331419,
+          "selection_score": 0.35079979038964787,
+          "seconds": 110.24
+        },
+        {
+          "epoch": 5,
+          "train_loss": 1.4586615748034266,
+          "validation_loss": 2.521518236273652,
+          "crop_accuracy": 0.5,
+          "disease_macro_f1": 0.1987739296517808,
+          "selection_score": 0.3493869648258904,
+          "seconds": 105.84
+        },
+        {
+          "epoch": 6,
+          "train_loss": 1.0518118764112097,
+          "validation_loss": 2.7150851788220707,
+          "crop_accuracy": 0.46923076923076923,
+          "disease_macro_f1": 0.2428479985505832,
+          "selection_score": 0.35603938389067624,
+          "seconds": 184.64
+        }
+      ]
+    }
+  ],
+  "held_out_test_metrics": {
+    "crop": {
+      "accuracy": 0.4621212121212121,
+      "classification_report": {
+        "Arhar": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "Banana": {
+          "precision": 0.6,
+          "recall": 1.0,
+          "f1-score": 0.75,
+          "support": 3.0
+        },
+        "Bean": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1-score": 0.5,
+          "support": 4.0
+        },
+        "Bitter gourd": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "Bottle gourd": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "Brinjal": {
+          "precision": 0.5384615384615384,
+          "recall": 0.5833333333333334,
+          "f1-score": 0.56,
+          "support": 12.0
+        },
+        "Cauliflower": {
+          "precision": 0.75,
+          "recall": 0.75,
+          "f1-score": 0.75,
+          "support": 4.0
+        },
+        "Chickpea": {
+          "precision": 0.42857142857142855,
+          "recall": 1.0,
+          "f1-score": 0.6,
+          "support": 3.0
+        },
+        "Chilli": {
+          "precision": 0.8125,
+          "recall": 0.7647058823529411,
+          "f1-score": 0.7878787878787878,
+          "support": 17.0
+        },
+        "Citrus": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "Cowpea": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 1.0
+        },
+        "Groundnut": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1-score": 0.5,
+          "support": 4.0
+        },
+        "Guava": {
+          "precision": 0.25,
+          "recall": 0.5,
+          "f1-score": 0.3333333333333333,
+          "support": 2.0
+        },
+        "Maize": {
+          "precision": 0.8333333333333334,
+          "recall": 0.45454545454545453,
+          "f1-score": 0.5882352941176471,
+          "support": 11.0
+        },
+        "Mango": {
+          "precision": 0.16666666666666666,
+          "recall": 0.1111111111111111,
+          "f1-score": 0.13333333333333333,
+          "support": 9.0
+        },
+        "Mustard": {
+          "precision": 0.5,
+          "recall": 0.2,
+          "f1-score": 0.2857142857142857,
+          "support": 5.0
+        },
+        "Onion": {
+          "precision": 0.4,
+          "recall": 0.5,
+          "f1-score": 0.4444444444444444,
+          "support": 4.0
+        },
+        "Paddy": {
+          "precision": 0.2,
+          "recall": 0.5,
+          "f1-score": 0.2857142857142857,
+          "support": 2.0
+        },
+        "Papaya": {
+          "precision": 0.3333333333333333,
+          "recall": 0.3333333333333333,
+          "f1-score": 0.3333333333333333,
+          "support": 6.0
+        },
+        "Potato": {
+          "precision": 0.6666666666666666,
+          "recall": 0.42857142857142855,
+          "f1-score": 0.5217391304347826,
+          "support": 14.0
+        },
+        "Pumpkin": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1-score": 0.5,
+          "support": 2.0
+        },
+        "Rice": {
+          "precision": 0.5,
+          "recall": 0.3333333333333333,
+          "f1-score": 0.4,
+          "support": 3.0
+        },
+        "Rose": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "f1-score": 0.4,
+          "support": 2.0
+        },
+        "Tobacco": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1-score": 0.6666666666666666,
+          "support": 3.0
+        },
+        "Tomato": {
+          "precision": 0.25,
+          "recall": 0.14285714285714285,
+          "f1-score": 0.18181818181818182,
+          "support": 7.0
+        },
+        "Wheat": {
+          "precision": 0.5,
+          "recall": 0.3333333333333333,
+          "f1-score": 0.4,
+          "support": 6.0
+        },
+        "accuracy": 0.4621212121212121,
+        "macro avg": {
+          "precision": 0.3870333192448578,
+          "recall": 0.42058170587582355,
+          "f1-score": 0.38162350295342623,
+          "support": 132.0
+        },
+        "weighted avg": {
+          "precision": 0.5058819652569653,
+          "recall": 0.4621212121212121,
+          "f1-score": 0.4640609634279711,
+          "support": 132.0
+        }
+      },
+      "test_sample_count": 132
+    },
+    "disease": {
+      "micro_f1": 0.17702448210922786,
+      "macro_f1": 0.17857845933974087,
+      "micro_precision": 0.12207792207792208,
+      "micro_recall": 0.3219178082191781,
+      "subset_accuracy": 0.013888888888888888,
+      "label_count": 28,
+      "sample_count": 144
+    },
+    "test_split_source": "image_sha256_grouped_random_holdout"
+  },
+  "caveats": [
+    "Evaluation is from a small, source-provided dataset and image-grouped random split.",
+    "Confidence values are sigmoid/softmax model scores, not calibrated probabilities unless validation evidence says otherwise.",
+    "Disease labels are multi-label; merged expert annotations remain multi-label.",
+    "Disease detail text is not used to invent treatment or prevention advice."
+  ]
+}

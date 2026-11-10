@@ -1,0 +1,6 @@
+# Disease acquisition, preprocessing, model training, and inference.
+# The repository's base requirements are installed separately.
+torch>=2.6
+torchvision>=0.21
+huggingface_hub>=0.34,<1.0
+pyarrow>=18

@@ -1,0 +1,1922 @@
+{
+  "dataset": {
+    "source": "https://huggingface.co/datasets/DigiGreen/Crop_Disease_Images",
+    "repository": "DigiGreen/Crop_Disease_Images",
+    "revision": "2b18be861bddeb525c83cf2d7e07eb7f649dfed9",
+    "license": "CC-BY-4.0",
+    "attribution": "Digital Green, Crop Disease Expert Annotations (2026)"
+  },
+  "snapshot_revision": "2b18be861bddeb525c83cf2d7e07eb7f649dfed9",
+  "manifest_rows": 977,
+  "unique_crops": 74,
+  "trained_crop_classes": 26,
+  "insufficient_crop_classes": 48,
+  "unique_disease_labels": 88,
+  "trained_disease_labels": 28,
+  "test_split": {
+    "train": 668,
+    "validation": 143,
+    "test": 144,
+    "unit": "sha256 image content; expert annotations grouped before split",
+    "seed": 42
+  },
+  "evaluation": {
+    "crop": {
+      "accuracy": 0.4621212121212121,
+      "classification_report": {
+        "Arhar": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "Banana": {
+          "precision": 0.6,
+          "recall": 1.0,
+          "f1-score": 0.75,
+          "support": 3.0
+        },
+        "Bean": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1-score": 0.5,
+          "support": 4.0
+        },
+        "Bitter gourd": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "Bottle gourd": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "Brinjal": {
+          "precision": 0.5384615384615384,
+          "recall": 0.5833333333333334,
+          "f1-score": 0.56,
+          "support": 12.0
+        },
+        "Cauliflower": {
+          "precision": 0.75,
+          "recall": 0.75,
+          "f1-score": 0.75,
+          "support": 4.0
+        },
+        "Chickpea": {
+          "precision": 0.42857142857142855,
+          "recall": 1.0,
+          "f1-score": 0.6,
+          "support": 3.0
+        },
+        "Chilli": {
+          "precision": 0.8125,
+          "recall": 0.7647058823529411,
+          "f1-score": 0.7878787878787878,
+          "support": 17.0
+        },
+        "Citrus": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "Cowpea": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 1.0
+        },
+        "Groundnut": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1-score": 0.5,
+          "support": 4.0
+        },
+        "Guava": {
+          "precision": 0.25,
+          "recall": 0.5,
+          "f1-score": 0.3333333333333333,
+          "support": 2.0
+        },
+        "Maize": {
+          "precision": 0.8333333333333334,
+          "recall": 0.45454545454545453,
+          "f1-score": 0.5882352941176471,
+          "support": 11.0
+        },
+        "Mango": {
+          "precision": 0.16666666666666666,
+          "recall": 0.1111111111111111,
+          "f1-score": 0.13333333333333333,
+          "support": 9.0
+        },
+        "Mustard": {
+          "precision": 0.5,
+          "recall": 0.2,
+          "f1-score": 0.2857142857142857,
+          "support": 5.0
+        },
+        "Onion": {
+          "precision": 0.4,
+          "recall": 0.5,
+          "f1-score": 0.4444444444444444,
+          "support": 4.0
+        },
+        "Paddy": {
+          "precision": 0.2,
+          "recall": 0.5,
+          "f1-score": 0.2857142857142857,
+          "support": 2.0
+        },
+        "Papaya": {
+          "precision": 0.3333333333333333,
+          "recall": 0.3333333333333333,
+          "f1-score": 0.3333333333333333,
+          "support": 6.0
+        },
+        "Potato": {
+          "precision": 0.6666666666666666,
+          "recall": 0.42857142857142855,
+          "f1-score": 0.5217391304347826,
+          "support": 14.0
+        },
+        "Pumpkin": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1-score": 0.5,
+          "support": 2.0
+        },
+        "Rice": {
+          "precision": 0.5,
+          "recall": 0.3333333333333333,
+          "f1-score": 0.4,
+          "support": 3.0
+        },
+        "Rose": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "f1-score": 0.4,
+          "support": 2.0
+        },
+        "Tobacco": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1-score": 0.6666666666666666,
+          "support": 3.0
+        },
+        "Tomato": {
+          "precision": 0.25,
+          "recall": 0.14285714285714285,
+          "f1-score": 0.18181818181818182,
+          "support": 7.0
+        },
+        "Wheat": {
+          "precision": 0.5,
+          "recall": 0.3333333333333333,
+          "f1-score": 0.4,
+          "support": 6.0
+        },
+        "accuracy": 0.4621212121212121,
+        "macro avg": {
+          "precision": 0.3870333192448578,
+          "recall": 0.42058170587582355,
+          "f1-score": 0.38162350295342623,
+          "support": 132.0
+        },
+        "weighted avg": {
+          "precision": 0.5058819652569653,
+          "recall": 0.4621212121212121,
+          "f1-score": 0.4640609634279711,
+          "support": 132.0
+        }
+      },
+      "test_sample_count": 132
+    },
+    "disease": {
+      "micro_f1": 0.17702448210922786,
+      "macro_f1": 0.17857845933974087,
+      "micro_precision": 0.12207792207792208,
+      "micro_recall": 0.3219178082191781,
+      "subset_accuracy": 0.013888888888888888,
+      "label_count": 28,
+      "sample_count": 144
+    },
+    "test_split_source": "image_sha256_grouped_random_holdout"
+  },
+  "crop_classes": [
+    {
+      "canonical_name": "Aparajita",
+      "unique_images": 1,
+      "image_annotations": 1,
+      "model_trained": false,
+      "support_status": "insufficient_images",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Aparajita"
+      ]
+    },
+    {
+      "canonical_name": "Arhar",
+      "unique_images": 8,
+      "image_annotations": 8,
+      "model_trained": true,
+      "support_status": "trained",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Arhar"
+      ]
+    },
+    {
+      "canonical_name": "Banana",
+      "unique_images": 20,
+      "image_annotations": 20,
+      "model_trained": true,
+      "support_status": "trained",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Banana"
+      ]
+    },
+    {
+      "canonical_name": "Barley",
+      "unique_images": 1,
+      "image_annotations": 1,
+      "model_trained": false,
+      "support_status": "insufficient_images",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Barley"
+      ]
+    },
+    {
+      "canonical_name": "Bean",
+      "unique_images": 29,
+      "image_annotations": 29,
+      "model_trained": true,
+      "support_status": "trained",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Bean"
+      ]
+    },
+    {
+      "canonical_name": "Bhindi",
+      "unique_images": 3,
+      "image_annotations": 3,
+      "model_trained": false,
+      "support_status": "insufficient_images",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Bhindi"
+      ]
+    },
+    {
+      "canonical_name": "Bitter gourd",
+      "unique_images": 9,
+      "image_annotations": 9,
+      "model_trained": true,
+      "support_status": "trained",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Bitter gourd"
+      ]
+    },
+    {
+      "canonical_name": "Bottle gourd",
+      "unique_images": 11,
+      "image_annotations": 11,
+      "model_trained": true,
+      "support_status": "trained",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Bottle gourd"
+      ]
+    },
+    {
+      "canonical_name": "Brinjal",
+      "unique_images": 80,
+      "image_annotations": 80,
+      "model_trained": true,
+      "support_status": "trained",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Brinjal"
+      ]
+    },
+    {
+      "canonical_name": "Broad bean",
+      "unique_images": 1,
+      "image_annotations": 1,
+      "model_trained": false,
+      "support_status": "insufficient_images",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Broad bean"
+      ]
+    },
+    {
+      "canonical_name": "Cabbage",
+      "unique_images": 7,
+      "image_annotations": 7,
+      "model_trained": false,
+      "support_status": "insufficient_images",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Cabbage"
+      ]
+    },
+    {
+      "canonical_name": "Canola",
+      "unique_images": 3,
+      "image_annotations": 3,
+      "model_trained": false,
+      "support_status": "insufficient_images",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Canola"
+      ]
+    },
+    {
+      "canonical_name": "Capsicum",
+      "unique_images": 1,
+      "image_annotations": 1,
+      "model_trained": false,
+      "support_status": "insufficient_images",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Capsicum"
+      ]
+    },
+    {
+      "canonical_name": "Carrot",
+      "unique_images": 1,
+      "image_annotations": 1,
+      "model_trained": false,
+      "support_status": "insufficient_images",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Carrot"
+      ]
+    },
+    {
+      "canonical_name": "Cauliflower",
+      "unique_images": 25,
+      "image_annotations": 25,
+      "model_trained": true,
+      "support_status": "trained",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Cauliflower"
+      ]
+    },
+    {
+      "canonical_name": "Chickpea",
+      "unique_images": 17,
+      "image_annotations": 17,
+      "model_trained": true,
+      "support_status": "trained",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Chickpea"
+      ]
+    },
+    {
+      "canonical_name": "Chikoo",
+      "unique_images": 1,
+      "image_annotations": 1,
+      "model_trained": false,
+      "support_status": "insufficient_images",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Chikoo"
+      ]
+    },
+    {
+      "canonical_name": "Chili",
+      "unique_images": 1,
+      "image_annotations": 1,
+      "model_trained": false,
+      "support_status": "insufficient_images",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Chili"
+      ]
+    },
+    {
+      "canonical_name": "Chilli",
+      "unique_images": 116,
+      "image_annotations": 116,
+      "model_trained": true,
+      "support_status": "trained",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Chilli"
+      ]
+    },
+    {
+      "canonical_name": "Citrus",
+      "unique_images": 12,
+      "image_annotations": 12,
+      "model_trained": true,
+      "support_status": "trained",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Citrus"
+      ]
+    },
+    {
+      "canonical_name": "Coriander",
+      "unique_images": 3,
+      "image_annotations": 3,
+      "model_trained": false,
+      "support_status": "insufficient_images",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Coriander"
+      ]
+    },
+    {
+      "canonical_name": "Cotton",
+      "unique_images": 4,
+      "image_annotations": 4,
+      "model_trained": false,
+      "support_status": "insufficient_images",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Cotton"
+      ]
+    },
+    {
+      "canonical_name": "Cowpea",
+      "unique_images": 8,
+      "image_annotations": 8,
+      "model_trained": true,
+      "support_status": "trained",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Cowpea"
+      ]
+    },
+    {
+      "canonical_name": "Crossandra",
+      "unique_images": 1,
+      "image_annotations": 1,
+      "model_trained": false,
+      "support_status": "insufficient_images",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Crossandra"
+      ]
+    },
+    {
+      "canonical_name": "Cucumber",
+      "unique_images": 4,
+      "image_annotations": 4,
+      "model_trained": false,
+      "support_status": "insufficient_images",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Cucumber"
+      ]
+    },
+    {
+      "canonical_name": "Curry leaf",
+      "unique_images": 1,
+      "image_annotations": 1,
+      "model_trained": false,
+      "support_status": "insufficient_images",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Curry leaf"
+      ]
+    },
+    {
+      "canonical_name": "Custard apple",
+      "unique_images": 1,
+      "image_annotations": 1,
+      "model_trained": false,
+      "support_status": "insufficient_images",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Custard apple"
+      ]
+    },
+    {
+      "canonical_name": "Fruit trees",
+      "unique_images": 1,
+      "image_annotations": 1,
+      "model_trained": false,
+      "support_status": "insufficient_images",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Fruit trees"
+      ]
+    },
+    {
+      "canonical_name": "Garlic",
+      "unique_images": 6,
+      "image_annotations": 6,
+      "model_trained": false,
+      "support_status": "insufficient_images",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Garlic"
+      ]
+    },
+    {
+      "canonical_name": "Gram",
+      "unique_images": 2,
+      "image_annotations": 2,
+      "model_trained": false,
+      "support_status": "insufficient_images",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Gram"
+      ]
+    },
+    {
+      "canonical_name": "Green gram",
+      "unique_images": 1,
+      "image_annotations": 1,
+      "model_trained": false,
+      "support_status": "insufficient_images",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Green gram"
+      ]
+    },
+    {
+      "canonical_name": "Groundnut",
+      "unique_images": 26,
+      "image_annotations": 26,
+      "model_trained": true,
+      "support_status": "trained",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Groundnut"
+      ]
+    },
+    {
+      "canonical_name": "Guava",
+      "unique_images": 16,
+      "image_annotations": 16,
+      "model_trained": true,
+      "support_status": "trained",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Guava"
+      ]
+    },
+    {
+      "canonical_name": "Gum",
+      "unique_images": 1,
+      "image_annotations": 1,
+      "model_trained": false,
+      "support_status": "insufficient_images",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Gum"
+      ]
+    },
+    {
+      "canonical_name": "Jamun",
+      "unique_images": 1,
+      "image_annotations": 1,
+      "model_trained": false,
+      "support_status": "insufficient_images",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Jamun"
+      ]
+    },
+    {
+      "canonical_name": "Kidney bean",
+      "unique_images": 4,
+      "image_annotations": 4,
+      "model_trained": false,
+      "support_status": "insufficient_images",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Kidney bean"
+      ]
+    },
+    {
+      "canonical_name": "Lemon",
+      "unique_images": 4,
+      "image_annotations": 4,
+      "model_trained": false,
+      "support_status": "insufficient_images",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Lemon"
+      ]
+    },
+    {
+      "canonical_name": "Lemongrass",
+      "unique_images": 1,
+      "image_annotations": 1,
+      "model_trained": false,
+      "support_status": "insufficient_images",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Lemongrass"
+      ]
+    },
+    {
+      "canonical_name": "Maize",
+      "unique_images": 74,
+      "image_annotations": 74,
+      "model_trained": true,
+      "support_status": "trained",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Maize"
+      ]
+    },
+    {
+      "canonical_name": "Mango",
+      "unique_images": 63,
+      "image_annotations": 63,
+      "model_trained": true,
+      "support_status": "trained",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Mango"
+      ]
+    },
+    {
+      "canonical_name": "Marigold",
+      "unique_images": 1,
+      "image_annotations": 1,
+      "model_trained": false,
+      "support_status": "insufficient_images",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Marigold"
+      ]
+    },
+    {
+      "canonical_name": "Medicinal plants",
+      "unique_images": 1,
+      "image_annotations": 1,
+      "model_trained": false,
+      "support_status": "insufficient_images",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Medicinal plants"
+      ]
+    },
+    {
+      "canonical_name": "Moong",
+      "unique_images": 1,
+      "image_annotations": 1,
+      "model_trained": false,
+      "support_status": "insufficient_images",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Moong"
+      ]
+    },
+    {
+      "canonical_name": "Moringa",
+      "unique_images": 2,
+      "image_annotations": 2,
+      "model_trained": false,
+      "support_status": "insufficient_images",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Moringa"
+      ]
+    },
+    {
+      "canonical_name": "Mustard",
+      "unique_images": 32,
+      "image_annotations": 32,
+      "model_trained": true,
+      "support_status": "trained",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Mustard"
+      ]
+    },
+    {
+      "canonical_name": "Okra",
+      "unique_images": 2,
+      "image_annotations": 2,
+      "model_trained": false,
+      "support_status": "insufficient_images",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Okra"
+      ]
+    },
+    {
+      "canonical_name": "Onion",
+      "unique_images": 23,
+      "image_annotations": 23,
+      "model_trained": true,
+      "support_status": "trained",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Onion"
+      ]
+    },
+    {
+      "canonical_name": "Paddy",
+      "unique_images": 12,
+      "image_annotations": 12,
+      "model_trained": true,
+      "support_status": "trained",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Paddy"
+      ]
+    },
+    {
+      "canonical_name": "Papaya",
+      "unique_images": 42,
+      "image_annotations": 42,
+      "model_trained": true,
+      "support_status": "trained",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Papaya"
+      ]
+    },
+    {
+      "canonical_name": "Pea",
+      "unique_images": 3,
+      "image_annotations": 3,
+      "model_trained": false,
+      "support_status": "insufficient_images",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Pea"
+      ]
+    },
+    {
+      "canonical_name": "Pearl millet",
+      "unique_images": 1,
+      "image_annotations": 1,
+      "model_trained": false,
+      "support_status": "insufficient_images",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Pearl millet"
+      ]
+    },
+    {
+      "canonical_name": "Peas",
+      "unique_images": 5,
+      "image_annotations": 5,
+      "model_trained": false,
+      "support_status": "insufficient_images",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Peas"
+      ]
+    },
+    {
+      "canonical_name": "Pepper",
+      "unique_images": 1,
+      "image_annotations": 1,
+      "model_trained": false,
+      "support_status": "insufficient_images",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Pepper"
+      ]
+    },
+    {
+      "canonical_name": "Pigeon Pea",
+      "unique_images": 2,
+      "image_annotations": 2,
+      "model_trained": false,
+      "support_status": "insufficient_images",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Pigeon Pea"
+      ]
+    },
+    {
+      "canonical_name": "Pomegranate",
+      "unique_images": 2,
+      "image_annotations": 2,
+      "model_trained": false,
+      "support_status": "insufficient_images",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Pomegranate"
+      ]
+    },
+    {
+      "canonical_name": "Potato",
+      "unique_images": 96,
+      "image_annotations": 96,
+      "model_trained": true,
+      "support_status": "trained",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Potato"
+      ]
+    },
+    {
+      "canonical_name": "Pumpkin",
+      "unique_images": 14,
+      "image_annotations": 14,
+      "model_trained": true,
+      "support_status": "trained",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Pumpkin"
+      ]
+    },
+    {
+      "canonical_name": "Radish",
+      "unique_images": 2,
+      "image_annotations": 2,
+      "model_trained": false,
+      "support_status": "insufficient_images",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Radish"
+      ]
+    },
+    {
+      "canonical_name": "Rahi",
+      "unique_images": 1,
+      "image_annotations": 1,
+      "model_trained": false,
+      "support_status": "insufficient_images",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Rahi"
+      ]
+    },
+    {
+      "canonical_name": "Red gram",
+      "unique_images": 2,
+      "image_annotations": 2,
+      "model_trained": false,
+      "support_status": "insufficient_images",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Red gram"
+      ]
+    },
+    {
+      "canonical_name": "Rice",
+      "unique_images": 18,
+      "image_annotations": 18,
+      "model_trained": true,
+      "support_status": "trained",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Rice"
+      ]
+    },
+    {
+      "canonical_name": "Ridge gourd",
+      "unique_images": 6,
+      "image_annotations": 6,
+      "model_trained": false,
+      "support_status": "insufficient_images",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Ridge gourd"
+      ]
+    },
+    {
+      "canonical_name": "Rose",
+      "unique_images": 8,
+      "image_annotations": 8,
+      "model_trained": true,
+      "support_status": "trained",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Rose"
+      ]
+    },
+    {
+      "canonical_name": "Sorghum",
+      "unique_images": 1,
+      "image_annotations": 1,
+      "model_trained": false,
+      "support_status": "insufficient_images",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Sorghum"
+      ]
+    },
+    {
+      "canonical_name": "Soybean",
+      "unique_images": 2,
+      "image_annotations": 2,
+      "model_trained": false,
+      "support_status": "insufficient_images",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Soybean"
+      ]
+    },
+    {
+      "canonical_name": "Spinach",
+      "unique_images": 1,
+      "image_annotations": 1,
+      "model_trained": false,
+      "support_status": "insufficient_images",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Spinach"
+      ]
+    },
+    {
+      "canonical_name": "Sponge gourd",
+      "unique_images": 2,
+      "image_annotations": 2,
+      "model_trained": false,
+      "support_status": "insufficient_images",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Sponge gourd"
+      ]
+    },
+    {
+      "canonical_name": "Squash",
+      "unique_images": 1,
+      "image_annotations": 1,
+      "model_trained": false,
+      "support_status": "insufficient_images",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Squash"
+      ]
+    },
+    {
+      "canonical_name": "Strawberry",
+      "unique_images": 1,
+      "image_annotations": 1,
+      "model_trained": false,
+      "support_status": "insufficient_images",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Strawberry"
+      ]
+    },
+    {
+      "canonical_name": "Tobacco",
+      "unique_images": 21,
+      "image_annotations": 21,
+      "model_trained": true,
+      "support_status": "trained",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Tobacco"
+      ]
+    },
+    {
+      "canonical_name": "Tomato",
+      "unique_images": 47,
+      "image_annotations": 47,
+      "model_trained": true,
+      "support_status": "trained",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Tomato"
+      ]
+    },
+    {
+      "canonical_name": "Turmeric",
+      "unique_images": 2,
+      "image_annotations": 2,
+      "model_trained": false,
+      "support_status": "insufficient_images",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Turmeric"
+      ]
+    },
+    {
+      "canonical_name": "Watermelon",
+      "unique_images": 3,
+      "image_annotations": 3,
+      "model_trained": false,
+      "support_status": "insufficient_images",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Watermelon"
+      ]
+    },
+    {
+      "canonical_name": "Wheat",
+      "unique_images": 38,
+      "image_annotations": 38,
+      "model_trained": true,
+      "support_status": "trained",
+      "minimum_training_images": 8,
+      "raw_names": [
+        "Wheat"
+      ]
+    }
+  ],
+  "disease_labels": [
+    {
+      "label": "Alternaria Blight",
+      "unique_images": 2,
+      "model_trained": false,
+      "crop_distribution": {
+        "Mustard": 2
+      }
+    },
+    {
+      "label": "Anthracnose",
+      "unique_images": 32,
+      "model_trained": true,
+      "crop_distribution": {
+        "Chilli": 8,
+        "Guava": 2,
+        "Mango": 18,
+        "Papaya": 4
+      }
+    },
+    {
+      "label": "Aphids",
+      "unique_images": 58,
+      "model_trained": true,
+      "crop_distribution": {
+        "": 2,
+        "Arhar": 1,
+        "Bean": 2,
+        "Bitter gourd": 1,
+        "Bottle gourd": 2,
+        "Canola": 1,
+        "Cotton": 1,
+        "Cowpea": 1,
+        "Groundnut": 3,
+        "Jamun": 1,
+        "Kidney bean": 2,
+        "Moringa": 1,
+        "Mustard": 5,
+        "Potato": 30,
+        "Pumpkin": 2,
+        "Ridge gourd": 1,
+        "Soybean": 1,
+        "Spinach": 1
+      }
+    },
+    {
+      "label": "Armyworm",
+      "unique_images": 1,
+      "model_trained": false,
+      "crop_distribution": {
+        "Wheat": 1
+      }
+    },
+    {
+      "label": "Ascochyta Blight",
+      "unique_images": 2,
+      "model_trained": false,
+      "crop_distribution": {
+        "Chickpea": 2
+      }
+    },
+    {
+      "label": "Bacterial Blight",
+      "unique_images": 2,
+      "model_trained": false,
+      "crop_distribution": {
+        "Bean": 1,
+        "Soybean": 1
+      }
+    },
+    {
+      "label": "Bacterial Canker",
+      "unique_images": 4,
+      "model_trained": false,
+      "crop_distribution": {
+        "Mango": 4
+      }
+    },
+    {
+      "label": "Bacterial Wilt",
+      "unique_images": 11,
+      "model_trained": true,
+      "crop_distribution": {
+        "Potato": 9,
+        "Tomato": 2
+      }
+    },
+    {
+      "label": "Banana Aphid",
+      "unique_images": 1,
+      "model_trained": false,
+      "crop_distribution": {
+        "Banana": 1
+      }
+    },
+    {
+      "label": "Banana Weevil",
+      "unique_images": 5,
+      "model_trained": false,
+      "crop_distribution": {
+        "Banana": 5
+      }
+    },
+    {
+      "label": "Banded Leaf and Sheath Blight",
+      "unique_images": 2,
+      "model_trained": false,
+      "crop_distribution": {
+        "Maize": 2
+      }
+    },
+    {
+      "label": "Bark Eating Caterpillar",
+      "unique_images": 2,
+      "model_trained": false,
+      "crop_distribution": {
+        "Guava": 2
+      }
+    },
+    {
+      "label": "Bean Beetle",
+      "unique_images": 1,
+      "model_trained": false,
+      "crop_distribution": {
+        "Bean": 1
+      }
+    },
+    {
+      "label": "Black Rot",
+      "unique_images": 3,
+      "model_trained": false,
+      "crop_distribution": {
+        "Cauliflower": 3
+      }
+    },
+    {
+      "label": "Blast",
+      "unique_images": 5,
+      "model_trained": false,
+      "crop_distribution": {
+        "Paddy": 3,
+        "Rice": 2
+      }
+    },
+    {
+      "label": "Bollworm",
+      "unique_images": 1,
+      "model_trained": false,
+      "crop_distribution": {
+        "Cotton": 1
+      }
+    },
+    {
+      "label": "Boron Deficiency",
+      "unique_images": 6,
+      "model_trained": false,
+      "crop_distribution": {
+        "Cauliflower": 3,
+        "Mango": 2,
+        "Pigeon Pea": 1
+      }
+    },
+    {
+      "label": "Botrytis Gray Mold",
+      "unique_images": 4,
+      "model_trained": false,
+      "crop_distribution": {
+        "": 1,
+        "Chickpea": 3
+      }
+    },
+    {
+      "label": "Brown Spot",
+      "unique_images": 1,
+      "model_trained": false,
+      "crop_distribution": {
+        "Rice": 1
+      }
+    },
+    {
+      "label": "Cabbage Looper",
+      "unique_images": 1,
+      "model_trained": false,
+      "crop_distribution": {
+        "Cabbage": 1
+      }
+    },
+    {
+      "label": "Calcium Deficiency",
+      "unique_images": 3,
+      "model_trained": false,
+      "crop_distribution": {
+        "Banana": 1,
+        "Potato": 2
+      }
+    },
+    {
+      "label": "Cercospora Leaf Spot",
+      "unique_images": 1,
+      "model_trained": false,
+      "crop_distribution": {
+        "Moong": 1
+      }
+    },
+    {
+      "label": "Citrus Canker",
+      "unique_images": 2,
+      "model_trained": false,
+      "crop_distribution": {
+        "Citrus": 2
+      }
+    },
+    {
+      "label": "Citrus Psyllid",
+      "unique_images": 6,
+      "model_trained": false,
+      "crop_distribution": {
+        "Citrus": 5,
+        "Lemon": 1
+      }
+    },
+    {
+      "label": "Collar Rot",
+      "unique_images": 4,
+      "model_trained": false,
+      "crop_distribution": {
+        "Groundnut": 4
+      }
+    },
+    {
+      "label": "Common Scab",
+      "unique_images": 8,
+      "model_trained": true,
+      "crop_distribution": {
+        "Potato": 8
+      }
+    },
+    {
+      "label": "Cucumber Beetle",
+      "unique_images": 2,
+      "model_trained": false,
+      "crop_distribution": {
+        "Pumpkin": 2
+      }
+    },
+    {
+      "label": "Cutworms",
+      "unique_images": 6,
+      "model_trained": false,
+      "crop_distribution": {
+        "": 1,
+        "Chikoo": 1,
+        "Kidney bean": 1,
+        "Potato": 3
+      }
+    },
+    {
+      "label": "Diamondback Moth",
+      "unique_images": 4,
+      "model_trained": false,
+      "crop_distribution": {
+        "": 1,
+        "Cabbage": 3
+      }
+    },
+    {
+      "label": "Downy Mildew",
+      "unique_images": 11,
+      "model_trained": true,
+      "crop_distribution": {
+        "Bitter gourd": 1,
+        "Cabbage": 1,
+        "Cauliflower": 2,
+        "Cucumber": 1,
+        "Maize": 2,
+        "Mustard": 1,
+        "Onion": 2,
+        "Ridge gourd": 1
+      }
+    },
+    {
+      "label": "Dry Root Rot",
+      "unique_images": 1,
+      "model_trained": false,
+      "crop_distribution": {
+        "Chickpea": 1
+      }
+    },
+    {
+      "label": "Early Blight",
+      "unique_images": 16,
+      "model_trained": true,
+      "crop_distribution": {
+        "Potato": 12,
+        "Tomato": 4
+      }
+    },
+    {
+      "label": "Fall Armyworm",
+      "unique_images": 50,
+      "model_trained": true,
+      "crop_distribution": {
+        "Maize": 50
+      }
+    },
+    {
+      "label": "Fruit Borer",
+      "unique_images": 5,
+      "model_trained": false,
+      "crop_distribution": {
+        "Tomato": 5
+      }
+    },
+    {
+      "label": "Fruit Fly",
+      "unique_images": 5,
+      "model_trained": false,
+      "crop_distribution": {
+        "Bottle gourd": 1,
+        "Guava": 3,
+        "Papaya": 1
+      }
+    },
+    {
+      "label": "Fusarium Wilt",
+      "unique_images": 2,
+      "model_trained": false,
+      "crop_distribution": {
+        "Chickpea": 2
+      }
+    },
+    {
+      "label": "Grain Mold",
+      "unique_images": 1,
+      "model_trained": false,
+      "crop_distribution": {
+        "Sorghum": 1
+      }
+    },
+    {
+      "label": "Healthy",
+      "unique_images": 296,
+      "model_trained": true,
+      "crop_distribution": {
+        "": 4,
+        "Aparajita": 1,
+        "Arhar": 5,
+        "Banana": 5,
+        "Bean": 3,
+        "Bhindi": 1,
+        "Bitter gourd": 5,
+        "Bottle gourd": 6,
+        "Brinjal": 9,
+        "Broad bean": 1,
+        "Cabbage": 1,
+        "Canola": 2,
+        "Capsicum": 1,
+        "Carrot": 1,
+        "Cauliflower": 17,
+        "Chickpea": 8,
+        "Chilli": 6,
+        "Citrus": 1,
+        "Coriander": 2,
+        "Cowpea": 5,
+        "Crossandra": 1,
+        "Cucumber": 1,
+        "Fruit trees": 1,
+        "Garlic": 4,
+        "Green gram": 1,
+        "Groundnut": 5,
+        "Guava": 5,
+        "Gum": 1,
+        "Kidney bean": 1,
+        "Lemon": 1,
+        "Lemongrass": 1,
+        "Maize": 11,
+        "Mango": 14,
+        "Marigold": 1,
+        "Moringa": 1,
+        "Mustard": 23,
+        "Onion": 11,
+        "Paddy": 7,
+        "Papaya": 13,
+        "Pearl millet": 1,
+        "Peas": 5,
+        "Pepper": 1,
+        "Pomegranate": 1,
+        "Potato": 27,
+        "Pumpkin": 2,
+        "Radish": 2,
+        "Rahi": 1,
+        "Red gram": 1,
+        "Rice": 10,
+        "Rose": 4,
+        "Soybean": 1,
+        "Strawberry": 1,
+        "Tobacco": 6,
+        "Tomato": 11,
+        "Turmeric": 1,
+        "Watermelon": 1,
+        "Wheat": 33
+      }
+    },
+    {
+      "label": "Jassids",
+      "unique_images": 4,
+      "model_trained": false,
+      "crop_distribution": {
+        "": 1,
+        "Bhindi": 1,
+        "Cotton": 2
+      }
+    },
+    {
+      "label": "Late Blight",
+      "unique_images": 12,
+      "model_trained": true,
+      "crop_distribution": {
+        "": 1,
+        "Potato": 8,
+        "Tomato": 3
+      }
+    },
+    {
+      "label": "Leaf Curl Virus",
+      "unique_images": 80,
+      "model_trained": true,
+      "crop_distribution": {
+        "": 1,
+        "Chilli": 62,
+        "Tomato": 17
+      }
+    },
+    {
+      "label": "Leaf Hopper",
+      "unique_images": 1,
+      "model_trained": false,
+      "crop_distribution": {
+        "": 1
+      }
+    },
+    {
+      "label": "Leaf Miner",
+      "unique_images": 19,
+      "model_trained": true,
+      "crop_distribution": {
+        "Bean": 1,
+        "Citrus": 4,
+        "Groundnut": 6,
+        "Lemon": 2,
+        "Tomato": 6
+      }
+    },
+    {
+      "label": "Leaf Spot",
+      "unique_images": 14,
+      "model_trained": true,
+      "crop_distribution": {
+        "": 1,
+        "Groundnut": 12,
+        "Jamun": 1
+      }
+    },
+    {
+      "label": "Loose Smut",
+      "unique_images": 1,
+      "model_trained": false,
+      "crop_distribution": {
+        "Wheat": 1
+      }
+    },
+    {
+      "label": "Magnesium Deficiency",
+      "unique_images": 1,
+      "model_trained": false,
+      "crop_distribution": {
+        "Potato": 1
+      }
+    },
+    {
+      "label": "Mango Hopper",
+      "unique_images": 10,
+      "model_trained": true,
+      "crop_distribution": {
+        "Mango": 10
+      }
+    },
+    {
+      "label": "Mealybugs",
+      "unique_images": 8,
+      "model_trained": true,
+      "crop_distribution": {
+        "Guava": 1,
+        "Mango": 7
+      }
+    },
+    {
+      "label": "Melanose",
+      "unique_images": 1,
+      "model_trained": false,
+      "crop_distribution": {
+        "Lemon": 1
+      }
+    },
+    {
+      "label": "Mites",
+      "unique_images": 47,
+      "model_trained": true,
+      "crop_distribution": {
+        "Bean": 1,
+        "Brinjal": 27,
+        "Chilli": 19
+      }
+    },
+    {
+      "label": "Mosaic Virus",
+      "unique_images": 24,
+      "model_trained": true,
+      "crop_distribution": {
+        "": 2,
+        "Bean": 11,
+        "Bottle gourd": 2,
+        "Chili": 1,
+        "Cowpea": 2,
+        "Cucumber": 1,
+        "Pumpkin": 2,
+        "Ridge gourd": 1,
+        "Watermelon": 2
+      }
+    },
+    {
+      "label": "Nitrogen Deficiency",
+      "unique_images": 20,
+      "model_trained": true,
+      "crop_distribution": {
+        "": 1,
+        "Bean": 1,
+        "Cabbage": 2,
+        "Chickpea": 1,
+        "Chilli": 4,
+        "Citrus": 1,
+        "Maize": 3,
+        "Mustard": 1,
+        "Papaya": 1,
+        "Pumpkin": 1,
+        "Tomato": 2,
+        "Watermelon": 1,
+        "Wheat": 1
+      }
+    },
+    {
+      "label": "Onion Maggot",
+      "unique_images": 1,
+      "model_trained": false,
+      "crop_distribution": {
+        "Onion": 1
+      }
+    },
+    {
+      "label": "Panama Wilt",
+      "unique_images": 4,
+      "model_trained": false,
+      "crop_distribution": {
+        "Banana": 4
+      }
+    },
+    {
+      "label": "Papaya Mealybug",
+      "unique_images": 7,
+      "model_trained": false,
+      "crop_distribution": {
+        "Papaya": 7
+      }
+    },
+    {
+      "label": "Papaya Ring Spot Virus",
+      "unique_images": 16,
+      "model_trained": true,
+      "crop_distribution": {
+        "Papaya": 16
+      }
+    },
+    {
+      "label": "Phomopsis Blight",
+      "unique_images": 13,
+      "model_trained": true,
+      "crop_distribution": {
+        "Brinjal": 13
+      }
+    },
+    {
+      "label": "Phosphorus Deficiency",
+      "unique_images": 6,
+      "model_trained": false,
+      "crop_distribution": {
+        "Guava": 2,
+        "Maize": 1,
+        "Potato": 2,
+        "Wheat": 1
+      }
+    },
+    {
+      "label": "Phytophthora Blight",
+      "unique_images": 1,
+      "model_trained": false,
+      "crop_distribution": {
+        "Pigeon Pea": 1
+      }
+    },
+    {
+      "label": "Pod Borer",
+      "unique_images": 4,
+      "model_trained": false,
+      "crop_distribution": {
+        "Arhar": 1,
+        "Bean": 2,
+        "Pigeon Pea": 1
+      }
+    },
+    {
+      "label": "Potassium Deficiency",
+      "unique_images": 10,
+      "model_trained": true,
+      "crop_distribution": {
+        "Brinjal": 1,
+        "Guava": 1,
+        "Mango": 2,
+        "Medicinal plants": 1,
+        "Paddy": 1,
+        "Potato": 2,
+        "Tobacco": 1,
+        "Tomato": 1
+      }
+    },
+    {
+      "label": "Potato Tuber Moth",
+      "unique_images": 1,
+      "model_trained": false,
+      "crop_distribution": {
+        "Potato": 1
+      }
+    },
+    {
+      "label": "Powdery Mildew",
+      "unique_images": 48,
+      "model_trained": true,
+      "crop_distribution": {
+        "": 1,
+        "Bean": 7,
+        "Bitter gourd": 2,
+        "Bottle gourd": 1,
+        "Coriander": 1,
+        "Cucumber": 1,
+        "Custard apple": 1,
+        "Gram": 1,
+        "Mango": 13,
+        "Okra": 1,
+        "Papaya": 3,
+        "Pea": 2,
+        "Pumpkin": 7,
+        "Red gram": 1,
+        "Ridge gourd": 2,
+        "Rose": 1,
+        "Sponge gourd": 2,
+        "Squash": 1
+      }
+    },
+    {
+      "label": "Purple Blotch",
+      "unique_images": 3,
+      "model_trained": false,
+      "crop_distribution": {
+        "Onion": 3
+      }
+    },
+    {
+      "label": "Red Pumpkin Beetle",
+      "unique_images": 2,
+      "model_trained": false,
+      "crop_distribution": {
+        "": 1,
+        "Ridge gourd": 1
+      }
+    },
+    {
+      "label": "Rice Bug",
+      "unique_images": 3,
+      "model_trained": false,
+      "crop_distribution": {
+        "Rice": 3
+      }
+    },
+    {
+      "label": "Root Rot",
+      "unique_images": 1,
+      "model_trained": false,
+      "crop_distribution": {
+        "Bean": 1
+      }
+    },
+    {
+      "label": "Rust",
+      "unique_images": 5,
+      "model_trained": false,
+      "crop_distribution": {
+        "Guava": 4,
+        "Pea": 1
+      }
+    },
+    {
+      "label": "Scab",
+      "unique_images": 1,
+      "model_trained": false,
+      "crop_distribution": {
+        "Lemon": 1
+      }
+    },
+    {
+      "label": "Scale Insects",
+      "unique_images": 5,
+      "model_trained": false,
+      "crop_distribution": {
+        "Citrus": 1,
+        "Curry leaf": 1,
+        "Gram": 1,
+        "Pomegranate": 1,
+        "Turmeric": 1
+      }
+    },
+    {
+      "label": "Sheath Blight",
+      "unique_images": 2,
+      "model_trained": false,
+      "crop_distribution": {
+        "Rice": 2
+      }
+    },
+    {
+      "label": "Shoot and Fruit Borer",
+      "unique_images": 30,
+      "model_trained": true,
+      "crop_distribution": {
+        "": 1,
+        "Bhindi": 1,
+        "Brinjal": 28
+      }
+    },
+    {
+      "label": "Sigatoka Leaf Spot",
+      "unique_images": 9,
+      "model_trained": true,
+      "crop_distribution": {
+        "Banana": 9
+      }
+    },
+    {
+      "label": "Smut",
+      "unique_images": 1,
+      "model_trained": false,
+      "crop_distribution": {
+        "Barley": 1
+      }
+    },
+    {
+      "label": "Sooty Mold",
+      "unique_images": 1,
+      "model_trained": false,
+      "crop_distribution": {
+        "Curry leaf": 1
+      }
+    },
+    {
+      "label": "Spider Mites",
+      "unique_images": 1,
+      "model_trained": false,
+      "crop_distribution": {
+        "Rose": 1
+      }
+    },
+    {
+      "label": "Squash Bug",
+      "unique_images": 1,
+      "model_trained": false,
+      "crop_distribution": {
+        "Cucumber": 1
+      }
+    },
+    {
+      "label": "Stem Borer",
+      "unique_images": 11,
+      "model_trained": true,
+      "crop_distribution": {
+        "Maize": 7,
+        "Paddy": 2,
+        "Rice": 1,
+        "Sorghum": 1
+      }
+    },
+    {
+      "label": "Stemphylium Blight",
+      "unique_images": 1,
+      "model_trained": false,
+      "crop_distribution": {
+        "Onion": 1
+      }
+    },
+    {
+      "label": "Sterility Mosaic",
+      "unique_images": 1,
+      "model_trained": false,
+      "crop_distribution": {
+        "Arhar": 1
+      }
+    },
+    {
+      "label": "Stripe Rust",
+      "unique_images": 1,
+      "model_trained": false,
+      "crop_distribution": {
+        "Wheat": 1
+      }
+    },
+    {
+      "label": "Thrips",
+      "unique_images": 65,
+      "model_trained": true,
+      "crop_distribution": {
+        "": 2,
+        "Chickpea": 1,
+        "Chilli": 45,
+        "Garlic": 2,
+        "Okra": 1,
+        "Onion": 7,
+        "Rice": 2,
+        "Rose": 3,
+        "Tomato": 2
+      }
+    },
+    {
+      "label": "Tobacco Caterpillar",
+      "unique_images": 1,
+      "model_trained": false,
+      "crop_distribution": {
+        "Tobacco": 1
+      }
+    },
+    {
+      "label": "Tobacco Mosaic Virus",
+      "unique_images": 12,
+      "model_trained": true,
+      "crop_distribution": {
+        "Tobacco": 12
+      }
+    },
+    {
+      "label": "Turcicum Leaf Blight",
+      "unique_images": 5,
+      "model_trained": false,
+      "crop_distribution": {
+        "Maize": 5
+      }
+    },
+    {
+      "label": "White Rust",
+      "unique_images": 1,
+      "model_trained": false,
+      "crop_distribution": {
+        "Mustard": 1
+      }
+    },
+    {
+      "label": "Whiteflies",
+      "unique_images": 13,
+      "model_trained": true,
+      "crop_distribution": {
+        "": 2,
+        "Bitter gourd": 1,
+        "Chili": 1,
+        "Tobacco": 4,
+        "Tomato": 5
+      }
+    },
+    {
+      "label": "Wilt",
+      "unique_images": 16,
+      "model_trained": true,
+      "crop_distribution": {
+        "Brinjal": 16
+      }
+    }
+  ],
+  "notes": [
+    "Image counts use cleaned image SHA-256 IDs, not annotation-row counts.",
+    "Training eligibility threshold in current checkpoint: at least 8 unique images.",
+    "All other labels are explicitly marked insufficient_images; no prediction support is claimed."
+  ]
+}

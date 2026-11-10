@@ -1,0 +1,24 @@
+{
+  "label": "after",
+  "measured_at_utc": "2026-11-10T13:43:59.753694+00:00",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.4",
+  "model_version": "efficientnet_b0-digigreen-v1",
+  "architecture": "efficientnet_b0",
+  "device": "cpu",
+  "image_size": 160,
+  "test_image_count": 8,
+  "model_startup_load_ms": 3337.34,
+  "benchmark_definition": "uncached in-process validation, image-quality check, preprocessing and model inference; held-out DigiGreen photos; not calibrated diagnosis accuracy",
+  "cache_bypassed": true,
+  "measurements": [
+    {
+      "torch_threads": 4,
+      "requests": 16,
+      "median_ms": 56.68,
+      "p95_ms": 68.27,
+      "mean_ms": 56.3,
+      "emitted_diagnoses": 2
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+# Optional dependency for scripts/export_plantvillage.py
+datasets>=3.3

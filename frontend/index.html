@@ -1,0 +1,1859 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>AgroVision | Farm intelligence</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            color-scheme: light;
+            --forest: #103b2b;
+            --forest-2: #174f37;
+            --green: #26734b;
+            --emerald: #45a96b;
+            --mint: #eaf5ed;
+            --lime: #c9ea79;
+            --ink: #17271e;
+            --muted: #748278;
+            --line: #e5ece5;
+            --paper: #f4f7f2;
+            --white: #fff;
+            --sun: #e5a447;
+            --shadow: 0 12px 34px #173b2310;
+            --shadow-strong: 0 20px 48px #173b2318;
+            --radius: 18px
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font: 14px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+            color: var(--ink);
+            background: radial-gradient(ellipse at 89% -8%, #e4f1dc 0, transparent 31%), linear-gradient(180deg, #f8faf6 0, var(--paper) 55%);
+            -webkit-font-smoothing: antialiased
+        }
+
+        button,
+        input,
+        select {
+            font: inherit
+        }
+
+        button {
+            touch-action: manipulation
+        }
+
+        a {
+            color: var(--green)
+        }
+
+        .shell {
+            display: grid;
+            grid-template-columns: 264px minmax(0, 1fr);
+            min-height: 100vh
+        }
+
+        .side {
+            position: sticky;
+            top: 0;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            min-height: 620px;
+            padding: 25px 17px 17px;
+            background: linear-gradient(180deg, #103b2b 0%, #0c3225 100%);
+            color: #e9f4eb;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #ffffff36 transparent
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 1px 11px 28px;
+            font-size: 20px;
+            font-weight: 820;
+            letter-spacing: -.6px
+        }
+
+        .brand-mark {
+            display: grid;
+            place-items: center;
+            width: 39px;
+            height: 39px;
+            border: 1px solid #c9ea7930;
+            border-radius: 13px;
+            background: linear-gradient(145deg, #4b9a5a, #b9d966);
+            color: #103b2b;
+            box-shadow: 0 7px 18px #071f182e
+        }
+
+        .brand-mark svg {
+            width: 22px;
+            height: 22px
+        }
+
+        .brand small {
+            display: block;
+            margin-top: 1px;
+            color: #9fc2a7;
+            font-size: 8px;
+            font-weight: 750;
+            letter-spacing: 1.4px
+        }
+
+        .nav {
+            display: grid;
+            gap: 3px
+        }
+
+        .nav-group {
+            display: grid;
+            gap: 3px;
+            margin: 0 0 17px
+        }
+
+        .nav-label {
+            padding: 0 12px 7px;
+            color: #779b82;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            text-transform: uppercase
+        }
+
+        .nav button {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            width: 100%;
+            min-height: 41px;
+            padding: 9px 11px;
+            border: 1px solid transparent;
+            border-radius: 11px;
+            background: transparent;
+            color: #b6ccbb;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 620;
+            cursor: pointer;
+            transition: background .18s ease, color .18s ease, border-color .18s ease, transform .18s ease
+        }
+
+        .nav button svg {
+            width: 17px;
+            height: 17px;
+            flex: none;
+            opacity: .78
+        }
+
+        .nav button:hover {
+            background: #ffffff0d;
+            color: #fff;
+            transform: translateX(2px)
+        }
+
+        .nav button.active {
+            border-color: #d4ef9a24;
+            background: linear-gradient(100deg, #d1ec8a22, #ffffff09);
+            color: #fff;
+            box-shadow: inset 3px 0 #c9ea79
+        }
+
+        .nav button.active svg {
+            color: var(--lime);
+            opacity: 1
+        }
+
+        .side-foot {
+            margin-top: auto;
+            padding: 14px 11px 3px;
+            border-top: 1px solid #ffffff17;
+            color: #a6c1ad;
+            font-size: 10px
+        }
+
+        .side-foot strong {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: #e1eee3;
+            font-size: 11px;
+            font-weight: 700
+        }
+
+        .side-foot strong:before {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #75d99b;
+            box-shadow: 0 0 0 4px #75d99b20;
+            content: ""
+        }
+
+        .side-foot p {
+            margin: 8px 0 0;
+            color: #87a792;
+            line-height: 1.5
+        }
+
+        .main {
+            min-width: 0
+        }
+
+        .top {
+            position: sticky;
+            z-index: 20;
+            top: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+            padding: 0 clamp(20px, 3vw, 46px);
+            border-bottom: 1px solid #e7ede6;
+            background: #ffffffdb;
+            backdrop-filter: blur(18px)
+        }
+
+        .top-title {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 13px;
+            font-weight: 760;
+            letter-spacing: -.2px
+        }
+
+        .crumb {
+            color: #9aa69d;
+            font-size: 13px;
+            font-weight: 450
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        .workspace-name {
+            color: var(--muted);
+            font-size: 11px
+        }
+
+        .avatar {
+            display: grid;
+            place-items: center;
+            width: 34px;
+            height: 34px;
+            border: 1px solid #dce9df;
+            border-radius: 12px;
+            background: linear-gradient(145deg, #e8f5e9, #d4ebce);
+            color: var(--forest);
+            font-size: 11px;
+            font-weight: 850
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 11px;
+            border: 1px solid #dfebdf;
+            border-radius: 999px;
+            background: #f1f8ef;
+            color: #386c45;
+            font-size: 10px;
+            font-weight: 760;
+            white-space: nowrap
+        }
+
+        .status:before {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #3db975;
+            box-shadow: 0 0 0 3px #3db97520;
+            content: ""
+        }
+
+        .status.offline {
+            border-color: #f0d9d4;
+            background: #fff5f2;
+            color: #9c4639
+        }
+
+        .status.offline:before {
+            background: #d97866;
+            box-shadow: 0 0 0 3px #d9786620
+        }
+
+        .menu-toggle {
+            display: none;
+            place-items: center;
+            width: 38px;
+            height: 38px;
+            border: 1px solid var(--line);
+            border-radius: 11px;
+            background: #fff;
+            color: var(--forest);
+            cursor: pointer
+        }
+
+        .menu-toggle svg {
+            width: 19px;
+            height: 19px
+        }
+
+        .content {
+            width: min(100%, 1600px);
+            min-height: calc(100vh - 72px);
+            margin: 0 auto;
+            padding: 34px clamp(20px, 3vw, 46px) 64px
+        }
+
+        .heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 18px;
+            margin: 3px 0 23px
+        }
+
+        .heading h1 {
+            margin: 0 0 5px;
+            color: var(--forest);
+            font-size: clamp(27px, 3vw, 36px);
+            font-weight: 790;
+            line-height: 1.14;
+            letter-spacing: -1.25px
+        }
+
+        .heading p {
+            max-width: 760px;
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        .heading .badge {
+            flex: none;
+            margin-top: 5px
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 11px;
+            border: 1px solid #dcebdd;
+            border-radius: 999px;
+            background: #f0f8ed;
+            color: #427649;
+            font-size: 10px;
+            font-weight: 760
+        }
+
+        .badge:before {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #48ac66;
+            content: ""
+        }
+
+        .grid {
+            display: grid;
+            gap: 17px
+        }
+
+        .stats {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            margin-bottom: 18px
+        }
+
+        .cols {
+            grid-template-columns: minmax(0, 1.3fr) minmax(300px, .9fr);
+            margin-bottom: 18px
+        }
+
+        .card {
+            min-width: 0;
+            padding: 21px;
+            border: 1px solid #e6ece5;
+            border-radius: var(--radius);
+            background: #fff;
+            box-shadow: var(--shadow);
+            transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            border-color: #d7e5d8;
+            box-shadow: var(--shadow-strong)
+        }
+
+        .card h3 {
+            margin: 0 0 15px;
+            color: var(--forest);
+            font-size: 13px;
+            font-weight: 760;
+            letter-spacing: -.15px
+        }
+
+        .stats .card {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            padding: 20px 20px 18px
+        }
+
+        .stats .card:before {
+            position: absolute;
+            z-index: -1;
+            top: -35px;
+            right: -26px;
+            width: 105px;
+            height: 105px;
+            border: 1px solid #ecf3e7;
+            border-radius: 50%;
+            background: radial-gradient(circle, #edf5e6 0, #f5f9f0 58%, transparent 60%);
+            content: ""
+        }
+
+        .stats .label {
+            color: #718075;
+            font-size: 11px;
+            font-weight: 650
+        }
+
+        .metric {
+            margin: 9px 0 2px;
+            color: var(--forest);
+            font-size: clamp(25px, 2.6vw, 32px);
+            font-weight: 790;
+            line-height: 1.12;
+            letter-spacing: -1px;
+            font-variant-numeric: tabular-nums
+        }
+
+        .hint {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 9px;
+            color: #63806b;
+            font-size: 10px
+        }
+
+        .hint:before {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #6ab47b;
+            content: ""
+        }
+
+        .chart {
+            position: relative;
+            height: 265px
+        }
+
+        .table-wrap {
+            max-width: 100%;
+            overflow: auto;
+            border: 1px solid #e9eee8;
+            border-radius: 12px;
+            scrollbar-color: #c4d5c7 transparent;
+            scrollbar-width: thin
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px
+        }
+
+        th,
+        td {
+            padding: 11px 12px;
+            border-bottom: 1px solid #edf1ec;
+            text-align: left;
+            white-space: nowrap
+        }
+
+        th {
+            position: sticky;
+            top: 0;
+            background: #f8faf7;
+            color: #78857b;
+            font-size: 9px;
+            font-weight: 770;
+            letter-spacing: .45px;
+            text-transform: uppercase
+        }
+
+        tbody tr:last-child td {
+            border-bottom: 0
+        }
+
+        tbody tr:hover {
+            background: #f8fbf7
+        }
+
+        .field label {
+            display: block;
+            margin: 0 0 6px;
+            color: #617166;
+            font-size: 10px;
+            font-weight: 730;
+            letter-spacing: .25px
+        }
+
+        .field input,
+        .field select,
+        .field textarea {
+            width: 100%;
+            min-height: 43px;
+            padding: 10px 12px;
+            border: 1px solid #dfe7df;
+            border-radius: 11px;
+            background: #fff;
+            color: var(--ink);
+            font-size: 12px;
+            outline: none;
+            transition: border-color .18s ease, box-shadow .18s ease, background .18s ease
+        }
+
+        .field input:hover,
+        .field select:hover,
+        .field textarea:hover {
+            border-color: #c8d9ca
+        }
+
+        .field input:focus,
+        .field select:focus,
+        .field textarea:focus {
+            border-color: #55a96e;
+            box-shadow: 0 0 0 4px #55a96e19
+        }
+
+        .field input:disabled,
+        .field select:disabled,
+        .field textarea:disabled {
+            background: #f4f6f3;
+            color: #98a39a;
+            cursor: not-allowed
+        }
+
+        .form {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            align-items: start;
+            gap: 15px;
+            padding: 23px
+        }
+
+        .form .btn {
+            justify-self: start
+        }
+
+        .row {
+            display: flex;
+            align-items: end;
+            flex-wrap: wrap;
+            gap: 12px
+        }
+
+        .row .field {
+            min-width: 180px;
+            flex: 1
+        }
+
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            min-height: 42px;
+            padding: 10px 16px;
+            border: 1px solid #1f7048;
+            border-radius: 11px;
+            background: linear-gradient(120deg, #1c6842, #3a9b5e);
+            box-shadow: 0 7px 16px #24714b22;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 760;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform .18s ease, box-shadow .18s ease, filter .18s ease, opacity .18s ease
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 11px 22px #24714b30;
+            filter: saturate(1.08)
+        }
+
+        .btn:active {
+            transform: translateY(0)
+        }
+
+        .btn:disabled {
+            opacity: .65;
+            cursor: wait;
+            transform: none
+        }
+
+        .btn.secondary {
+            border-color: #e0e9df;
+            background: #f6faf5;
+            box-shadow: none;
+            color: var(--forest)
+        }
+
+        .btn.secondary:hover {
+            background: #edf6ed;
+            box-shadow: 0 7px 16px #173b2310
+        }
+
+        .result {
+            grid-column: 1/-1;
+            margin-top: 2px;
+            padding: 17px;
+            border: 1px solid #deecdf;
+            border-radius: 13px;
+            background: linear-gradient(145deg, #f4faf2, #fff);
+            color: var(--forest);
+            overflow: auto
+        }
+
+        .result pre {
+            max-width: 100%;
+            overflow: auto;
+            white-space: pre-wrap;
+            font: 11px/1.6 ui-monospace, SFMono-Regular, Consolas, monospace
+        }
+
+        .result.hidden {
+            display: none
+        }
+
+        .notice {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            margin: 0 0 17px;
+            padding: 13px 15px;
+            border: 1px solid #f1e5c7;
+            border-radius: 13px;
+            background: #fffaf0;
+            color: #776438;
+            font-size: 11px
+        }
+
+        .notice:before {
+            flex: none;
+            display: grid;
+            place-items: center;
+            width: 19px;
+            height: 19px;
+            border-radius: 7px;
+            background: #f5e9c9;
+            color: #8a7135;
+            font-size: 11px;
+            font-weight: 850;
+            content: "i"
+        }
+
+        .notice.map-info {
+            border-color: #dcebdd;
+            background: #f1f8ee;
+            color: #49674d
+        }
+
+        .notice.map-info:before {
+            background: #dfefda;
+            color: #43744b
+        }
+
+        .hidden {
+            display: none
+        }
+
+        .error {
+            color: #a64b3d
+        }
+
+        .muted,
+        .label {
+            color: var(--muted)
+        }
+
+        .hero {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 206px;
+            margin-bottom: 19px;
+            padding: 29px 32px;
+            border: 1px solid #2c714b;
+            border-radius: 22px;
+            background: radial-gradient(ellipse at 82% 45%, #9dcc6336 0, transparent 26%), radial-gradient(ellipse at 100% 0, #55a96b35 0, transparent 35%), linear-gradient(115deg, #103b2b 0%, #15543a 57%, #26734b 100%);
+            box-shadow: 0 22px 45px #113b2929;
+            color: #fff
+        }
+
+        .hero:after {
+            position: absolute;
+            z-index: -1;
+            right: 7%;
+            bottom: -115px;
+            width: 305px;
+            height: 305px;
+            border: 1px solid #d5ec9632;
+            border-radius: 50%;
+            box-shadow: 0 0 0 27px #d5ec9610, 0 0 0 55px #d5ec9608;
+            content: ""
+        }
+
+        .hero-copy {
+            max-width: 720px
+        }
+
+        .hero .eyebrow {
+            margin-bottom: 10px;
+            color: #c9ea79;
+            font-size: 9px;
+            font-weight: 850;
+            letter-spacing: 1.7px;
+            text-transform: uppercase
+        }
+
+        .hero h2 {
+            max-width: 720px;
+            margin: 0 0 11px;
+            font-size: clamp(25px, 3.3vw, 39px);
+            font-weight: 760;
+            line-height: 1.08;
+            letter-spacing: -1.5px
+        }
+
+        .hero p {
+            max-width: 700px;
+            margin: 0;
+            color: #d8eadd;
+            font-size: 12px
+        }
+
+        .hero-mark {
+            display: grid;
+            place-items: center;
+            flex: none;
+            width: 94px;
+            height: 94px;
+            margin: 0 35px 0 24px;
+            border: 1px solid #ffffff2a;
+            border-radius: 28px;
+            background: #ffffff10;
+            color: #d4ed9b;
+            transform: rotate(-7deg)
+        }
+
+        .hero-mark svg {
+            width: 48px;
+            height: 48px
+        }
+
+        .stats .hint {
+            position: relative;
+            z-index: 1
+        }
+
+        .explorer {
+            padding: 24px;
+            background: linear-gradient(145deg, #fff, #f8fbf6)
+        }
+
+        .explorer .row {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            align-items: end;
+            gap: 14px
+        }
+
+        .explorer .row .field {
+            min-width: 0
+        }
+
+        .explorer .row>.btn {
+            justify-self: start
+        }
+
+        .explorer-summary {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 11px;
+            margin: 19px 0
+        }
+
+        .explorer-summary>div {
+            padding: 15px;
+            border: 1px solid #e6ece5;
+            border-radius: 13px;
+            background: #fff
+        }
+
+        .explorer-summary .label {
+            font-size: 10px
+        }
+
+        .explorer-summary b {
+            display: block;
+            margin: 5px 0 2px;
+            color: var(--forest);
+            font-size: 18px;
+            letter-spacing: -.4px
+        }
+
+        .explorer-summary .muted {
+            font-size: 10px
+        }
+
+        .page-enter {
+            animation: pageIn .28s ease both
+        }
+
+        @keyframes pageIn {
+            from {
+                opacity: 0;
+                transform: translateY(7px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .sidebar-overlay {
+            display: none
+        }
+
+        .menu-toggle:focus-visible,
+        .nav button:focus-visible,
+        .btn:focus-visible {
+            outline: 3px solid #a8d96a;
+            outline-offset: 3px
+        }
+
+        *:focus-visible {
+            scroll-margin: 20px
+        }
+
+        @media(max-width:1160px) {
+            .shell {
+                grid-template-columns: 236px minmax(0, 1fr)
+            }
+
+            .content {
+                padding-right: 25px;
+                padding-left: 25px
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+
+            .cols {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .explorer .row {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+        }
+
+        @media(max-width:850px) {
+            .shell {
+                display: block
+            }
+
+            .side {
+                position: fixed;
+                z-index: 60;
+                inset: 0 auto 0 0;
+                width: min(300px, 86vw);
+                height: 100dvh;
+                min-height: 0;
+                padding: 20px 16px;
+                box-shadow: 18px 0 50px #071f1850;
+                transform: translateX(-105%);
+                transition: transform .25s ease
+            }
+
+            .side.open {
+                transform: translateX(0)
+            }
+
+            .sidebar-overlay.open {
+                position: fixed;
+                z-index: 55;
+                inset: 0;
+                display: block;
+                background: #0b2119a1;
+                backdrop-filter: blur(2px)
+            }
+
+            .menu-toggle {
+                display: grid
+            }
+
+            .top {
+                height: 64px;
+                padding: 0 18px
+            }
+
+            .top-left {
+                display: flex;
+                align-items: center;
+                gap: 12px
+            }
+
+            .content {
+                min-height: calc(100vh - 64px);
+                padding: 26px 20px 48px
+            }
+
+            .side-foot {
+                margin-top: auto
+            }
+
+            .workspace-name {
+                display: none
+            }
+        }
+
+        @media(max-width:640px) {
+            .top {
+                height: 59px;
+                padding: 0 13px
+            }
+
+            .top-title {
+                font-size: 12px
+            }
+
+            .crumb {
+                font-size: 11px
+            }
+
+            .profile {
+                gap: 8px
+            }
+
+            .profile .status {
+                max-width: 150px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                padding: 6px 8px;
+                font-size: 9px
+            }
+
+            .avatar {
+                width: 31px;
+                height: 31px
+            }
+
+            .content {
+                padding: 22px 14px 38px
+            }
+
+            .heading {
+                display: block;
+                margin-bottom: 18px
+            }
+
+            .heading h1 {
+                font-size: 29px
+            }
+
+            .heading .badge {
+                margin-top: 12px
+            }
+
+            .hero {
+                min-height: 0;
+                padding: 24px 21px;
+                border-radius: 18px
+            }
+
+            .hero-mark {
+                width: 59px;
+                height: 59px;
+                margin: 0 0 0 12px;
+                border-radius: 19px
+            }
+
+            .hero-mark svg {
+                width: 32px;
+                height: 32px
+            }
+
+            .hero:after {
+                right: -90px;
+                bottom: -175px
+            }
+
+            .stats {
+                gap: 11px
+            }
+
+            .stats .card {
+                padding: 16px
+            }
+
+            .stats .metric {
+                font-size: 25px
+            }
+
+            .cols {
+                grid-template-columns: 1fr;
+                gap: 12px
+            }
+
+            .card {
+                padding: 17px;
+                border-radius: 16px
+            }
+
+            .chart {
+                height: 230px
+            }
+
+            .form {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+                padding: 17px
+            }
+
+            .row {
+                align-items: stretch
+            }
+
+            .row .field {
+                min-width: min(100%, 180px)
+            }
+
+            .explorer {
+                padding: 17px
+            }
+
+            .explorer .row,
+            .explorer-summary {
+                grid-template-columns: 1fr
+            }
+
+            .explorer-summary {
+                gap: 8px
+            }
+
+            .explorer-summary>div {
+                padding: 12px
+            }
+
+            .explorer .row>.btn {
+                width: 100%
+            }
+
+            .notice {
+                font-size: 10px
+            }
+
+            .table-wrap {
+                max-height: 65vh
+            }
+        }
+
+        @media(max-width:400px) {
+            .stats {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .stats .card {
+                padding: 14px
+            }
+
+            .stats .label {
+                font-size: 10px
+            }
+
+            .stats .metric {
+                font-size: 23px
+            }
+
+            .form {
+                grid-template-columns: 1fr
+            }
+
+            .hero-mark {
+                display: none
+            }
+
+            .profile .status {
+                max-width: 122px
+            }
+
+            .row .field {
+                min-width: 100%
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important
+            }
+        }
+
+        .sidebar-collapse {
+            display: grid;
+            place-items: center;
+            flex: none;
+            width: 28px;
+            height: 28px;
+            margin-left: auto;
+            border: 1px solid #ffffff1f;
+            border-radius: 8px;
+            background: #ffffff0a;
+            color: #b5cdb9;
+            cursor: pointer;
+            transition: background .18s, color .18s
+        }
+
+        .sidebar-collapse:hover {
+            background: #ffffff18;
+            color: #fff
+        }
+
+        .sidebar-collapse svg {
+            width: 15px;
+            height: 15px
+        }
+
+        .shell.nav-collapsed {
+            grid-template-columns: 78px minmax(0, 1fr)
+        }
+
+        .nav-collapsed .side {
+            padding-right: 10px;
+            padding-left: 10px
+        }
+
+        .nav-collapsed .brand {
+            justify-content: center;
+            padding-right: 0;
+            padding-left: 0
+        }
+
+        .nav-collapsed .brand-copy,
+        .nav-collapsed .nav-label,
+        .nav-collapsed .nav button span,
+        .nav-collapsed .side-foot {
+            display: none
+        }
+
+        .nav-collapsed .nav button {
+            justify-content: center;
+            padding: 10px 0
+        }
+
+        .nav-collapsed .nav button svg {
+            width: 19px;
+            height: 19px
+        }
+
+        .nav-collapsed .sidebar-collapse svg {
+            transform: rotate(180deg)
+        }
+
+        .nav-collapsed .sidebar-collapse {
+            position: absolute;
+            right: 8px;
+            top: 34px
+        }
+
+        .nav-collapsed .brand-mark {
+            width: 38px;
+            height: 38px
+        }
+
+        .nav-collapsed .brand {
+            padding-bottom: 25px
+        }
+
+        .nav-collapsed .nav-group {
+            margin-bottom: 14px
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px
+        }
+
+        .toolbar-refresh {
+            min-height: 36px;
+            padding: 7px 11px;
+            white-space: nowrap
+        }
+
+        .global-search {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            width: min(280px, 25vw);
+            height: 36px;
+            padding: 0 9px;
+            border: 1px solid #e6ebe5;
+            border-radius: 10px;
+            background: #f8faf7;
+            color: #87938a;
+            transition: border-color .18s, box-shadow .18s
+        }
+
+        .global-search:focus-within {
+            border-color: #a6c9a7;
+            box-shadow: 0 0 0 3px #5a9a6418
+        }
+
+        .global-search svg {
+            width: 15px;
+            height: 15px;
+            flex: none
+        }
+
+        .global-search input {
+            width: 100%;
+            min-width: 0;
+            border: 0;
+            outline: 0;
+            background: transparent;
+            color: var(--ink);
+            font-size: 10px
+        }
+
+        .global-search input::placeholder {
+            color: #98a39a
+        }
+
+        .global-search kbd {
+            flex: none;
+            padding: 2px 5px;
+            border: 1px solid #e3e9e2;
+            border-radius: 5px;
+            background: #fff;
+            color: #849087;
+            font: 9px ui-monospace, monospace
+        }
+
+        .connection-error {
+            max-width: 600px;
+            margin: 10vh auto;
+            padding: 34px;
+            border: 1px solid #f0ded8;
+            border-radius: 18px;
+            background: #fff;
+            box-shadow: var(--shadow)
+        }
+
+        .connection-error .eyebrow {
+            color: #aa624f;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.4px
+        }
+
+        .connection-error h1 {
+            color: var(--forest);
+            font-size: 26px;
+            letter-spacing: -.8px
+        }
+
+        .connection-error p {
+            color: var(--muted);
+            font-size: 12px
+        }
+
+        .connection-error code {
+            padding: 3px 5px;
+            border-radius: 5px;
+            background: #f3f6f1
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 9px;
+            margin-top: 20px
+        }
+
+        .hero-actions .btn {
+            min-height: 39px;
+            padding: 8px 13px;
+            border-color: #ffffff30;
+            background: #ffffff16;
+            box-shadow: none;
+            font-size: 10px
+        }
+
+        .hero-actions .btn:hover {
+            background: #ffffff27;
+            box-shadow: 0 7px 16px #061d152a
+        }
+
+        .hero-actions .btn.primary {
+            border-color: #c8e885;
+            background: #c8e885;
+            color: #173d2b
+        }
+
+        .stats {
+            grid-template-columns: repeat(5, minmax(0, 1fr))
+        }
+
+        .stats .metric {
+            font-size: clamp(22px, 2vw, 28px)
+        }
+
+        .chart-card-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 11px
+        }
+
+        .chart-card-head h3 {
+            margin-bottom: 4px
+        }
+
+        .chart-card-head p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 10px
+        }
+
+        .chart-unit {
+            padding: 5px 8px;
+            border: 1px solid #e7eee5;
+            border-radius: 8px;
+            background: #f8faf6;
+            color: #6d7d71;
+            font-size: 9px;
+            font-weight: 700
+        }
+
+        .data-note {
+            margin-top: 8px;
+            color: #8a968c;
+            font-size: 9px
+        }
+
+        .module-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin: 2px 0 15px
+        }
+
+        .module-toolbar .muted {
+            font-size: 10px
+        }
+
+        .card-stack {
+            display: grid;
+            gap: 14px
+        }
+
+        .result-title {
+            margin: 0 0 12px;
+            color: var(--forest);
+            font-size: 14px
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px
+        }
+
+        .result-grid>div {
+            padding: 12px;
+            border: 1px solid #e1ebe0;
+            border-radius: 11px;
+            background: #fff
+        }
+
+        .result-grid span {
+            display: block;
+            color: var(--muted);
+            font-size: 9px
+        }
+
+        .result-grid b {
+            display: block;
+            margin-top: 4px;
+            color: var(--forest);
+            font-size: 16px;
+            font-variant-numeric: tabular-nums
+        }
+
+        .dropzone {
+            display: grid;
+            place-items: center;
+            min-height: 188px;
+            margin: 13px 0;
+            padding: 24px;
+            border: 1px dashed #b7cbb8;
+            border-radius: 15px;
+            background: #f8fbf6;
+            text-align: center;
+            transition: background .18s, border-color .18s
+        }
+
+        .dropzone.dragover {
+            border-color: #37895a;
+            background: #edf7eb
+        }
+
+        .dropzone input {
+            max-width: 100%;
+            margin-top: 12px;
+            font-size: 10px
+        }
+
+        .dropzone strong {
+            color: var(--forest);
+            font-size: 12px
+        }
+
+        .dropzone p {
+            margin: 5px 0;
+            color: var(--muted);
+            font-size: 10px
+        }
+
+        .image-preview {
+            max-width: min(100%, 300px);
+            max-height: 240px;
+            margin: 14px auto;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            object-fit: contain
+        }
+
+        .empty-state {
+            padding: 24px;
+            border: 1px dashed #dce6dc;
+            border-radius: 13px;
+            background: #fafcf9;
+            color: var(--muted);
+            font-size: 11px;
+            text-align: center
+        }
+
+        .empty-state strong {
+            display: block;
+            margin-bottom: 4px;
+            color: var(--forest);
+            font-size: 12px
+        }
+
+        .busy {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .busy:before {
+            width: 12px;
+            height: 12px;
+            border: 2px solid #ffffff80;
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin .7s linear infinite;
+            content: ""
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        @media(max-width:1160px) {
+            .stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+        }
+
+        @media(min-width:1161px) {
+            .stats {
+                grid-template-columns: repeat(5, minmax(0, 1fr))
+            }
+        }
+
+        @media(max-width:850px) {
+            .sidebar-collapse {
+                display: none
+            }
+
+            .shell.nav-collapsed {
+                display: block
+            }
+
+            .top-actions {
+                gap: 10px
+            }
+
+            .global-search {
+                width: min(220px, 30vw)
+            }
+        }
+
+        @media(max-width:640px) {
+            .global-search {
+                display: none
+            }
+
+            .toolbar-refresh {
+                width: 36px;
+                padding: 7px;
+                font-size: 0
+            }
+
+            .toolbar-refresh span {
+                font-size: 16px
+            }
+
+            .top-actions {
+                gap: 8px
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+
+            .result-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+        }
+
+        @media(max-width:400px) {
+            .result-grid {
+                grid-template-columns: 1fr
+            }
+        }
+
+        @media print {
+
+            .side,
+            .top,
+            .notice,
+            .btn {
+                display: none !important
+            }
+
+            .shell {
+                display: block
+            }
+
+            .content {
+                max-width: none;
+                padding: 0
+            }
+
+            .card {
+                box-shadow: none;
+                break-inside: avoid
+            }
+
+            .hero {
+                print-color-adjust: exact
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="shell">
+        <aside class="side" id="sidebar">
+            <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M19.5 4.5c-7.8.1-12.1 2.3-13.7 6.8-1 2.8.7 5.6 3.4 5.6 4.8 0 8.9-5.2 10.3-12.4Z"
+                            stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M4 20c2.2-4.3 5.8-7.4 10.5-9.6" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" />
+                    </svg></span><span class="brand-copy">AgroVision<small>FARM INTELLIGENCE</small></span><button
+                    class="sidebar-collapse" id="sidebarCollapse" type="button" aria-label="Collapse navigation"
+                    title="Collapse navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m14 6-6 6 6 6" />
+                        <path d="M20 5v14" />
+                    </svg></button></div>
+            <nav class="nav" id="nav"></nav>
+            <div class="side-foot"><strong>Decision workspace</strong>
+                <p>Built for connected agricultural insights across India.</p>
+            </div>
+        </aside>
+        <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+        <main class="main">
+            <header class="top">
+                <div class="top-left"><button class="menu-toggle" id="menuToggle" aria-label="Open navigation"
+                        aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                            <path d="M4 7h16M4 12h16M4 17h16" />
+                        </svg></button>
+                    <div class="top-title">AgroVision <span class="crumb">/ <span id="crumb">Overview</span></span>
+                    </div>
+                </div>
+                <div class="top-actions"><label class="global-search"><svg viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <circle cx="10.8" cy="10.8" r="6.8" />
+                            <path d="m16 16 4.3 4.3" />
+                        </svg><input id="moduleSearch" type="search" placeholder="Find a workspace"
+                            aria-label="Find a workspace"><kbd>Ctrl K</kbd></label>
+                    <button type="button" class="btn toolbar-refresh" id="refreshData"
+                        aria-label="Refresh this page's data" title="Refresh this page's data"><span
+                            aria-hidden="true">↻</span> Refresh data</button>
+                    <div class="profile"><span class="status">Connecting…</span><span class="workspace-name">India
+                            workspace</span><span class="avatar" aria-label="AgroVision workspace">AV</span></div>
+                </div>
+            </header>
+            <section class="content" id="page"></section>
+        </main>
+    </div>
+    <script>
+        const pageGroups = [{ label: 'Workspace', pages: ['Overview', 'India Agriculture Explorer', 'India Crop Map'] }, { label: 'Decision support', pages: ['Crop Recommendation', 'Yield Prediction', 'Smart Irrigation', 'Disease Detection'] }, { label: 'Field intelligence', pages: ['Weather & Climate', 'Fertilizer Advisory', 'Pest Management', 'Crop Growth Monitor'] }, { label: 'Business', pages: ['Market Analysis', 'Farm Profit Calculator', 'Reports'] }, { label: 'Platform', pages: ['Settings'] }];
+        const pages = pageGroups.flatMap(g => g.pages);
+        function pageFromHash() { try { const value = decodeURIComponent(location.hash.slice(1)).trim(); return pages.find(p => p.toLocaleLowerCase() === value.toLocaleLowerCase()) || 'Overview' } catch { return 'Overview' } }
+        let current = pageFromHash(), dash = null, states = [], crops = [], regions = [], initTask = null, restoreSequence = 0, diseaseStatusCache = null, diseaseStatusExpires = 0, diseaseCatalogCache = null, diseaseSearchTimer = null;
+        // Keep the UI usable when opened through VS Code Live Server (commonly port 5500).
+        const API_ORIGIN = location.port === '5500' || location.protocol === 'file:' ? 'http://127.0.0.1:8000' : location.origin;
+        const API_BASE = API_ORIGIN + '/api';
+        const INDIA_MAP_URL = API_ORIGIN + '/static/india_crop_map.html';
+        const api = async (path, opts = {}) => { const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 20000); try { const r = await fetch(API_BASE + path, { ...opts, signal: opts.signal || controller.signal }); let j; try { j = await r.json() } catch { throw Error('The service returned an unreadable response.') } if (!r.ok) { const d = j.detail, message = Array.isArray(d) ? d.map(x => `${Array.isArray(x.loc) ? x.loc.at(-1) + ': ' : ''}${x.msg || 'Invalid value'}`).join('; ') : typeof d === 'string' ? d : `Request failed (${r.status})`; throw Error(message) } return j } catch (e) { if (e.name === 'AbortError') throw Error('The request took too long. Check that AgroVision is running, then try again.'); if (e instanceof TypeError) throw Error('AgroVision could not reach the API. Check the local server connection.'); throw e } finally { clearTimeout(timer) } };
+        const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const iconPaths = { Overview: '<path d="M3.5 12 12 4.5l8.5 7.5M5.5 10.5v9h5v-5h3v5h5v-9"/>', 'India Agriculture Explorer': '<circle cx="10.5" cy="10" r="6.5"/><path d="M8 20h8m-4-10 2.8-3"/>', 'India Crop Map': '<path d="M3.5 6.5 9 4l6 2.5L20.5 4v13.5L15 20l-6-2.5-5.5 2.5zM9 4v13.5m6-11v13.5"/>', 'Crop Recommendation': '<path d="M19.5 4.5c-7 .2-11.5 2.2-13 6.5-1.1 3 .7 5.8 3.5 5.8 4.2 0 8-4.8 9.5-12.3ZM4 20c2-4.3 5.5-7.3 10-9.5"/>', 'Yield Prediction': '<path d="M4 19V5m0 14h16M7 15l4-4 3 2 5-6"/><path d="M16 7h3v3"/>', 'Smart Irrigation': '<path d="M12 3.5c-3.2 4.1-6 7-6 10.1a6 6 0 0 0 12 0c0-3.1-2.8-6-6-10.1Z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/>', 'Disease Detection': '<path d="M12 3.5 19 6v5.5c0 4.3-2.6 7.3-7 9-4.4-1.7-7-4.7-7-9V6z"/><path d="m9 12 2 2 4-4"/>', 'Weather & Climate': '<path d="M7 17h10a3.5 3.5 0 0 0 .4-7A5.5 5.5 0 0 0 7 8.5 4.3 4.3 0 0 0 7 17Z"/><path d="M9 20v1m6-1v1"/>', 'Fertilizer Advisory': '<path d="M12 20V9m0 5c-4.5 0-7-2.3-7-6.5 4.7 0 7 2.2 7 6.5Zm0-2c0-4 2.3-6.5 7-6.5 0 4.3-2.5 6.5-7 6.5Z"/>', 'Pest Management': '<path d="M12 8v9m-3-6H6m12 0h-3M8 7 6 5m10 2 2-2M8 17l-2 2m10-2 2 2"/><ellipse cx="12" cy="13" rx="4" ry="6"/><path d="M10 5h4"/>', 'Crop Growth Monitor': '<path d="M12 20V9m0 5c-4.5 0-7-2.3-7-6.5 4.7 0 7 2.2 7 6.5Zm0-2c0-4 2.3-6.5 7-6.5 0 4.3-2.5 6.5-7 6.5Z"/>', 'Market Analysis': '<path d="M4 19.5V5m0 14.5h16M7 15l4-4 3 2 5-6"/><path d="M16 7h3v3"/>', 'Farm Profit Calculator': '<path d="M5 5h14v15H5zM8 9h8m-8 4h2m3 0h2m-7 4h2m3 0h2"/>', 'Reports': '<path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6m-6 4h6"/>', 'Settings': '<circle cx="12" cy="12" r="3"/><path d="m19 13.5 1.3 1-1.5 2.6-1.6-.5a7 7 0 0 1-1.3.8l-.3 1.7h-3l-.3-1.7a7 7 0 0 1-1.3-.8l-1.6.5-1.5-2.6 1.3-1a7 7 0 0 1 0-1.5l-1.3-1 1.5-2.6 1.6.5a7 7 0 0 1 1.3-.8l.3-1.7h3l.3 1.7a7 7 0 0 1 1.3.8l1.6-.5 1.5 2.6-1.3 1a7 7 0 0 1 0 1.5Z"/>', 'Business': '<path d="M4 7h16v13H4zM8 7V4h8v3M4 12h16M10 12v2h4v-2"/>', 'Platform': '<circle cx="12" cy="12" r="3"/><path d="M19 13.5 20 15l-1.5 2.5-1.7-.5-1.3.8-.3 1.7h-3l-.3-1.7-1.3-.8-1.7.5L7.5 15 8 13.5v-1L7.5 11 9 8.5l1.7.5 1.3-.8.3-1.7h3l.3 1.7 1.3.8 1.7-.5 1.5 2.5-.5 1.5z"/>' };
+        document.querySelector('#nav').innerHTML = pageGroups.map(g => `<section class="nav-group"><div class="nav-label">${esc(g.label)}</div>${g.pages.map(p => `<button type="button" class="${p === current ? 'active' : ''}" data-page="${esc(p)}" aria-current="${p === current ? 'page' : 'false'}" title="${esc(p)}" onclick="show('${p}')" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconPaths[p]}</svg><span>${esc(p === 'Overview' ? 'Command Center' : p)}</span></button>`).join('')}</section>`).join('');
+        function init() {
+            if (initTask) return initTask;
+            const status = document.querySelector('.profile .status'), refreshButton = document.querySelector('#refreshData');
+            if (refreshButton) { refreshButton.disabled = true; refreshButton.innerHTML = '<span class="busy" aria-hidden="true">↻</span> Refreshing' }
+            initTask = (async () => {
+                try {
+                    [dash, states, crops, regions] = await Promise.all([api('/dashboard'), api('/states'), api('/crops'), api('/regions')]);
+                    status.textContent = `${dash.states} States/UTs · ${dash.districts} districts`; status.title = `${Number(dash.production_records).toLocaleString()} production records available`; status.classList.remove('offline');
+                    document.querySelectorAll('#nav [data-page]').forEach(button => { button.disabled = false });
+                    show(pageFromHash(), { updateUrl: false });
+                } catch (e) {
+                    status.textContent = 'API unavailable'; status.classList.add('offline');
+                    document.querySelector('#page').innerHTML = `<div class="connection-error"><span class="eyebrow">CONNECTION ISSUE</span><h1>AgroVision could not load</h1><p>${esc(e.message)}</p><button class="btn" type="button" onclick="init()">Retry data connection</button><p class="muted">The selected workspace stays open. Retry fetches data without restarting the app.</p></div>`;
+                } finally {
+                    if (refreshButton) { refreshButton.disabled = false; refreshButton.innerHTML = '<span aria-hidden="true">↻</span> Refresh data' }
+                    initTask = null;
+                }
+            })();
+            return initTask;
+        }
+        function closeSidebar() { document.querySelector('#sidebar').classList.remove('open'); document.querySelector('#sidebarOverlay').classList.remove('open'); document.querySelector('#menuToggle').setAttribute('aria-expanded', 'false') }
+        function show(name, { updateUrl = true } = {}) { if (!pages.includes(name)) return; current = name; if (updateUrl && pageFromHash() !== name) { try { history.pushState({ agrovisionPage: name }, '', `#${encodeURIComponent(name)}`) } catch { location.hash = encodeURIComponent(name) } } document.querySelector('#crumb').textContent = name === 'Overview' ? 'Command Center' : name; document.querySelectorAll('.nav [data-page]').forEach(b => { const active = b.dataset.page === name; b.classList.toggle('active', active); b.setAttribute('aria-current', active ? 'page' : 'false') }); closeSidebar(); render() }
+        const pageStateKey = name => `agrovision:page-state:${name}`;
+        const pageActionKey = name => `agrovision:last-action:${name}`;
+        const pageFormKey = name => `agrovision:last-form:${name}`;
+        function savePageState() {
+            const root = document.querySelector('#page'), values = {};
+            root?.querySelectorAll('input,select,textarea').forEach(el => { const key = el.name || el.id; if (key && el.type !== 'file') values[key] = el.value });
+            try { sessionStorage.setItem(pageStateKey(current), JSON.stringify(values)) } catch { }
+        }
+        async function restorePageState(name) {
+            const sequence = ++restoreSequence;
+            if (!name || name === 'Overview') return;
+            const root = document.querySelector('#page'); let values = {};
+            try { values = JSON.parse(sessionStorage.getItem(pageStateKey(name)) || '{}') || {} } catch { values = {} }
+            const alive = () => sequence === restoreSequence && current === name && root?.isConnected;
+            const find = key => [...(root?.querySelectorAll('input,select,textarea') || [])].find(el => (el.name || el.id) === key);
+            const region = find('region'), state = find('state'), district = find('district'), locationField = find('location');
+            try {
+                if (region && state && values.region) {
+                    region.value = values.region;
+                    const names = await api('/states?region=' + encodeURIComponent(values.region));
+                    if (!alive()) return;
+                    fillSelect(state, names.map(x => ({ value: x, label: x })), 'Select a state / UT');
+                }
+                if (state && district && values.state) {
+                    state.value = values.state;
+                    const items = await api('/districts/' + encodeURIComponent(values.state));
+                    if (!alive()) return;
+                    fillSelect(district, items.map(x => ({ value: x.district, label: x.district })), 'Select a district');
+                }
+                if (district && values.district) district.value = values.district;
+                if (locationField?.tagName === 'SELECT' && state?.value && district?.value && values.location) {
+                    const items = await api('/locations/' + encodeURIComponent(state.value) + '/' + encodeURIComponent(district.value));
+                    if (!alive()) return;
+                    fillSelect(locationField, items.map(x => ({ value: x.location, label: x.location })), 'Select a location (optional)');
+                }
+                for (const [key, value] of Object.entries(values)) {
+                    const el = find(key);
+                    if (el && (el.tagName !== 'SELECT' || [...el.options].some(option => option.value === String(value)))) el.value = value;
+                }
+                if (!alive()) return;
+                savePageState();
+                const actionName = sessionStorage.getItem(pageActionKey(name));
+                const actionButton = [...root.querySelectorAll('[data-action]')].find(button => button.dataset.action === actionName && !['image', 'csv'].includes(actionName));
+                const formName = sessionStorage.getItem(pageFormKey(name));
+                const form = [...root.querySelectorAll('form[data-form]')].find(item => item.dataset.form === formName);
+                if (actionButton) setTimeout(() => { if (alive()) actionButton.click() }, 0);
+                else if (form) setTimeout(() => { if (alive()) form.requestSubmit() }, 0);
+            } catch { /* Keep the selected workspace usable if a saved filter no longer exists. */ }
+        }
+        function syncPageFromLocation() { const name = pageFromHash(); if (name !== current) show(name, { updateUrl: false }) }
+        function heading(sub) { return `<div class="heading"><div><h1>${current === 'Overview' ? 'India Agricultural Intelligence' : esc(current)}</h1><p>${esc(sub)}</p></div><span class="badge">${dash ? `${Number(dash.production_records || 0).toLocaleString()} reference records` : 'Backend status unavailable'}</span></div>` }
+        function notice(text = 'Agricultural, weather and market examples in AgroVision are synthetic, not live or government statistics.', className = '') { return `<div class="notice ${className}">${esc(text)}</div>` }
+        function render() { const p = document.querySelector('#page'); p.classList.remove('page-enter'); if (current === 'Overview') p.innerHTML = overview(); else p.innerHTML = modulePage(current); void p.offsetWidth; p.classList.add('page-enter'); if (current === 'Overview') charts(); wire(); p.oninput = savePageState; p.onchange = savePageState; if (current === 'Disease Detection') refreshDiseaseStatus(); void restorePageState(current) }
+        async function refreshDiseaseStatus() { const note = document.querySelector('#diseaseStatusNote'); if (!note) return; try { const now = Date.now(); if (!diseaseStatusCache || now > diseaseStatusExpires) { diseaseStatusCache = await api('/disease/status'); diseaseStatusExpires = now + 30000 } if (!diseaseCatalogCache) diseaseCatalogCache = await api('/disease/crops'); const s = diseaseStatusCache, cropPicker = document.querySelector('#selectedCrop'), cropRows = diseaseCatalogCache.crops || [], cropNames = cropRows.map(item => item.name); if (cropPicker) { cropPicker.innerHTML = `<option value="">Select a crop</option>` + cropRows.map(item => `<option value="${esc(item.name)}">${esc(item.name)}${item.disease_model_available ? '' : ' — Disease model not sufficiently trained'}</option>`).join(''); cropPicker.disabled = !cropNames.length; const saved = (() => { try { return JSON.parse(sessionStorage.getItem(pageStateKey('Disease Detection')) || '{}')?.selected_crop } catch { return '' } })(); if (saved && cropNames.includes(saved)) cropPicker.value = saved } const imageButton = document.querySelector('[data-action="image"]'), descriptionButton = document.querySelector('[data-action="disease-description"]'); if (imageButton) imageButton.disabled = !s.available; if (descriptionButton) descriptionButton.disabled = !s.description_available; const evaluation = s.evaluation || {}, cropEvaluation = evaluation.crop || {}, diseaseEvaluation = evaluation.disease || {}; note.textContent = `${s.available ? `Image model ready · ${s.model_version} · ${s.architecture} · ${s.device || 'CPU'} · ` : `Image model unavailable · ${s.reason || s.dependencies?.import_error || 'checkpoint not loaded'} · `}${cropRows.length} dataset crops · ${diseaseCatalogCache.disease_model_crop_count || 0} with disease-model support · ${s.supported_diseases?.length || 0} labels · description notes ${s.description_available ? 'ready' : 'unavailable'}${s.available ? ` · test crop accuracy ${Number(cropEvaluation.accuracy * 100).toFixed(1)}% · disease macro-F1 ${Number(diseaseEvaluation.macro_f1 * 100).toFixed(1)}%` : ''}. Scores are not probabilities.`; note.classList.toggle('offline', !s.available && !s.description_available); setDiseaseMode((() => { try { return sessionStorage.getItem('agrovision:disease-mode') || 'image' } catch { return 'image' } })()) } catch (error) { note.textContent = `Disease service status unavailable: ${error.message}`; note.classList.add('offline'); const picker = document.querySelector('#selectedCrop'); if (picker) { picker.disabled = true; picker.innerHTML = '<option value="">Crop registry unavailable</option>' } } }
+        function setDiseaseMode(mode) { const imageMode = mode !== 'description'; document.querySelectorAll('[data-disease-mode]').forEach(button => { const active = button.dataset.diseaseMode === (imageMode ? 'image' : 'description'); button.setAttribute('aria-pressed', String(active)); button.classList.toggle('primary', active) }); const imagePane = document.querySelector('#imageModePane'), descriptionPane = document.querySelector('#descriptionModePane'); if (imagePane) imagePane.hidden = !imageMode; if (descriptionPane) descriptionPane.hidden = imageMode; try { sessionStorage.setItem('agrovision:disease-mode', imageMode ? 'image' : 'description') } catch { } }
+        function diseaseKnowledgeMarkup(knowledge) { if (!knowledge) return ''; const sections = [['Symptoms in annotation notes', knowledge.symptoms], ['Affected plant parts in annotation notes', knowledge.affected_plant_parts], ['Possible causes stated in annotation notes', knowledge.possible_causes], ['Prevention mentions in unverified notes', knowledge.prevention_annotation_excerpts], ['Treatment mentions in unverified notes · not advice', knowledge.treatment_annotation_excerpts]]; const fields = sections.filter(([, values]) => values?.length).map(([label, values]) => `<div><strong>${esc(label)}</strong><ul>${values.slice(0, 3).map(value => `<li>${esc(value)}</li>`).join('')}</ul></div>`).join(''); const notes = (knowledge.annotations || []).slice(0, 2).map(item => `<li>${esc(item.text)}</li>`).join(''); const source = knowledge.source || {}; return `<details class="disease-knowledge"><summary>${esc(knowledge.disease || 'Disease')} · ${Number(knowledge.evidence_count || 0)} annotated images · source notes are unverified</summary>${fields}${notes ? `<strong>Source note excerpts</strong><ul>${notes}</ul>` : ''}<small>Source: <a href="${esc(source.url || 'https://huggingface.co/datasets/DigiGreen/Crop_Disease_Images')}" target="_blank" rel="noopener noreferrer">${esc(source.name || 'DigiGreen annotation dataset')} ↗</a> · ${esc(source.license || 'CC-BY-4.0')}. No independently verified treatment recommendations are configured.</small></details>` }
+        function diseaseDescriptionMarkup(result) { const title = result.diagnosis || 'Inconclusive'; const matches = (result.predictions || []).map(item => `<li><strong>${esc(item.class)}</strong> · retrieval similarity ${Number(item.similarity_score).toFixed(3)}<small>${esc(item.score_type || 'text similarity; not a probability')}</small>${(item.evidence || []).slice(0, 1).map(evidence => `<blockquote>${esc(evidence.text)}</blockquote>`).join('')}${diseaseKnowledgeMarkup(item.knowledge)}</li>`).join(''); return `<div class="result"><h3 class="result-title">${esc(title)}</h3><p>${esc(result.message || '')}</p>${result.maximum_similarity != null ? `<p>Best similarity score: ${Number(result.maximum_similarity).toFixed(3)}</p>` : ''}${matches ? `<h4>Closest crop-specific annotation matches</h4><ol>${matches}</ol>` : ''}<p class="data-note">${esc(result.uncertainty_note || 'Text similarity is not a calibrated probability or confirmed diagnosis.')}</p></div>` }
+        function diseaseReferencesMarkup(result) { const records = result.records || []; if (!records.length) return '<div class="empty-state"><strong>No crop-specific notes found</strong>This registry contains only source-attributed annotations for supported crop and diagnosis pairs.</div>'; return records.map(record => diseaseKnowledgeMarkup(record)).join('') }
+        function overview() { return `${heading('Monitor crop performance, explore agricultural insights and make data-driven farming decisions.')}<section class="hero"><div class="hero-copy"><div class="eyebrow">AGROVISION · NATIONAL AGRICULTURE INTELLIGENCE</div><h2>Smarter decisions, from the field to the market.</h2><p>Explore administrative coverage, production references and connected agriculture decision tools across India.</p><div class="hero-actions"><button class="btn primary" onclick="show('India Crop Map')">Explore India map <span aria-hidden="true">↗</span></button><button class="btn" onclick="show('Crop Recommendation')">Open crop advisor</button></div></div><div class="hero-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M39 8C23 8 13 13 10 23c-2 6 2 11 7 11 10 0 18-10 22-26Z"/><path d="M7 41c5-10 13-18 24-24"/><path d="M24 33h14v8H24zM27 30v3m8-3v3" opacity=".65"/></svg></div></section>${notice('Dashboard figures and charts are sourced from AgroVision reference datasets and are synthetic, not live or government statistics.')}<div class="grid stats">${[['States & UTs', dash?.states, 'Administrative directory'], ['Districts listed', dash?.districts, 'National directory'], ['Crop varieties', dash?.crops, 'Crop information dataset'], ['Production records', Number(dash?.production_records || 0).toLocaleString(), 'Synthetic reference records'], ['Subdistrict locations', Number(dash?.locations || 0).toLocaleString(), 'Administrative directory']].map(x => `<div class="card"><div class="label">${x[0]}</div><div class="metric">${x[1] ?? '—'}</div><div class="hint">${x[2]}</div></div>`).join('')}</div><div class="grid cols"><div class="card"><div class="chart-card-head"><div><h3>Production by crop</h3><p>Highest production in the current reference dataset</p></div><span class="chart-unit">TONNES</span></div><div class="chart"><canvas id="cropChart" aria-label="Production by crop chart"></canvas></div><div class="data-note">Source: AgroVision synthetic crop production dataset</div></div><div class="card"><div class="chart-card-head"><div><h3>Seasonal production mix</h3><p>Reference production across growing seasons</p></div><span class="chart-unit">TONNES</span></div><div class="chart"><canvas id="seasonChart" aria-label="Seasonal production chart"></canvas></div><div class="data-note">Source: AgroVision synthetic crop production dataset</div></div></div><div class="grid cols"><div class="card"><div class="chart-card-head"><div><h3>Indicative monthly market prices</h3><p>Average recorded reference price</p></div><span class="chart-unit">₹ / QUINTAL</span></div><div class="chart"><canvas id="priceChart" aria-label="Monthly market prices chart"></canvas></div><div class="data-note">Synthetic prices · not live mandi prices</div></div><div class="card"><div class="chart-card-head"><div><h3>Weather reference sample</h3><p>Most recent row in the local dataset</p></div><span class="chart-unit">HISTORICAL</span></div><div id="weatherBox"><div class="empty-state">Loading dashboard data…</div></div><div class="data-note">Synthetic sample · not a live forecast</div></div></div>` }
+        const chartInstances = {};
+        function chart(id, type, labels, data, color = '#26734b', unit = '') { const el = document.getElementById(id); if (!el) return; if (typeof Chart === 'undefined') { el.parentElement.innerHTML = '<div class="empty-state"><strong>Chart unavailable</strong>The chart library could not load. Dashboard values are still available through the API.</div>'; return } chartInstances[id]?.destroy(); const horizontal = type === 'bar'; const background = type === 'doughnut' ? ['#1d6945', '#4e9d62', '#a5cd73', '#d6e6b2', '#bd8d4f', '#719b8a'] : horizontal ? labels.map((_, i) => `rgba(38,115,75,${Math.max(.45, 1 - i * .055)})`) : `${color}22`; chartInstances[id] = new Chart(el, { type, data: { labels, datasets: [{ data, label: unit || 'Synthetic reference', backgroundColor: background, borderColor: type === 'doughnut' ? '#fff' : color, borderWidth: type === 'doughnut' ? 3 : 1.5, borderRadius: horizontal ? 6 : undefined, maxBarThickness: 25, tension: .36, fill: type === 'line', pointRadius: type === 'line' ? 3 : 0, pointHoverRadius: 5, hoverBackgroundColor: type === 'doughnut' ? '#8bbf68' : '#347f53' }] }, options: { indexAxis: horizontal ? 'y' : 'x', responsive: true, maintainAspectRatio: false, animation: { duration: 500 }, interaction: { intersect: false, mode: 'index' }, plugins: { legend: { display: type === 'doughnut', position: 'bottom', labels: { usePointStyle: true, pointStyle: 'circle', boxWidth: 7, boxHeight: 7, padding: 16, color: '#65746a', font: { family: 'Inter, system-ui, sans-serif', size: 10 } } }, tooltip: { backgroundColor: '#102f22', titleColor: '#fff', bodyColor: '#dfebdf', padding: 11, cornerRadius: 10, displayColors: true, callbacks: { label: ctx => `${ctx.dataset.label}: ${Number(ctx.raw).toLocaleString()}${unit ? ' ' + unit : ''}` } } }, scales: type === 'doughnut' ? {} : { x: { beginAtZero: true, grid: { display: !horizontal, color: '#edf1ed' }, ticks: { color: '#7c897f', font: { size: 9 }, maxRotation: 0, autoSkip: true } }, y: { beginAtZero: !horizontal, grid: { display: horizontal, color: '#edf1ed' }, ticks: { color: '#7c897f', font: { size: 9 }, precision: 0 } } } } }) }
+        function charts() { chart('cropChart', 'bar', dash.production_by_crop.map(x => x.crop), dash.production_by_crop.map(x => Number(x.production_t) || 0), '#26734b', 'tonnes'); chart('seasonChart', 'doughnut', dash.seasonal_production.map(x => x.season), dash.seasonal_production.map(x => Number(x.production_t) || 0), '#26734b', 'tonnes'); chart('priceChart', 'line', dash.monthly_prices.map(x => new Date(2000, Number(x.month) - 1).toLocaleString('en', { month: 'short' })), dash.monthly_prices.map(x => Number(x.price_per_quintal_inr) || 0), '#c28c3f', '₹ / quintal'); const w = dash.weather?.[0]; document.querySelector('#weatherBox').innerHTML = w ? `<div class="metric">${esc(w.temperature_c)}°C</div><p><b>${esc(w.state)} · ${esc(w.district)}</b></p><div class="result-grid"><div><span>Humidity</span><b>${esc(w.humidity_pct)}%</b></div><div><span>Rainfall</span><b>${esc(w.rainfall_mm)} mm</b></div><div><span>Wind</span><b>${esc(w.wind_speed_kmh)} km/h</b></div></div>` : '<div class="empty-state"><strong>No weather sample</strong>The dataset did not return a weather record.</div>' }
+        function field(label, name, type = 'number', value = '', step = 'any', min = '') { const id = 'field-' + name; return `<div class="field"><label for="${id}">${esc(label)}</label><input id="${id}" name="${name}" type="${type}" value="${esc(value)}" ${type === 'number' ? `step="${esc(step)}" ${min !== '' ? `min="${esc(min)}"` : ''}` : ''} required></div>` }
+        function select(label, name, options) { const id = 'field-' + name; return `<div class="field"><label for="${id}">${esc(label)}</label><select id="${id}" name="${name}">${options.map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join('')}</select></div>` }
+        function modulePage(n) {
+            let forms = {
+                'India Agriculture Explorer': `${heading('Navigate all India from region to state, district and local administrative area.')}${notice('Official hierarchy for administrative names and parent relationships. Production, weather, soil and market metrics remain synthetic and available at district level only.')}<div class="card explorer"><div class="row">${select('Region', 'region', ['Select a region', ...regions.map(x => x.region)])}<div class="field"><label for="field-state">State / Union Territory</label><select id="field-state" name="state" disabled><option>Select a region first</option></select></div><div class="field"><label for="field-district">District</label><select id="field-district" name="district" disabled><option>Select a state / UT first</option></select></div><div class="field"><label for="field-location">Location · subdistrict / tehsil</label><select id="field-location" name="location" disabled><option>Select a district first</option></select></div>${select('Crop', 'crop', ['All crops', ...crops.map(x => x.crop_name)])}<button class="btn" data-action="explore">Explore district data</button></div><div id="out"></div></div>`,
+                'India Crop Map': `${heading('Explore district crop production across India with region, State/UT and crop filters.')}${notice('Boundaries: Survey of India via the NWIC portal. India production figures are synthetic reference data. Online background tiles need an internet connection; the map data is served by AgroVision.', 'map-info')}<div class="card" style="padding:0;overflow:hidden"><iframe title="All India interactive crop intelligence map" src="${INDIA_MAP_URL}" style="display:block;width:100%;height:min(82vh,900px);min-height:620px;border:0" loading="lazy"></iframe></div><div class="row" style="margin-top:12px"><a class="btn" href="${INDIA_MAP_URL}" target="_blank" rel="noopener">Open India map in a new tab</a><span class="muted">733 Survey of India district boundary areas · interactive crop layer</span></div>`,
+                'Crop Recommendation': `${heading('Get a transparent environment similarity ranking.')}${notice()}<form class="card form" data-form="recommend">${field('Nitrogen (kg/ha)', 'N', 'number', 120)}${field('Phosphorus (kg/ha)', 'P', 'number', 50)}${field('Potassium (kg/ha)', 'K', 'number', 100)}${field('Temperature (°C)', 'temperature', 'number', 25)}${field('Humidity (%)', 'humidity', 'number', 65)}${field('Soil pH', 'ph', 'number', 6.5)}${field('Rainfall (mm)', 'rainfall', 'number', 750)}<button class="btn">Rank suitable crops</button><div id="out" class="result hidden"></div></form>`,
+                'Yield Prediction': `${heading('Estimate production using the available baseline and selected crop area.')}${notice('Experimental baseline derived from synthetic production records. This is an indicative estimate, not an official forecast.')}<form class="card form" data-form="yield">${select('State / UT', 'state', states)}${select('Crop', 'crop', crops.map(x => x.crop_name))}${field('Cultivated area (ha)', 'area_ha', 'number', 1, '0.1', '0.1')}${select('Season', 'season', ['Kharif', 'Rabi', 'Summer'])}<button class="btn">Estimate production</button><div id="out" class="result hidden"></div></form>`,
+                'Disease Detection': `${heading('Screen a supported crop image or compare a symptom description with attributed annotation notes.')}<div class="notice" id="diseaseStatusNote">Checking disease service readiness…</div><div class="grid cols"><div class="card"><div class="chart-card-head"><div><h3>Disease detection studio</h3><p>Crop-gated image screening and crop-specific symptom retrieval</p></div><span class="chart-unit">BACKEND MODEL</span></div><div class="field"><label for="diseaseCropSearch">Search supported crops</label><input id="diseaseCropSearch" type="search" placeholder="Type a crop name" autocomplete="off"></div><div class="field"><label for="selectedCrop">Crop shown in the image or described below</label><select id="selectedCrop" name="selected_crop" disabled><option value="">Loading supported crops…</option></select></div><div class="row" style="gap:8px;margin:12px 0"><button type="button" class="btn primary" data-disease-mode="image" aria-pressed="true">Image screening</button><button type="button" class="btn" data-disease-mode="description" aria-pressed="false">Describe symptoms</button></div><div id="imageModePane"><p class="muted">JPG, JPEG, PNG or WebP · max 10 MB · min 128 px</p><label class="dropzone" id="uploadZone"><strong>Choose a crop image</strong><p>Image is previewed locally before upload.</p><input type="file" id="image" accept="image/jpeg,image/jpg,image/png,image/webp"></label><div id="preview"></div><button class="btn primary" data-action="image">Verify crop and analyze</button><div id="imageOut" aria-live="polite"></div></div><div id="descriptionModePane" hidden><div class="field"><label for="diseaseDescription">Describe the visible symptoms</label><textarea id="diseaseDescription" name="disease_description" rows="5" maxlength="1200" placeholder="Example: Brown spots with concentric rings and yellow margins on lower leaves."></textarea><small>Use visible signs, affected plant parts, and how the symptoms have changed.</small></div><button class="btn primary" data-action="disease-description">Find matching annotation notes</button><div id="descriptionOut" aria-live="polite"></div></div></div><div class="card"><h3>Shared disease knowledge</h3><p class="muted">Crop-specific excerpts from the attributed dataset. Notes are not independently verified treatment guidance.</p><button class="btn" data-action="disease-references">Load crop-specific notes</button><div id="diseaseReferenceOut" aria-live="polite"></div></div></div>`,
+                'Weather & Climate': `${heading('Live model-based weather, 7-day forecasts and four years of district-level reanalysis.')}${notice('Open-Meteo current conditions are model-based estimates, not station observations. Historical values are ERA5-Land reanalysis, not a long-term climate normal. Weather tiles require internet access.')}<div class="card"><div class="row">${select('State / UT', 'state', states)}<div class="field"><label for="weatherDistrictSearch">Search districts</label><input id="weatherDistrictSearch" type="search" placeholder="Type a district name" autocomplete="off"></div><div class="field"><label for="field-district">District</label><select id="field-district" name="district"><option value="">Select a state first</option></select></div><div class="field"><label for="field-location">Optional town / location</label><input id="field-location" name="location" placeholder="Use district centroid if blank"></div><button class="btn primary" data-action="weather-live">Load live weather</button><button class="btn" data-action="weather-history">Load 4-year history</button></div><div id="out"></div><div class="row"><div class="field"><label for="weather-from">History from</label><input type="date" id="weather-from"></div><div class="field"><label for="weather-to">History to</label><input type="date" id="weather-to"></div></div></div><div class="card" style="margin-top:16px"><h3>India weather coverage</h3><p class="muted">Latest cached district-level current estimates. Districts without verified coordinates or a successful provider response remain unavailable and are never filled with sample values.</p><button class="btn" data-action="weather-overview">View state coverage</button><div id="weatherOverview"></div></div>`,
+                'Smart Irrigation': `${heading('Estimate stage water demand adjusted for rainfall and soil moisture.')}${notice()}<form class="card form" data-form="irrigation">${select('Crop', 'crop', crops.map(x => x.crop_name))}${select('Growth stage', 'growth_stage', ['Establishment', 'Vegetative', 'Flowering', 'Harvest'])}${field('Temperature (°C)', 'temperature', 'number', 25)}${field('Humidity (%)', 'humidity', 'number', 60)}${field('Recent rainfall (mm)', 'rainfall', 'number', 0)}${field('Soil moisture (%)', 'soil_moisture', 'number', 25)}<button class="btn">Calculate guidance</button><div id="out" class="result hidden"></div></form>`,
+                'Fertilizer Advisory': `${heading('Stage based nutrient and fertilizer references.')}${notice('Indicative synthetic dosage. Use soil test results and local extension advice.')}<div class="card">${select('Crop', 'crop', crops.map(x => x.crop_name))}<button class="btn" data-action="fert">Load advisory</button><div id="out"></div></div>`,
+                'Pest Management': `${heading('Browse integrated pest management reference cards.')}${notice()}<div class="card">${select('Crop', 'crop', ['All crops', ...crops.map(x => x.crop_name)])}<button class="btn" data-action="pests">Load pest references</button><div id="out"></div></div>`,
+                'Crop Growth Monitor': `${heading('Stage timing, water needs, and care guidance.')}${notice()}<div class="card">${select('Crop', 'crop', crops.map(x => x.crop_name))}<button class="btn" data-action="growth">Load growth plan</button><div id="out"></div></div>`,
+                'Market Analysis': `${heading('Explore sampled market-price ranges by location and crop.')}${notice('Synthetic prices in INR per quintal; not current mandi prices.')}<div class="card"><div class="row">${select('State', 'state', states)}<div class="field"><label for="field-district">District</label><select id="field-district" name="district"><option>Select a state first</option></select></div>${select('Crop', 'crop', crops.map(x => x.crop_name))}<button class="btn" data-action="market">Load prices</button></div><div id="out"></div></div>`,
+                'Farm Profit Calculator': `${heading('Estimate revenue and expenses using consistent tonne and quintal conversions.')}${notice('Scenario estimate only; actual costs, yield, and realized price vary.')}<form class="card form" data-form="profit">${select('Crop', 'crop', crops.map(x => x.crop_name))}${field('Area (ha)', 'area_ha', 'number', 1)}${field('Yield (tonnes/ha)', 'yield_t_ha', 'number', 3)}${field('Selling price (₹/quintal)', 'price_per_quintal', 'number', 2500)}${field('Seed expenses (₹)', 'seed_expenses', 'number', 3000)}${field('Fertilizer expenses (₹)', 'fertilizer_expenses', 'number', 5000)}${field('Irrigation expenses (₹)', 'irrigation_expenses', 'number', 2000)}${field('Labour expenses (₹)', 'labour_expenses', 'number', 8000)}${field('Other expenses (₹)', 'other_expenses', 'number', 2000)}<button class="btn">Calculate profit / loss</button><div id="out" class="result hidden"></div></form>`,
+                'Reports': `${heading('Generate a downloadable synthetic data report.')}${notice()}<div class="card"><p>Export filtered production records as CSV or print this page.</p><div class="row"><button class="btn" data-action="csv">Export production CSV</button><button class="btn" onclick="window.print()">Print report</button></div></div>`,
+                'Settings': `${heading('Service availability, model readiness and data provenance.')}${notice('Agricultural and market reference examples are synthetic. Weather & Climate uses Open-Meteo model forecasts and ERA5-Land reanalysis. Disease diagnosis requires a licensed dataset and a trained, evaluated model.')}<div class="card"><h3>System status</h3><p>Weather provider, scheduler, district geocoding/history coverage and disease model readiness.</p><button class="btn" data-action="system-status">Refresh system status</button><div id="out"></div></div><div class="card" style="margin-top:16px"><h3>Setup and provenance</h3><p>CSV agriculture references are synthetic. Weather forecast/history uses Open-Meteo and needs internet access. For commercial deployment configure the applicable provider license. Disease classification needs a licensed crop disease dataset and a trained, evaluated model.</p><p>API base: <code>/api</code> · Documentation: <a href="/docs">/docs</a></p></div>`
+            }; return forms[n] || heading('Agricultural decision support.')
+        }
+        const table = rows => rows.length ? `<div class="table-wrap"><table><thead><tr>${Object.keys(rows[0]).filter(k => k !== 'data_type').map(k => `<th>${esc(k.replaceAll('_', ' '))}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${Object.entries(r).filter(([k]) => k !== 'data_type').map(([k, v]) => `<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '<p class="muted">No matching records.</p>';
+        function fillSelect(el, items, label, disabled = false) { el.innerHTML = `<option value="">${esc(label)}</option>` + items.map(x => `<option value="${esc(x.value)}">${esc(x.label)}</option>`).join(''); el.disabled = disabled }
+        function clearLookupError(row) { row?.querySelector('.lookup-error')?.remove() }
+        function showLookupError(row, error) { if (!row) return; let note = row.querySelector('.lookup-error'); if (!note) { note = document.createElement('small'); note.className = 'lookup-error error'; note.setAttribute('role', 'alert'); row.append(note) } note.textContent = `Could not load location options: ${error.message}` }
+        function wire() {
+            const from = document.querySelector('#weather-from'), to = document.querySelector('#weather-to'); if (from && !from.value) { const d = new Date(); d.setFullYear(d.getFullYear() - 4); from.value = d.toISOString().slice(0, 10) } if (to && !to.value) to.value = new Date().toISOString().slice(0, 10);
+            document.querySelectorAll('select[name="region"]').forEach(region => region.onchange = async () => {
+                const row = region.closest('.row'), state = row.querySelector('[name="state"]'), district = row.querySelector('[name="district"]'), locationSelect = row.querySelector('[name="location"]');
+                fillSelect(state, [], 'Loading states…', true);
+                fillSelect(district, [], 'Select a state / UT first', true); if (locationSelect) fillSelect(locationSelect, [], 'Select a district first', true);
+                clearLookupError(row);
+                try { const names = await api('/states?region=' + encodeURIComponent(region.value)); fillSelect(state, names.map(x => ({ value: x, label: x })), 'Select a state / UT'); savePageState() }
+                catch (error) { fillSelect(state, [], 'State list unavailable; retry selection', true); showLookupError(row, error) }
+            });
+            document.querySelectorAll('select[name="state"]').forEach(state => state.onchange = async () => {
+                const row = state.closest('.row'); if (!row) return; const district = row.querySelector('[name="district"]'), locationSelect = row.querySelector('[name="location"]');
+                const districtSearch = row.querySelector('#weatherDistrictSearch'); if (districtSearch) districtSearch.value = '';
+                if (!state.value) { fillSelect(district, [], 'Select a state / UT first', true); if (locationSelect) fillSelect(locationSelect, [], 'Select a district first', true); clearLookupError(row); savePageState(); return }
+                fillSelect(district, [], 'Loading districts…', true); if (locationSelect) fillSelect(locationSelect, [], 'Select a district first', true); clearLookupError(row);
+                try { const items = await api('/districts/' + encodeURIComponent(state.value)); fillSelect(district, items.map(x => ({ value: x.district, label: x.district })), 'Select a district'); savePageState() }
+                catch (error) { fillSelect(district, [], 'District list unavailable; retry selection', true); showLookupError(row, error) }
+            });
+            document.querySelector('#weatherDistrictSearch')?.addEventListener('input', e => {
+                const query = e.target.value.trim().toLocaleLowerCase(), district = document.querySelector('#field-district');
+                if (!district) return;
+                for (const option of Array.from(district.options).slice(1)) option.hidden = Boolean(query) && !option.textContent.toLocaleLowerCase().includes(query);
+            });
+            document.querySelector('#diseaseCropSearch')?.addEventListener('input', e => {
+                clearTimeout(diseaseSearchTimer); const query = e.target.value.trim().toLocaleLowerCase();
+                diseaseSearchTimer = setTimeout(() => { const cropPicker = document.querySelector('#selectedCrop'); if (!cropPicker) return; for (const option of Array.from(cropPicker.options).slice(1)) option.hidden = Boolean(query) && option.value !== cropPicker.value && !option.textContent.toLocaleLowerCase().includes(query) }, 120);
+            });
+            document.querySelectorAll('[data-disease-mode]').forEach(button => button.onclick = () => setDiseaseMode(button.dataset.diseaseMode));
+            document.querySelectorAll('select[name="district"]').forEach(district => district.onchange = async () => {
+                const row = district.closest('.row'), state = row.querySelector('[name="state"]'), locationSelect = row.querySelector('[name="location"]'); if (!locationSelect) return;
+                if (!state.value || !district.value) { fillSelect(locationSelect, [], 'Select a district first', true); clearLookupError(row); savePageState(); return }
+                fillSelect(locationSelect, [], 'Loading locations…', true); clearLookupError(row);
+                try { const items = await api('/locations/' + encodeURIComponent(state.value) + '/' + encodeURIComponent(district.value)); fillSelect(locationSelect, items.map(x => ({ value: x.location, label: x.location })), 'Select a location (optional)'); savePageState() }
+                catch (error) { fillSelect(locationSelect, [], 'Location list unavailable; retry selection', true); showLookupError(row, error) }
+            });
+            document.querySelectorAll('form[data-form]').forEach(f => f.onsubmit = async e => { e.preventDefault(); const out = f.querySelector('#out'), button = f.querySelector('button[type="submit"],button:not([type])'); let data = Object.fromEntries(new FormData(f)); for (const k in data) if (!['crop', 'growth_stage', 'season', 'state'].includes(k)) data[k] = Number(data[k]); try { sessionStorage.setItem(pageFormKey(current), f.dataset.form); sessionStorage.removeItem(pageActionKey(current)) } catch { } if (button) { button.disabled = true; button.dataset.original = button.textContent; button.innerHTML = '<span class="busy">Working</span>' } try { let r; if (f.dataset.form === 'yield') { const q = new URLSearchParams({ state: data.state, crop: data.crop, area_ha: data.area_ha, season: data.season }); r = await api('/predict-production?' + q, { method: 'POST' }) } else { const endpoint = { recommend: '/recommend-crop', irrigation: '/irrigation/recommend', profit: '/profit-calculator' }[f.dataset.form]; r = await api(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }) } out.classList.remove('hidden'); out.innerHTML = f.dataset.form === 'recommend' ? `<h3 class="result-title">Recommended crop · ${esc(r.recommended_crop)}</h3><div class="result-grid"><div><span>Similarity score</span><b>${esc(r.suitability_score)}%</b></div><div><span>Recommendation method</span><b>${esc(r.similarity_method)}</b></div><div><span>Model estimate</span><b>${r.model_estimate ? esc(r.model_estimate.crop) + ' · ' + esc(r.model_estimate.confidence) + '%' : 'Not available'}</b></div></div><p>${esc(r.alternatives.map(x => `${x.crop} (${x.suitability_score}%)`).join(' · '))}</p><small>${esc(r.alternatives[0]?.explanation || 'Similarity ranking against synthetic references; not agronomic certainty.')}</small>${r.model_estimate ? `<p class="data-note">Experimental model output: ${esc(r.model_estimate.caveat)}</p>` : ''}` : f.dataset.form === 'irrigation' ? `<h3 class="result-title">${esc(r.recommendation)}</h3><div class="result-grid"><div><span>Estimated water requirement</span><b>${esc(r.water_requirement_mm)} mm</b></div><div><span>Suggested interval</span><b>${esc(r.irrigation_interval_days)} days</b></div><div><span>Estimate type</span><b>Indicative</b></div></div><p>${esc(r.explanation)}</p><small>Inputs include supplied crop stage, rainfall, soil moisture and weather values.</small>` : f.dataset.form === 'profit' ? `<h3 class="result-title">${esc(r.crop)} · scenario summary</h3><div class="result-grid"><div><span>Estimated production</span><b>${Number(r.production_t).toLocaleString()} t</b></div><div><span>Estimated revenue</span><b>₹${Number(r.revenue_inr).toLocaleString()}</b></div><div><span>Total expenses</span><b>₹${Number(r.total_expenses_inr).toLocaleString()}</b></div><div><span>Estimated ${r.profit_loss_inr >= 0 ? 'profit' : 'loss'}</span><b>₹${Number(r.profit_loss_inr).toLocaleString()}</b></div></div><small>Scenario estimate based on your inputs; actual costs, yield and sale price vary.</small>` : `<h3 class="result-title">Indicative production estimate</h3><div class="result-grid"><div><span>Selected crop</span><b>${esc(r.crop)}</b></div><div><span>Baseline productivity</span><b>${Number(r.indicative_yield_t_ha).toLocaleString()} t/ha</b></div><div><span>Estimated production</span><b>${Number(r.predicted_production_t).toLocaleString()} t</b></div></div><small>Median synthetic productivity baseline · ${esc(r.season)} · ${esc(data.state)}</small>` } catch (x) { try { sessionStorage.removeItem(pageFormKey(current)) } catch { } out.classList.remove('hidden'); out.innerHTML = `<p class="error">${esc(x.message)}</p>` } finally { if (button) { button.disabled = false; button.textContent = button.dataset.original } } });
+            document.querySelectorAll('[data-action]').forEach(b => b.onclick = async () => {
+                if (!['image', 'csv'].includes(b.dataset.action)) { try { sessionStorage.setItem(pageActionKey(current), b.dataset.action); sessionStorage.removeItem(pageFormKey(current)) } catch { } }
+                let card = b.closest('.card'), out = card.querySelector('#out') || card.querySelector('#weatherOverview'), sel = n => card.querySelector(`[name="${n}"]`)?.value; const showBusy = b.dataset.action !== 'image'; if (showBusy) { b.disabled = true; b.dataset.original = b.textContent; b.innerHTML = '<span class="busy">Loading</span>' } try {
+                    let r; if (b.dataset.action === 'weather-live') { if (!sel('state') || !sel('district') || sel('district').startsWith('Select ')) throw Error('Select a State/UT and district first.'); const q = new URLSearchParams({ state: sel('state'), district: sel('district') }); if (sel('location')) q.set('location', sel('location')); r = await api('/weather/live?' + q); if (!r.available) { out.innerHTML = `<div class="empty-state"><strong>Live weather unavailable</strong>${esc(r.message || 'No cached fetch is available.')}</div>` } else { const c = r.current || [], hours = (r.hourly_forecast || []).slice(0, 24), days = r.daily_forecast || []; out.innerHTML = `<div class="result-grid"><div><span>Current temperature · model estimate</span><b>${esc(c.temperature_c)}°C · ${esc(c.condition)}</b></div><div><span>Feels like</span><b>${esc(c.feels_like_c)}°C</b></div><div><span>Humidity</span><b>${esc(c.humidity_pct)}%</b></div><div><span>Pressure</span><b>${esc(c.pressure_hpa)} hPa</b></div><div><span>Wind / gust</span><b>${esc(c.wind_speed_kmh)} / ${esc(c.wind_gust_kmh)} km/h</b></div><div><span>Rain · cloud · UV</span><b>${esc(c.rain_mm)} mm · ${esc(c.cloud_cover_pct)}% · ${esc(hours[0]?.uv_index ?? '—')}</b></div></div><p class="data-note">${r.stale ? 'Showing stale cached data. ' : 'Last fetched ' + esc(r.last_updated) + '. '}Model-based current estimate · not an observed station reading. Source: ${esc(r.source)} · ${esc(r.attribution)}</p><div class="chart-card-head"><div><h3>Seven-day forecast</h3><p>Daily min / max temperature and precipitation</p></div></div><div class="chart"><canvas id="weatherForecastChart" aria-label="Seven day temperature and rain forecast"></canvas></div><h3>Next 24 hours</h3><div class="chart"><canvas id="weatherHourlyChart" aria-label="24 hour temperature, humidity, rainfall and wind forecast"></canvas></div>${table(hours.map(x => ({ time: x.valid_time, temperature_c: x.temperature_c, feels_like_c: x.feels_like_c, humidity_pct: x.humidity_pct, rain_mm: x.rain_mm, precipitation_probability_pct: x.precipitation_probability_pct, wind_speed_kmh: x.wind_speed_kmh, condition: x.condition })))}`; chart('weatherForecastChart', 'line', days.map(x => x.valid_time), days.map(x => Number(x.temperature_max_c) || 0), '#26734b', 'max °C'); const daily = chartInstances.weatherForecastChart; if (daily) { daily.data.datasets.push({ label: 'Min °C', data: days.map(x => Number(x.temperature_min_c) || 0), borderColor: '#c28c3f', backgroundColor: '#c28c3f22', fill: false, tension: .35 }, { type: 'bar', label: 'Rain mm', data: days.map(x => Number(x.rain_mm) || 0), backgroundColor: '#4b9eae77', borderColor: '#4b9eae', yAxisID: 'y1' }); daily.options.plugins.legend.display = true; daily.options.scales.y1 = { position: 'right', grid: { drawOnChartArea: false } }; daily.update() } chart('weatherHourlyChart', 'line', hours.map(x => x.valid_time.slice(5, 16)), hours.map(x => Number(x.temperature_c) || 0), '#26734b', 'temperature °C'); const hourly = chartInstances.weatherHourlyChart; if (hourly) { hourly.data.datasets[0].label = 'Temperature °C'; hourly.data.datasets.push({ label: 'Humidity %', data: hours.map(x => Number(x.humidity_pct) || 0), borderColor: '#c28c3f', backgroundColor: '#c28c3f22', fill: false, tension: .35, yAxisID: 'y1' }, { type: 'bar', label: 'Rain mm', data: hours.map(x => Number(x.rain_mm) || 0), backgroundColor: '#4b9eae77', borderColor: '#4b9eae', yAxisID: 'y2' }, { label: 'Wind km/h', data: hours.map(x => Number(x.wind_speed_kmh) || 0), borderColor: '#6675b8', backgroundColor: '#6675b822', fill: false, tension: .35, yAxisID: 'y3' }); hourly.options.plugins.legend.display = true; hourly.options.scales.y1 = { position: 'right', min: 0, max: 100, grid: { drawOnChartArea: false } }; hourly.options.scales.y2 = { display: false, min: 0 }; hourly.options.scales.y3 = { display: false, min: 0 }; hourly.update() } } }
+                    else if (b.dataset.action === 'weather-history') { if (!sel('state') || !sel('district')) throw Error('Select a State/UT and district first.'); const q = new URLSearchParams({ state: sel('state'), district: sel('district') }); if (sel('location')) q.set('location', sel('location')); const f = document.querySelector('#weather-from')?.value, t = document.querySelector('#weather-to')?.value; if (f) q.set('from_date', f); if (t) q.set('to_date', t); r = await api('/weather/history?' + q); out.innerHTML = r.available ? `<div class="result-grid"><div><span>Daily records</span><b>${Number(r.record_count).toLocaleString()}</b></div><div><span>Monthly summaries</span><b>${r.monthly.length}</b></div><div><span>Yearly summaries</span><b>${r.yearly.length}</b></div></div><p class="data-note">${esc(r.source)} · ${esc(r.from)} to ${esc(r.to)}. Reanalysis values, not station measurements or a long-term climate normal. ${esc(r.attribution)}</p><div class="chart-card-head"><div><h3>Monthly weather trends</h3><p>Average temperature and cumulative rainfall by month</p></div></div><div class="chart"><canvas id="weatherHistoryChart" aria-label="Monthly historical weather trends"></canvas></div><h3>Yearly summary</h3>${table(r.yearly.map(x => ({ year: x.period, days: x.day_count, temperature_mean_c: x.temperature_mean_c, temperature_min_c: x.temperature_min_c, temperature_max_c: x.temperature_max_c, rainfall_mm: x.rain_mm, humidity_mean_pct: x.humidity_mean_pct })))}<details><summary>Daily records · first 60 shown</summary>${table(r.daily_records.slice(0, 60))}</details>` : `<div class="empty-state"><strong>No cached history returned</strong>Check the selected dates and try again when the archive service is available.</div>`; if (r.available) { chart('weatherHistoryChart', 'line', r.monthly.map(x => x.period), r.monthly.map(x => Number(x.temperature_mean_c) || 0), '#26734b', 'mean °C'); const canvas = document.querySelector('#weatherHistoryChart'); if (canvas && chartInstances.weatherHistoryChart) { chartInstances.weatherHistoryChart.data.datasets.push({ type: 'bar', label: 'Rain mm', data: r.monthly.map(x => Number(x.rain_mm) || 0), backgroundColor: '#4b9eae77', borderColor: '#4b9eae', yAxisID: 'y1' }); chartInstances.weatherHistoryChart.options.scales.y1 = { position: 'right', grid: { drawOnChartArea: false } }; chartInstances.weatherHistoryChart.update() } } }
+                    else if (b.dataset.action === 'weather-overview') {
+                        const q = sel('state') ? ('?state=' + encodeURIComponent(sel('state'))) : ''; r = await api('/weather/overview' + q); const rows = r.records || [];
+                        document.querySelector('#weatherOverview').innerHTML = `<p class="data-note">${esc(r.coverage_percent)}% refreshed within 24 hours · ${esc(r.districts_with_fresh_current_data_24h)} fresh of ${esc(r.district_count)} district locations. Verified coordinate coverage: ${esc(r.coordinate_coverage_percent)}%. Complete four-year history: ${esc(r.history_coverage_percent)}% (${esc(r.history_complete_districts)} districts). ${esc(r.attribution)} · current values are model estimates, not observations.</p>${table(rows.map(x => ({ state: x.state, district: x.district, availability: x.location_status, freshness: x.freshness_status, temperature_c: x.temperature_c ?? 'Unavailable', humidity_pct: x.humidity_pct, rain_mm: x.rain_mm, wind_speed_kmh: x.wind_speed_kmh, last_updated: x.fetched_at ?? 'No successful fetch' })))}`
+                    }
+                    else if (b.dataset.action === 'system-status') { r = await api('/system/status'); out.innerHTML = `<h3>Weather service</h3>${table(Object.entries(r.weather).filter(([k]) => k !== 'last_job').map(([name, value]) => ({ item: name, value: typeof value === 'object' ? JSON.stringify(value) : value })))}<h3>Disease model</h3>${table(Object.entries(r.disease).map(([name, value]) => ({ item: name, value: typeof value === 'object' ? JSON.stringify(value) : value })))}` }
+                    else if (b.dataset.action === 'explore') { if (!sel('state') || !sel('district')) throw Error('Select a region, state / UT and district first.'); let q = new URLSearchParams({ state: sel('state'), district: sel('district') }); if (sel('crop') && sel('crop') !== 'All crops') q.set('crop', sel('crop')); r = await api('/production?' + q); const subdistrict = sel('location'); out.innerHTML = `<div class="explorer-summary"><div><span class="label">Administrative location</span><b>${esc(sel('district'))}</b><span class="muted">${esc(sel('state'))}${subdistrict ? ' · ' + esc(subdistrict) : ''}</span></div><div><span class="label">Hierarchy coverage</span><b>${esc(sel('region'))} region</b><span class="muted">${dash.states} States/UTs · ${dash.districts} districts · ${Number(dash.locations).toLocaleString()} locations</span></div><div><span class="label">District production records</span><b>${r.length.toLocaleString()}</b><span class="muted">Synthetic examples · district level</span></div></div>${subdistrict ? '<p class="muted">The selected location is part of this district. Agricultural metrics below are district-level and are not attributed to the subdistrict.</p>' : ''}${table(r)}` }
+                    if (b.dataset.action === 'weather') { r = await api('/weather/' + encodeURIComponent(sel('state')) + '/' + encodeURIComponent(sel('district'))); const rows = r.records || [], avg = key => rows.length ? rows.reduce((s, x) => s + Number(x[key] || 0), 0) / rows.length : 0; out.innerHTML = rows.length ? `<div class="result-grid"><div><span>Average temperature · synthetic</span><b>${avg('temperature_c').toFixed(1)}°C</b></div><div><span>Average rainfall · synthetic</span><b>${avg('rainfall_mm').toFixed(1)} mm</b></div><div><span>Records returned</span><b>${rows.length}</b></div></div><div class="data-note">Historical synthetic records · not a live forecast</div>${table(rows)}` : `<div class="empty-state"><strong>No weather records</strong>The API returned no records for this location.</div>` }
+                    if (b.dataset.action === 'market') { let q = new URLSearchParams({ state: sel('state'), district: sel('district'), crop: sel('crop') }); r = await api('/market-prices?' + q); const prices = r.map(x => Number(x.price_per_quintal_inr)).filter(Number.isFinite); if (prices.length) { const points = r.slice(0, 24); out.innerHTML = `<div class="result-grid"><div><span>Lowest recorded · synthetic</span><b>₹${Math.min(...prices).toLocaleString()}</b></div><div><span>Highest recorded · synthetic</span><b>₹${Math.max(...prices).toLocaleString()}</b></div><div><span>Average recorded · synthetic</span><b>₹${(prices.reduce((a, b) => a + b, 0) / prices.length).toLocaleString(undefined, { maximumFractionDigits: 2 })}</b></div></div><div class="card" style="margin:14px 0;padding:16px"><div class="chart-card-head"><div><h3>Recorded price series</h3><p>${prices.length} matching observations · synthetic reference data</p></div><span class="chart-unit">₹ / QUINTAL</span></div><div class="chart"><canvas id="marketTrend" aria-label="Recorded market prices chart"></canvas></div></div>${table(r)}`; chart('marketTrend', 'line', points.map(x => `${x.month}/${x.year}`), points.map(x => Number(x.price_per_quintal_inr) || 0), '#c28c3f', '₹ / quintal') } else out.innerHTML = '<div class="empty-state"><strong>No market records</strong>The selected state, district and crop have no matching reference observations.</div>' }
+                    if (b.dataset.action === 'fert') { r = await api('/fertilizers?crop=' + encodeURIComponent(sel('crop'))); out.innerHTML = table(r) } if (b.dataset.action === 'growth') { r = await api('/growth-stages?crop=' + encodeURIComponent(sel('crop'))); out.innerHTML = table(r) }
+                    if (b.dataset.action === 'pests') { r = await api('/pests' + (sel('crop') === 'All crops' ? '' : '?crop=' + encodeURIComponent(sel('crop')))); out.innerHTML = table(r) } if (b.dataset.action === 'diseases') { r = await api('/disease/information' + (sel('diseaseCrop') === 'All crops' ? '' : '?crop=' + encodeURIComponent(sel('diseaseCrop')))); out.innerHTML = table(r) }
+                    if (b.dataset.action === 'image') {
+                        let file = document.querySelector('#image').files[0], selectedCrop = document.querySelector('#selectedCrop')?.value; if (!selectedCrop) throw Error('Select the crop shown in the photograph first.'); if (!file) throw Error('Choose an image first.'); let recognition = null; try { const rf = new FormData(); rf.append('image', file); recognition = await api('/disease/recognize-crop', { method: 'POST', body: rf }) } catch { recognition = { available: false } }
+                        let fd = new FormData(); fd.append('image', file); fd.append('selected_crop', selectedCrop); b.disabled = true; b.dataset.original = b.textContent; b.innerHTML = '<span class="busy">Verifying crop and analyzing</span>';
+                        r = await api('/disease/predict-image', { method: 'POST', body: fd });
+                        const preds = (r.predictions || []).map(x => `<li>${esc(x.class)} · ${(Number(x.confidence) * 100).toFixed(1)}% model score${x.accepted ? ' · meets validation threshold' : ' · below validation threshold'}${diseaseKnowledgeMarkup(x.knowledge)}</li>`).join('');
+                        const title = r.diagnosis || ({ crop_mismatch: 'Crop mismatch detected', crop_uncertain: 'Unable to identify crop', unsupported_crop: 'Unsupported crop', image_quality_rejected: 'Image needs improvement', model_not_ready: 'Disease model unavailable' }[r.reason]) || 'Image validated · no diagnosis available';
+                        const cropSummary = r.selected_crop ? `<div class="result-grid"><div><span>Selected crop · disease routing</span><b>${esc(r.selected_crop)}</b><small>${r.disease_model_available === false ? 'Disease model not sufficiently trained' : 'Disease model available'}</small></div><div><span>MobileNetV3 detected crop</span><b>${esc(recognition?.detected_crop || 'Not confidently recognized')}</b><small>${recognition?.recognition_confidence == null ? 'No mapped ImageNet crop label' : (Number(recognition.recognition_confidence) * 100).toFixed(1) + '% ImageNet model score'}</small></div>${r.detected_crop ? `<div><span>Existing disease-model crop head</span><b>${esc(r.detected_crop)}</b><small>${(Number(r.crop_confidence || 0) * 100).toFixed(1)}% uncalibrated model score</small></div>` : ''}</div>${r.crop_mismatch_warning || (recognition?.detected_crop && recognition.detected_crop.toLowerCase() !== r.selected_crop.toLowerCase() ? `<div class="notice">MobileNetV3 suggested ${esc(recognition.detected_crop)}, but results are routed using your selected crop. Confirm or change the crop selection if needed.</div>` : '')}` : '';
+                        const qualityWarnings = (r.image_quality?.warnings || []).map(warning => `<li>${esc(warning)}</li>`).join('');
+                        document.querySelector('#imageOut').innerHTML = `<div class="result"><h3 class="result-title">${esc(title)}</h3><p>${esc(r.message || '')}</p>${cropSummary}${r.image ? `<small>${esc(r.image.format)} · ${r.image.width} × ${r.image.height} pixels · ${Number(r.bytes_received).toLocaleString()} bytes</small>` : ''}${qualityWarnings ? `<ul>${qualityWarnings}</ul>` : ''}${preds ? `<h4>Top supported disease scores</h4><ol>${preds}</ol><small>Scores are multi-label model outputs, not calibrated probabilities or confirmed diagnoses.</small>` : ''}${r.uncertainty_note ? `<p class="data-note">${esc(r.uncertainty_note)}</p>` : ''}${r.guidance_note ? `<p class="data-note">${esc(r.guidance_note)}</p>` : ''}<p class="data-note">The crop classifier is not a dedicated detector for non-plant images. Confirm findings with a qualified agricultural expert.</p></div>`;
+                        b.disabled = false; b.textContent = b.dataset.original;
+                    }
+                    if (b.dataset.action === 'disease-description') { const crop = document.querySelector('#selectedCrop')?.value, description = document.querySelector('#diseaseDescription')?.value || '', target = document.querySelector('#descriptionOut'); if (!crop) throw Error('Select a supported crop first.'); if (!description.trim()) throw Error('Describe the visible symptoms first.'); target.innerHTML = '<div class="empty-state"><strong>Searching crop-specific notes</strong>Comparing your description with attributed annotation evidence…</div>'; r = await api('/disease/predict-description', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ crop, description }) }); target.innerHTML = diseaseDescriptionMarkup(r) }
+                    if (b.dataset.action === 'disease-references') { const crop = document.querySelector('#selectedCrop')?.value, target = document.querySelector('#diseaseReferenceOut'); if (!crop) throw Error('Select a supported crop first.'); target.innerHTML = '<div class="empty-state"><strong>Loading crop-specific notes</strong>Reading the shared attributed registry…</div>'; r = await api('/disease/supported-labels?crop=' + encodeURIComponent(crop)); target.innerHTML = diseaseReferencesMarkup(r) }
+                    if (b.dataset.action === 'csv') { r = await api('/production?limit=5000'); let keys = Object.keys(r[0] || {}), csv = [keys.join(','), ...r.map(x => keys.map(k => JSON.stringify(x[k] ?? '')).join(','))].join('\n'), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'agrovision-production-synthetic.csv'; a.click() }
+                } catch (e) { if (!['image', 'csv'].includes(b.dataset.action)) { try { sessionStorage.removeItem(pageActionKey(current)) } catch { } } const errorTarget = b.dataset.action === 'disease-description' ? document.querySelector('#descriptionOut') : b.dataset.action === 'disease-references' ? document.querySelector('#diseaseReferenceOut') : out || document.querySelector('#imageOut'); if (errorTarget) errorTarget.innerHTML = `<div class="result"><p class="error">${esc(e.message)}</p></div>`; const busy = b.closest('.card')?.querySelector('.busy'); if (busy) { b.disabled = false; b.textContent = b.dataset.original || 'Try again' } } finally { if (showBusy) { b.disabled = false; b.textContent = b.dataset.original } }
+            });
+            document.querySelector('#image')?.addEventListener('change', e => { const f = e.target.files[0], preview = document.querySelector('#preview'); if (!f) { preview.innerHTML = ''; return } if (!['image/jpeg', 'image/png', 'image/webp'].includes(f.type) || f.size > 10_000_000) { preview.innerHTML = '<div class="result"><p class="error">Choose a JPG, PNG or WebP image under 10 MB.</p></div>'; e.target.value = ''; return } const url = URL.createObjectURL(f); preview.innerHTML = `<img class="image-preview" alt="Selected crop image preview" src="${url}"><p class="muted">${esc(f.name)} · ${(f.size / 1024).toFixed(0)} KB</p>` });
+            const upload = document.querySelector('#uploadZone'); if (upload) { upload.ondragover = e => { e.preventDefault(); upload.classList.add('dragover') }; upload.ondragleave = () => upload.classList.remove('dragover'); upload.ondrop = e => { e.preventDefault(); upload.classList.remove('dragover'); const input = upload.querySelector('#image'); if (e.dataTransfer.files.length) { input.files = e.dataTransfer.files; input.dispatchEvent(new Event('change', { bubbles: true })) } } }
+            const search = document.querySelector('#moduleSearch'); if (search) { search.onkeydown = e => { if (e.key === 'Enter') { const q = search.value.trim().toLocaleLowerCase(), match = pages.find(p => p.toLocaleLowerCase() === q) || pages.find(p => p.toLocaleLowerCase().includes(q)); if (match) { show(match); search.value = '' } else { search.setCustomValidity('No matching workspace. Try a module name.'); search.reportValidity(); setTimeout(() => search.setCustomValidity(''), 2200) } } }; search.oninput = () => search.setCustomValidity('') }
+            document.querySelector('#menuToggle').onclick = () => { const open = !document.querySelector('#sidebar').classList.contains('open'); document.querySelector('#sidebar').classList.toggle('open', open); document.querySelector('#sidebarOverlay').classList.toggle('open', open); document.querySelector('#menuToggle').setAttribute('aria-expanded', String(open)) }; document.querySelector('#sidebarOverlay').onclick = closeSidebar;
+            document.querySelector('#sidebarCollapse').onclick = () => { const shell = document.querySelector('.shell'), collapsed = shell.classList.toggle('nav-collapsed'), button = document.querySelector('#sidebarCollapse'); button.setAttribute('aria-label', collapsed ? 'Expand navigation' : 'Collapse navigation'); button.title = collapsed ? 'Expand navigation' : 'Collapse navigation'; try { localStorage.setItem('agrovision-nav-collapsed', String(collapsed)) } catch { } };
+        }
+        document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); document.querySelector('#moduleSearch').focus() } if (e.key === 'Escape') closeSidebar() });
+        window.addEventListener('popstate', syncPageFromLocation);
+        window.addEventListener('hashchange', syncPageFromLocation);
+        document.querySelector('#refreshData').addEventListener('click', init);
+        try { if (localStorage.getItem('agrovision-nav-collapsed') === 'true') { document.querySelector('.shell').classList.add('nav-collapsed'); document.querySelector('#sidebarCollapse').setAttribute('aria-label', 'Expand navigation'); document.querySelector('#sidebarCollapse').title = 'Expand navigation' } } catch { }
+        init();
+    </script>
+</body>
+
+</html>

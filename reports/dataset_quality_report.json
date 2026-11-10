@@ -1,0 +1,42 @@
+{
+  "dataset": "DigiGreen/Crop_Disease_Images",
+  "source_url": "https://huggingface.co/datasets/DigiGreen/Crop_Disease_Images",
+  "license": "CC-BY-4.0",
+  "revision": "2b18be861bddeb525c83cf2d7e07eb7f649dfed9",
+  "downloaded_at_utc": "2026-11-10T07:24:02.288038+00:00",
+  "annotation_rows_received": 1026,
+  "annotation_rows_with_valid_files": 1026,
+  "unique_raw_diagnosis_field_values": 145,
+  "unique_referenced_files": 989,
+  "unique_photo_content_hashes": 977,
+  "exact_duplicate_annotation_rows": 0,
+  "duplicate_content_file_groups": 11,
+  "valid_images": 977,
+  "corrupt_images": 0,
+  "missing_or_invalid_image_references": 0,
+  "images_with_missing_diagnosis": 0,
+  "images_with_multiple_diagnoses_preserved": 119,
+  "images_with_expert_conflicts": 33,
+  "crop_label_conflicts": 12,
+  "diagnosis_annotation_conflicts": 31,
+  "unique_supported_crop_labels": 26,
+  "unique_unsupported_rare_crop_labels": 48,
+  "unique_supported_diagnosis_labels": 28,
+  "unique_unsupported_rare_diagnosis_labels": 60,
+  "unique_crop_names": 74,
+  "unique_diagnosis_names": 88,
+  "image_split_unit": "sha256 image content; annotations from the same image are grouped before splitting",
+  "augmentation_policy": "training split only; stochastic on-the-fly views; source images are never modified",
+  "missing_references": [],
+  "corrupt_image_files": [],
+  "outputs": {
+    "cleaned_annotations": "data\\processed\\cleaned_annotations.csv",
+    "class_distribution": "reports\\class_distribution.csv",
+    "annotation_conflicts": "reports\\annotation_conflicts.csv"
+  },
+  "limitations": [
+    "A class is considered trainable only with at least 8 distinct original images.",
+    "Conflicting crop annotations are preserved and not used for crop-head supervision.",
+    "This dataset is small and imbalanced; external field evaluation remains required."
+  ]
+}

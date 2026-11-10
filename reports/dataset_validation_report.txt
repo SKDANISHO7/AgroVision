@@ -1,0 +1,85 @@
+AGROVISION SYNTHETIC DATA VALIDATION
+All generated data is synthetic and must not be interpreted as government statistics.
+
+PASS indian_locations.csv: 784 rows (minimum 784)
+PASS indian_locations.csv: no missing values
+PASS indian_locations.csv: no duplicate rows
+PASS indian_locations.csv: provenance explicitly labeled
+PASS indian_locations.csv: numeric values are finite
+PASS crop_information.csv: 30 rows (minimum 30)
+PASS crop_information.csv: no missing values
+PASS crop_information.csv: no duplicate rows
+PASS crop_information.csv: provenance explicitly labeled
+PASS crop_information.csv: numeric values are finite
+PASS crop_production.csv: 50000 rows (minimum 50000)
+PASS crop_production.csv: no missing values
+PASS crop_production.csv: no duplicate rows
+PASS crop_production.csv: provenance explicitly labeled
+PASS crop_production.csv: numeric values are finite
+PASS weather_data.csv: 20000 rows (minimum 20000)
+PASS weather_data.csv: no missing values
+PASS weather_data.csv: no duplicate rows
+PASS weather_data.csv: provenance explicitly labeled
+PASS weather_data.csv: numeric values are finite
+PASS soil_information.csv: 10000 rows (minimum 10000)
+PASS soil_information.csv: no missing values
+PASS soil_information.csv: no duplicate rows
+PASS soil_information.csv: provenance explicitly labeled
+PASS soil_information.csv: numeric values are finite
+PASS crop_recommendation.csv: 12000 rows (minimum 10000)
+PASS crop_recommendation.csv: no missing values
+PASS crop_recommendation.csv: no duplicate rows
+PASS crop_recommendation.csv: provenance explicitly labeled
+PASS crop_recommendation.csv: numeric values are finite
+PASS irrigation_data.csv: 120 rows (minimum 1)
+PASS irrigation_data.csv: no missing values
+PASS irrigation_data.csv: no duplicate rows
+PASS irrigation_data.csv: provenance explicitly labeled
+PASS irrigation_data.csv: numeric values are finite
+PASS fertilizer_data.csv: 120 rows (minimum 1)
+PASS fertilizer_data.csv: no missing values
+PASS fertilizer_data.csv: no duplicate rows
+PASS fertilizer_data.csv: provenance explicitly labeled
+PASS fertilizer_data.csv: numeric values are finite
+PASS disease_information.csv: 510 rows (minimum 500)
+PASS disease_information.csv: no missing values
+PASS disease_information.csv: no duplicate rows
+PASS disease_information.csv: provenance explicitly labeled
+PASS disease_information.csv: numeric values are finite
+PASS pest_information.csv: 120 rows (minimum 1)
+PASS pest_information.csv: no missing values
+PASS pest_information.csv: no duplicate rows
+PASS pest_information.csv: provenance explicitly labeled
+PASS pest_information.csv: numeric values are finite
+PASS growth_stages.csv: 120 rows (minimum 1)
+PASS growth_stages.csv: no missing values
+PASS growth_stages.csv: no duplicate rows
+PASS growth_stages.csv: provenance explicitly labeled
+PASS growth_stages.csv: numeric values are finite
+PASS market_prices.csv: 18000 rows (minimum 1)
+PASS market_prices.csv: no missing values
+PASS market_prices.csv: no duplicate rows
+PASS market_prices.csv: provenance explicitly labeled
+PASS market_prices.csv: numeric values are finite
+PASS farm_economics.csv: 3000 rows (minimum 1)
+PASS farm_economics.csv: no missing values
+PASS farm_economics.csv: no duplicate rows
+PASS farm_economics.csv: provenance explicitly labeled
+PASS farm_economics.csv: numeric values are finite
+PASS national administrative coverage: 36 States/UTs and 784 districts
+PASS administrative hierarchy counts: {'location': 7092, 'district': 784, 'state': 36}
+PASS administrative directory provenance labeled
+PASS subdistrict parent district foreign keys
+PASS crop_production.csv crop foreign keys
+PASS crop_recommendation.csv crop foreign keys
+PASS irrigation_data.csv crop foreign keys
+PASS fertilizer_data.csv crop foreign keys
+PASS growth_stages.csv crop foreign keys
+PASS disease_information.csv crop foreign keys
+PASS pest_information.csv crop foreign keys
+PASS farm_economics.csv crop foreign keys
+PASS market_prices.csv crop foreign keys
+PASS production = area × productivity
+PASS production state/district foreign keys
+PASS profit = revenue − expenses
+PASS total expenses sum component expenses

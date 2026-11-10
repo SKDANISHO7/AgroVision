@@ -1,0 +1,55 @@
+{
+  "label": "before",
+  "measured_at_utc": "2026-11-10T13:01:59.039932+00:00",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.4",
+  "model_version": "efficientnet_b0-digigreen-v1",
+  "architecture": "efficientnet_b0",
+  "device": "cpu",
+  "image_size": 160,
+  "test_image_count": 8,
+  "model_startup_load_ms": 5254.35,
+  "benchmark_definition": "cached in-process validate, image-quality check, preprocessing and model inference; held-out DigiGreen photos; not calibrated diagnosis accuracy",
+  "measurements": [
+    {
+      "torch_threads": 1,
+      "requests": 16,
+      "median_ms": 92.61,
+      "p95_ms": 110.17,
+      "mean_ms": 92.06,
+      "emitted_diagnoses": 2
+    },
+    {
+      "torch_threads": 2,
+      "requests": 16,
+      "median_ms": 80.9,
+      "p95_ms": 87.21,
+      "mean_ms": 79.82,
+      "emitted_diagnoses": 2
+    },
+    {
+      "torch_threads": 4,
+      "requests": 16,
+      "median_ms": 75.1,
+      "p95_ms": 84.68,
+      "mean_ms": 73.0,
+      "emitted_diagnoses": 2
+    },
+    {
+      "torch_threads": 8,
+      "requests": 16,
+      "median_ms": 77.6,
+      "p95_ms": 95.94,
+      "mean_ms": 78.07,
+      "emitted_diagnoses": 2
+    },
+    {
+      "torch_threads": 10,
+      "requests": 16,
+      "median_ms": 93.19,
+      "p95_ms": 101.11,
+      "mean_ms": 91.4,
+      "emitted_diagnoses": 2
+    }
+  ]
+}

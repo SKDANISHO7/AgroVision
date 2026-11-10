@@ -1,0 +1,13 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pandas>=2.2
+numpy>=1.26
+scikit-learn>=1.5
+matplotlib>=3.9
+joblib>=1.4
+python-multipart>=0.0.9
+email-validator>=2.0
+pytest>=8.0
+folium>=0.15
+Pillow>=10.0
+requests>=2.32

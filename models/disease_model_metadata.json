@@ -1,0 +1,1407 @@
+{
+  "model_type": "multitask_crop_and_multilabel_disease",
+  "architecture": "efficientnet_b0",
+  "model_version": "efficientnet_b0-digigreen-v1",
+  "crop_classes": [
+    "Arhar",
+    "Banana",
+    "Bean",
+    "Bitter gourd",
+    "Bottle gourd",
+    "Brinjal",
+    "Cauliflower",
+    "Chickpea",
+    "Chilli",
+    "Citrus",
+    "Cowpea",
+    "Groundnut",
+    "Guava",
+    "Maize",
+    "Mango",
+    "Mustard",
+    "Onion",
+    "Paddy",
+    "Papaya",
+    "Potato",
+    "Pumpkin",
+    "Rice",
+    "Rose",
+    "Tobacco",
+    "Tomato",
+    "Wheat"
+  ],
+  "disease_classes": [
+    "Anthracnose",
+    "Aphids",
+    "Bacterial Wilt",
+    "Common Scab",
+    "Downy Mildew",
+    "Early Blight",
+    "Fall Armyworm",
+    "Healthy",
+    "Late Blight",
+    "Leaf Curl Virus",
+    "Leaf Miner",
+    "Leaf Spot",
+    "Mango Hopper",
+    "Mealybugs",
+    "Mites",
+    "Mosaic Virus",
+    "Nitrogen Deficiency",
+    "Papaya Ring Spot Virus",
+    "Phomopsis Blight",
+    "Potassium Deficiency",
+    "Powdery Mildew",
+    "Shoot and Fruit Borer",
+    "Sigatoka Leaf Spot",
+    "Stem Borer",
+    "Thrips",
+    "Tobacco Mosaic Virus",
+    "Whiteflies",
+    "Wilt"
+  ],
+  "image_size": 160,
+  "normalization": {
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "disease_thresholds": [
+    0.5777807831764221,
+    0.5577023029327393,
+    0.41510534286499023,
+    0.1,
+    0.018256114795804024,
+    0.5231560468673706,
+    0.9,
+    0.5668789148330688,
+    0.4372488260269165,
+    0.89913010597229,
+    0.5618254542350769,
+    0.8,
+    0.4,
+    0.4610435962677002,
+    0.7870624661445618,
+    0.8467568159103394,
+    0.5314421653747559,
+    0.6,
+    0.5916600823402405,
+    0.11578348278999329,
+    0.7651239037513733,
+    0.7948516607284546,
+    0.4867807626724243,
+    0.8,
+    0.6923250555992126,
+    0.9719635248184204,
+    0.7,
+    0.574665367603302
+  ],
+  "disease_crop_map": {
+    "Arhar": [
+      "Aphids",
+      "Healthy"
+    ],
+    "Banana": [
+      "Healthy",
+      "Sigatoka Leaf Spot"
+    ],
+    "Bean": [
+      "Aphids",
+      "Healthy",
+      "Leaf Miner",
+      "Mites",
+      "Mosaic Virus",
+      "Nitrogen Deficiency",
+      "Powdery Mildew"
+    ],
+    "Bitter gourd": [
+      "Aphids",
+      "Downy Mildew",
+      "Healthy",
+      "Powdery Mildew",
+      "Whiteflies"
+    ],
+    "Bottle gourd": [
+      "Aphids",
+      "Healthy",
+      "Mosaic Virus",
+      "Powdery Mildew"
+    ],
+    "Brinjal": [
+      "Healthy",
+      "Mites",
+      "Phomopsis Blight",
+      "Potassium Deficiency",
+      "Shoot and Fruit Borer",
+      "Wilt"
+    ],
+    "Cauliflower": [
+      "Downy Mildew",
+      "Healthy"
+    ],
+    "Chickpea": [
+      "Healthy",
+      "Nitrogen Deficiency",
+      "Thrips"
+    ],
+    "Chilli": [
+      "Anthracnose",
+      "Healthy",
+      "Leaf Curl Virus",
+      "Mites",
+      "Nitrogen Deficiency",
+      "Thrips"
+    ],
+    "Citrus": [
+      "Healthy",
+      "Leaf Miner",
+      "Nitrogen Deficiency"
+    ],
+    "Cowpea": [
+      "Aphids",
+      "Healthy",
+      "Mosaic Virus"
+    ],
+    "Groundnut": [
+      "Aphids",
+      "Healthy",
+      "Leaf Miner",
+      "Leaf Spot"
+    ],
+    "Guava": [
+      "Anthracnose",
+      "Healthy",
+      "Mealybugs",
+      "Potassium Deficiency"
+    ],
+    "Maize": [
+      "Downy Mildew",
+      "Fall Armyworm",
+      "Healthy",
+      "Nitrogen Deficiency",
+      "Stem Borer"
+    ],
+    "Mango": [
+      "Anthracnose",
+      "Healthy",
+      "Mango Hopper",
+      "Mealybugs",
+      "Potassium Deficiency",
+      "Powdery Mildew"
+    ],
+    "Mustard": [
+      "Aphids",
+      "Downy Mildew",
+      "Healthy",
+      "Nitrogen Deficiency"
+    ],
+    "Onion": [
+      "Downy Mildew",
+      "Healthy",
+      "Thrips"
+    ],
+    "Paddy": [
+      "Healthy",
+      "Potassium Deficiency",
+      "Stem Borer"
+    ],
+    "Papaya": [
+      "Anthracnose",
+      "Healthy",
+      "Nitrogen Deficiency",
+      "Papaya Ring Spot Virus",
+      "Powdery Mildew"
+    ],
+    "Potato": [
+      "Aphids",
+      "Bacterial Wilt",
+      "Common Scab",
+      "Early Blight",
+      "Healthy",
+      "Late Blight",
+      "Potassium Deficiency"
+    ],
+    "Pumpkin": [
+      "Aphids",
+      "Healthy",
+      "Mosaic Virus",
+      "Nitrogen Deficiency",
+      "Powdery Mildew"
+    ],
+    "Rice": [
+      "Healthy",
+      "Stem Borer",
+      "Thrips"
+    ],
+    "Rose": [
+      "Healthy",
+      "Powdery Mildew",
+      "Thrips"
+    ],
+    "Tobacco": [
+      "Healthy",
+      "Potassium Deficiency",
+      "Tobacco Mosaic Virus",
+      "Whiteflies"
+    ],
+    "Tomato": [
+      "Bacterial Wilt",
+      "Early Blight",
+      "Healthy",
+      "Late Blight",
+      "Leaf Curl Virus",
+      "Leaf Miner",
+      "Nitrogen Deficiency",
+      "Potassium Deficiency",
+      "Thrips",
+      "Whiteflies"
+    ],
+    "Wheat": [
+      "Healthy",
+      "Nitrogen Deficiency"
+    ]
+  },
+  "crop_confidence_threshold": 0.4400061368942261,
+  "dataset_provenance": {
+    "source": "https://huggingface.co/datasets/DigiGreen/Crop_Disease_Images",
+    "repository": "DigiGreen/Crop_Disease_Images",
+    "revision": "2b18be861bddeb525c83cf2d7e07eb7f649dfed9",
+    "license": "CC-BY-4.0",
+    "attribution": "Digital Green, Crop Disease Expert Annotations (2026)"
+  },
+  "split": {
+    "train": 668,
+    "validation": 143,
+    "test": 144,
+    "unit": "sha256 image content; expert annotations grouped before split",
+    "seed": 42,
+    "test_image_ids": [
+      "020c47b90089783e48067ab4c1cd16d6a814f1e8fe68ab83d7505424a2419323",
+      "0370764733b9d924deef792acaa37f121149b2e6437274486e0c14dad00c135c",
+      "060dd0c31cc7811bfd2e64e135ceafe3532a94e608fde404d1db9462ac5e8033",
+      "06b69948c70270ef1e9bd82fd3af987c15747b0c9919b8c1c02dfe1b84ea053b",
+      "0bd5fff3ad456c9edf3156c2306e2d367e4c4cb034581f86917b0ccfc19bcc63",
+      "0c3bb01f38ebf1b6c68f52368ccce804482e05f731d16f73ad409fa82b6531b0",
+      "0dc3eb7f535c6a23755fbd887f9396c4f0dd19cba89bf26ed8e6b3aaef759b64",
+      "0e075117911c7b87902adee13f63e0712eed58f5c7a77678074e477417f668ae",
+      "0fa163658ddcc28c084e8c79d002614927ff24d655b102d285dc86cb2aae2ad0",
+      "1182884671ead70c09146788cc7772c4c24f2466184f82f8e47385cb531bbfe1",
+      "178f3f2e32e375f7bbcdbfce40f717e295eb10553a9b95f02ddff329586404aa",
+      "179eb2d9fed23fa9a43ea8b32155ca4f95a1b94114be36b27dee4bcab7a78ab4",
+      "17d5ac4d9230f8b64ffb7199a933f1b60456ad8650a7dff155780f8570f882a9",
+      "1a48f92bad9d6cf5328742487591e8e50892f6f4bd3ca175d65325d784d1b98b",
+      "1b8c6361c5bc4affe852324907b8e8cfde2aa767b99e4804d1490a9301f9926b",
+      "1be421f5df70dee83544931e4e41e3e88b51bd07df0ca979d3c19ddac232897e",
+      "1de715387a26a62fe55bee9ccbb332d8567630d49e42b4bed2b573b17927f738",
+      "1efdeab68e6ac61e6fd8961eb1f8eb7a2a19e3c57731bb2a84d690dcd46cf194",
+      "1fd946855f2b794c525812f18f7eee09b361d9b1256a634d0369392977bff58d",
+      "20eb130b3ee2dd16721934ded9bf99852450789763636e994a70c80ca8b98ac8",
+      "272893c66aca358459ff1b0c2a898fc09b9d6552deccfca0f0fb3d9b55f387ef",
+      "2ba5b9a9d62c609df83a80a2a70ef55db9e10a285713a93367ddfa3735998911",
+      "2c319280809375b4e89a68b1ad49f80b909b82a61a3a8d31c9c71bf8843489b5",
+      "2f3492d45f555287867599fc6121bdd631b191efb489a44b0de5b1f9b7b84f58",
+      "2f3c821a5c909aee62ad9a1f773c60fff2a4dbd566932af6a4ffa5215523863d",
+      "30b56afb418b839e840d1ea03bff0acbdb1774715bb86183adc263d47b015448",
+      "30ff8764128c981f7213617f62332db0d2527fdcda49d3153579ce3501aca672",
+      "32400dbe3619e395bbffabf3bdcd7468cf13cca02649840451e74ce40e242665",
+      "358f6d264f7f9ca610316c6cf8e7ddb692e420c80fc5e18a4556afada670139d",
+      "391e41a9663293d1c10b4d083ddb471894db70963ecfde1ae680ada4a53a9e1c",
+      "39cc27c9c484b394bfe9d4dd521f8bfbd7470df7c366345b0e5e39b66ac869d7",
+      "3aaa87eaefe18c82e2d4ff2589278e88b8808d50c04c261fa56a5e0dac03f517",
+      "3b4577e15c8ff514597ca352a7aad87e18c16163edc8cdefb57f6371a9ef29c4",
+      "3c2dd9329e66efa34e15bebe96b4d245de167054d03c0058e685d6395e5659eb",
+      "4013779c7690a8a33f2283a0aecb327aa9fa4a57f1cff937f112d377e7614b5b",
+      "40d011f03d41876769c11a165f5534b669f4eb24b7d4d5e10f8a637ee96f9125",
+      "424689bb484f58a3e98f538500811a12e15c43fa496edb6e90d74cea3b0b7d23",
+      "451f4ed00e6d0713896fc2924958907fa4e050ab036701005bc68791aa70b92d",
+      "45e9d6069f1c49dd0993facff5515c589894c12ac20b4bb497b8bedd79b904b7",
+      "48dd59852a5ebc5673ed3e1c71a4f8d7b86c651753cd663d3c5b8d7fe72936a5",
+      "498167948456c350c505810cb4a0e4d6952e63d379ae3d807b8dca5fe1481a29",
+      "4a94665f09e50d82954c69cf4d4f2367745a5f06b28d63df45d83446bae065af",
+      "4b8581df4b37525131b2ce498b2ac019b6858690f034e5f5a2f69a29dba3a11b",
+      "4c2a7c5469bf06ca0dad67b5acb7f47d0b89a5c7b41a5e3fad8c2596a9a3f329",
+      "4e5cb830fda31ca4f7c774bb5baaea2a98f7f84baffa62d8088effb455f5e7ec",
+      "4f97ca20a45da64bb1d5c6a1971d3a5c7990bce93e52f19345ae7970700f3f97",
+      "524e0e8e9bc654b476e33c96ad334e2d13a86f01e2e0f15d7c3c7e020e2284ec",
+      "5476235391bd92879037250e03316722a26a0a439f254058cae1a95706393f25",
+      "55b88f7161d2dfd8c69f0306df0de53d3be8214a51521098020f2aa516204254",
+      "5897020fdd579fc203893f81ba14d70123842a44ecc112cf378201690d095c3a",
+      "59d64ac700e5fd90fef9f55cea342e323005b995956307485b3d29e5e865f863",
+      "5ab850bc25ad93e13288185c0e592b3d0076eea71ac6cd74f08c25583a48d061",
+      "5c48dc9f82016af09ff56fe4f24015322d1cb25d021917eb42cb7bb025385f15",
+      "612fe48005882f576e3f1643c22c2a9b0053910157f808821c7c36c800c27e33",
+      "635c68e5b680bde92ef3f487e9000337a2014be4da36e2e3b612048d02fb60f7",
+      "63880a47a57977c693c771dce7d973d4b56051ba7ad7361b14de5740d3583527",
+      "640a7368fc7700f14d43b4112f39eaf6ed7bd8f137bc85c119d9c039f26c7fee",
+      "6eaf24b4ca27567f6ea8822b87e0f596be8fcfd674eb1d25ef3f59d46ca7c098",
+      "705de07ff893ef0c9fb20a22491c3d1a4a15399553da699021d67686b1840932",
+      "72721ff3952b95c1c97b76002a0bd1d3419cfff5e7439c2929c2e800642bd38f",
+      "751b92f582e6e0410a7e316b76b640155286fb84920fc031b5d7e637510f66af",
+      "774f6354940f6c7dc1c68840cf2320c7d47eac573f550265cf9e85323b9b6268",
+      "779fa67e94907aedd7915f21d3c5a4cb0fb8b52f21eb78ec93abbe24b6595f46",
+      "790edf5b955d060468d85d31d05944eed7b0ea8e3c48e9847e9cea37fcbf3dbe",
+      "7cee8b6e1487b79de1e81a5b417349b8a8baa17ad72a1efa5c4db54a4e182d5a",
+      "7d3c634ffdbe34378b7a75806e02df98726fbcbbd679eed066349a44f28854a8",
+      "7d8c35d6632e8dc9b6ec9fb5e4b5259be7ab8dfc6f6cf961abaddbe1fb5c232b",
+      "7e35fe8cd9033e8e52f5662ee55f338be7a63d6fbe771807eec21f2e3987a47e",
+      "7e48dc6b73f1102dd6a093e173aa0794f55ec63a82dadb689085371e83197ecb",
+      "7ef254b33f512cef2f445213afcaadac3105cb8d7f2f7347fd8ec8be6523e0f4",
+      "806f92ff7f94af1346f6376dc581c40d4900fa24f1df7f5e4742b1f7e03ce309",
+      "81e79d4ac1b99ff969d2328c9d3d40528c8576e9bb35a1762c8ae1dec17edb98",
+      "83e6aa2b411f29b4da64b97ed5e36c2d67d84bf98cbe6a90d9142e1c55a2d359",
+      "85c0c50e292a9343640cc7d89b0ea5acd02bfe75cc1c4fc12135b238fc2a6c07",
+      "86652137dc22752b0b92f4bb6c00ed6280f7411551b829d11107086f911743c0",
+      "86c450f4f11d5ea57aff8a58a8beb694ccd00fcccb540c1afdae147c0b9d4e4c",
+      "86c6a3e4c902ddc5060d164e5c43781cd15f2cda5ba0de1982cec4705a5cbffb",
+      "87fb9814fa3168653488459f5ad0364fc52cdbb58ab853c0949d49f9dd73b7d8",
+      "8929bc1b2a6336c11b3ea59e3fd4aac5b0298fdda843c8a203b921318c2c1dc6",
+      "8ab0c2d4ea4a78d618c8adeaf8022faef42d4ce022827cf192e2201d2aab5418",
+      "8c30832ceba0f48d29ea3d3d0a7a8153ef1dfdcdfbf707074851bd158b9e5735",
+      "8f7c622783d4614c8a7ec32617ddbb831ebb121ee57cf94c3613ef8ec94a3e42",
+      "915b1310f0b2c82fcba5676b8ded8b1de87d8baa6baea02c0492efbac622e195",
+      "922cfa215ed18e6dff524a9689911245903f738dd61db5b3f5cd8c3ba4792478",
+      "93d4af50c1399687f8f7eb6c7830c93d6c6bf8c8c38d23d81028f5b50e2edab9",
+      "95414549667289bf6f964e0d3ec4a25e6b4e1b96fb8a8c4495b239c439803ec5",
+      "95bd86aca11c2601bc413d369914b97e7cef7ada0ade51e1210e5362cd7e99c5",
+      "982107ffa099df7e6d60f9bc7b7ed6fb17205ed54276b737feb83e9632280aac",
+      "998d94e697b9fedd9d9b62974bfd2d36ff4bf02a2eb0133ce75c2187413cc4d6",
+      "99bfd1228e5aa5400b20771beb9de5d5a5bb5169acad8629add2d1e5553ac9d4",
+      "9a40da1ac8f4e0cdd881fd3d29bf2acc6008a3f74494bec3fb04c413e0d057d9",
+      "9bba1fa7783ae4f234205e23e2c82db50404a585b5b259a4a10dd5b8aded184d",
+      "9d57f728945710b0b94299baa0cbfe27f4c8fa3b99fe4ec1fc76ce7d68dcd727",
+      "9d8622ca0adab48040f93893d8fdbda405be4b15bbee56f8e94de8d912f3ce89",
+      "9ec5ce66309f4cd9fe86f7301676ab8c33ada9441d3fecb94d30721c949828ae",
+      "a22e4a2193e67cc6f1a4dc3d33277692b2a2bdc0ebb4fa389fc90237b0c02cb9",
+      "a4ce690eb6d8a7e829e5b91c568c67f4347f593cf846dd2e752dcf8f8963eaec",
+      "a6f359a2f14a36ce70de55ca3780d2a889502cc62206a8e53677e6ca94b606a2",
+      "aa37de6ce0a206ad9f526c64dfc03e5a30ef1247b64ceb9454765a0ab623f9f3",
+      "aaac0ab2d2a6e47708e556df1815f259c2d80eb603d04551552fe38e91f9b191",
+      "ae56c7b1d1c6a337500dfafef7d5f14cd59e8e7d891db566b3e4c7230b811e23",
+      "af0c0a4e172912196b28912619e4cbe3fe8dbfa2ea4aab6ff3aed8829d1c2738",
+      "b2f7a7b3a5cdfb82885be8bc9fc6e6e9ac15773ba3a1cb24c15d5df8097c5786",
+      "b4e3aebef058a403a2689a1a6967de5ba38c382fc5861c29894fa27cefba4974",
+      "b677cc857200c7112c30a1ea28de0d1ad6b5ebaf450b00487814f8a01a53daab",
+      "b69d4339f7813e50af3e9f7a1ae109b8766f8fdce419176c79b68d781b6cc8d4",
+      "b92efca976e6192f1aab87f3f3e291fd574c7fe274e0a103679d720f0d202daa",
+      "ba061f81c6a2ce2666df9aae97c6a5a69eae74816d774e9096403cf579360663",
+      "bb178d6ecab260c7d7a20af35af84d917e277d81057f7dff83c23162b78a417b",
+      "bcc43f8a7d20e856cc80554343033d13ea8d612403fafb8d6b80cf314f62b1a4",
+      "bda0512e52076a7fdb8002a2c3b76837a46af4b53afb687d6c8b885ac025966e",
+      "bf8e53718ee7f8913c5a8c1e99a6c745b025167dbac6e24037420e28972a110b",
+      "bfce25952bc5e23596541f72ed09cc3d7a746c85e2b0a6cf58070d8bb974171f",
+      "c0cca863f2bc0544422ce814d1f75aa49e0a8b1c59cf3396648dad2ffd157b7a",
+      "c2a68d4945317fd8e408c2de88eb899b0b07c35ba2bc4fc9e2f0bb0c1a6e1888",
+      "c375d93bb821c6dada9e0eb83b5767830d9040dbda40e203f12ecb30834b223b",
+      "c402745233d9e0e6639fdeca08d835e7b2c7215e8292f5a46b43eab009c0cdc7",
+      "c445f3ea21bddb73de9cbf5f4f95c425a97da62b754828721cb2699e4ce864a3",
+      "c703d1609557daf3e7f8090617c922e98447d89c150361568f65e9382af86a93",
+      "c73a7e7e0842142b9110aa7df2575e686b3e4e2af632693472e6c9524208bc6f",
+      "d342b9ee8ae9cd7a5cc32fed82f07b02190d5118a68849aaa0c33dffe88c65a0",
+      "d5ad109e725ab3002d596c2d91ba83c3879cc78e684d348fcccbe7871bb7807a",
+      "d7540cd626ba02e3d3a17126ef8abdc7c7633ac723c407715a942d7e5cda4b88",
+      "d79cc36aa64fc562792bdf328fd143418e18bb9a8dff1b6e9ea77cbc16090fe3",
+      "d814b76f1d921b8122bd09e9c825abdef555ec3a3b07b840ce3f15e14a7d411e",
+      "d9e6ea461f1ac65dcafc080ba77414ca04fac615f8d3fff75b9ef0863ce1e21f",
+      "ddf55bd832393f2c8eae11c9807f5f62884647f713d6d64ac339a36ab017569f",
+      "de60e452ecfa3d386d1790216dd209a33fdd466f08a1a4222d480646511114b9",
+      "e125522ed0ee841ae66c159837047092f445fdbb7f2064ebbf1b63dbee4d75e2",
+      "e190c18944a28913091728bc1e90bc9c65aae3b6ee00a52dd2444c658962a16e",
+      "e5df9005d94561b7d1b257035f2e621e1a4162402e92aec53b4aa00c284c404d",
+      "e6d1bd6eafae1df3ce04d14b6df2415a9bfba9418043f9947268ae194f2d491b",
+      "ea3efc2150fbec985e345ce67145abf12edb456b90cd8d3a5859f2d5de3dafa5",
+      "eafc3c9f0fddc5f6b3df6ca5d93b4e6c667144c5ffd61afd68a865ac70511246",
+      "eb63e0261395b7217f11ee58d5ef9e4bc939fa306a60ea58ef0ae991f61efd48",
+      "ebc14d82d0fbb759ff21e2d68a3e00279c6b21dff3d4d8bdee2e8318bf707ca1",
+      "ebe8ca5822ab455fc3b1af77c4d769cd99e7318aea60775f5cd700c74ee9b977",
+      "ec0af8804c94f73cec86a69d264a244f7db5d05d5d347f09669672b22693f2e2",
+      "ef54b241ca74aaab03bc2b7e3aac10548448c144989859c56b5e71afef36d10c",
+      "f180c1f742036cba72eb812b9dd4cbe65ad0433b73e58c3d61d8ac6f623e5148",
+      "f23e3791506887e58f538d1a7593f383b1f756c76beffd55a3ea11e386cea414",
+      "f7690502ab75dd064a5cfcc995e067b95523bbc4cb6b88dd693f879948580ae7",
+      "fcbf758e1682d872d0b8c01507be168e84fd5ee9a090d23fddcad002d38b0812",
+      "fe67ca1b6bb7db3b0cb5da66e607769e5331f70b8e8c8a642230ec3886d283f3"
+    ]
+  },
+  "selection": {
+    "criterion": "0.5 validation crop accuracy + 0.5 validation macro disease F1",
+    "candidates": [
+      {
+        "architecture": "mobilenet_v3_small",
+        "validation_selection_score": 0.27004036921737934,
+        "best_epoch": 6,
+        "history": [
+          {
+            "epoch": 1,
+            "train_loss": 4.1143374157522965,
+            "validation_loss": 3.856981160757425,
+            "crop_accuracy": 0.2,
+            "disease_macro_f1": 0.05122310773905749,
+            "selection_score": 0.12561155386952874,
+            "seconds": 41.31
+          },
+          {
+            "epoch": 2,
+            "train_loss": 3.6165384703767516,
+            "validation_loss": 3.4603219649174832,
+            "crop_accuracy": 0.3230769230769231,
+            "disease_macro_f1": 0.07818912452359442,
+            "selection_score": 0.20063302380025877,
+            "seconds": 36.9
+          },
+          {
+            "epoch": 3,
+            "train_loss": 3.1677407661597887,
+            "validation_loss": 3.183113046459385,
+            "crop_accuracy": 0.3384615384615385,
+            "disease_macro_f1": 0.071949609718333,
+            "selection_score": 0.20520557408993573,
+            "seconds": 40.96
+          },
+          {
+            "epoch": 4,
+            "train_loss": 2.7894833958791403,
+            "validation_loss": 3.032161230807538,
+            "crop_accuracy": 0.35384615384615387,
+            "disease_macro_f1": 0.08121709765362117,
+            "selection_score": 0.21753162574988752,
+            "seconds": 40.83
+          },
+          {
+            "epoch": 5,
+            "train_loss": 2.476630363635674,
+            "validation_loss": 2.918328558648383,
+            "crop_accuracy": 0.36923076923076925,
+            "disease_macro_f1": 0.15746180821072955,
+            "selection_score": 0.2633462887207494,
+            "seconds": 40.49
+          },
+          {
+            "epoch": 6,
+            "train_loss": 2.1655784709724837,
+            "validation_loss": 2.7636377761414,
+            "crop_accuracy": 0.3769230769230769,
+            "disease_macro_f1": 0.1631576615116818,
+            "selection_score": 0.27004036921737934,
+            "seconds": 41.0
+          }
+        ]
+      },
+      {
+        "architecture": "efficientnet_b0",
+        "validation_selection_score": 0.4102662473536295,
+        "best_epoch": 6,
+        "history": [
+          {
+            "epoch": 1,
+            "train_loss": 4.032221104570492,
+            "validation_loss": 3.72018315241887,
+            "crop_accuracy": 0.2230769230769231,
+            "disease_macro_f1": 0.07595617803681066,
+            "selection_score": 0.14951655055686688,
+            "seconds": 87.09
+          },
+          {
+            "epoch": 2,
+            "train_loss": 3.229969030368828,
+            "validation_loss": 3.2921229742623708,
+            "crop_accuracy": 0.35384615384615387,
+            "disease_macro_f1": 0.11421568807954154,
+            "selection_score": 0.2340309209628477,
+            "seconds": 88.89
+          },
+          {
+            "epoch": 3,
+            "train_loss": 2.600624891098388,
+            "validation_loss": 2.8108458769071354,
+            "crop_accuracy": 0.46923076923076923,
+            "disease_macro_f1": 0.13839209132064764,
+            "selection_score": 0.30381143027570845,
+            "seconds": 87.35
+          },
+          {
+            "epoch": 4,
+            "train_loss": 2.077795224989246,
+            "validation_loss": 2.569874410029058,
+            "crop_accuracy": 0.5307692307692308,
+            "disease_macro_f1": 0.16953196970577358,
+            "selection_score": 0.35015060023750216,
+            "seconds": 52.46
+          },
+          {
+            "epoch": 5,
+            "train_loss": 1.5954237705219292,
+            "validation_loss": 2.436968881767113,
+            "crop_accuracy": 0.5230769230769231,
+            "disease_macro_f1": 0.22336847771495189,
+            "selection_score": 0.3732227003959375,
+            "seconds": 54.09
+          },
+          {
+            "epoch": 6,
+            "train_loss": 1.2936863064052102,
+            "validation_loss": 2.2528334772670187,
+            "crop_accuracy": 0.5692307692307692,
+            "disease_macro_f1": 0.25130172547648977,
+            "selection_score": 0.4102662473536295,
+            "seconds": 56.08
+          }
+        ]
+      },
+      {
+        "architecture": "resnet50",
+        "validation_selection_score": 0.35603938389067624,
+        "best_epoch": 6,
+        "history": [
+          {
+            "epoch": 1,
+            "train_loss": 4.063213997972226,
+            "validation_loss": 3.7557322345413526,
+            "crop_accuracy": 0.2230769230769231,
+            "disease_macro_f1": 0.05784805268631467,
+            "selection_score": 0.14046248788161889,
+            "seconds": 101.63
+          },
+          {
+            "epoch": 2,
+            "train_loss": 3.1553170309809153,
+            "validation_loss": 3.0686768118318146,
+            "crop_accuracy": 0.4,
+            "disease_macro_f1": 0.11898809642243595,
+            "selection_score": 0.25949404821121796,
+            "seconds": 103.52
+          },
+          {
+            "epoch": 3,
+            "train_loss": 2.3290875457717988,
+            "validation_loss": 2.8531492256618045,
+            "crop_accuracy": 0.5,
+            "disease_macro_f1": 0.174400076598374,
+            "selection_score": 0.337200038299187,
+            "seconds": 108.24
+          },
+          {
+            "epoch": 4,
+            "train_loss": 1.71034549952981,
+            "validation_loss": 2.6750581764674686,
+            "crop_accuracy": 0.45384615384615384,
+            "disease_macro_f1": 0.2477534269331419,
+            "selection_score": 0.35079979038964787,
+            "seconds": 110.24
+          },
+          {
+            "epoch": 5,
+            "train_loss": 1.4586615748034266,
+            "validation_loss": 2.521518236273652,
+            "crop_accuracy": 0.5,
+            "disease_macro_f1": 0.1987739296517808,
+            "selection_score": 0.3493869648258904,
+            "seconds": 105.84
+          },
+          {
+            "epoch": 6,
+            "train_loss": 1.0518118764112097,
+            "validation_loss": 2.7150851788220707,
+            "crop_accuracy": 0.46923076923076923,
+            "disease_macro_f1": 0.2428479985505832,
+            "selection_score": 0.35603938389067624,
+            "seconds": 184.64
+          }
+        ]
+      }
+    ]
+  },
+  "evaluation": {
+    "crop": {
+      "accuracy": 0.4621212121212121,
+      "classification_report": {
+        "Arhar": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "Banana": {
+          "precision": 0.6,
+          "recall": 1.0,
+          "f1-score": 0.75,
+          "support": 3.0
+        },
+        "Bean": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1-score": 0.5,
+          "support": 4.0
+        },
+        "Bitter gourd": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "Bottle gourd": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "Brinjal": {
+          "precision": 0.5384615384615384,
+          "recall": 0.5833333333333334,
+          "f1-score": 0.56,
+          "support": 12.0
+        },
+        "Cauliflower": {
+          "precision": 0.75,
+          "recall": 0.75,
+          "f1-score": 0.75,
+          "support": 4.0
+        },
+        "Chickpea": {
+          "precision": 0.42857142857142855,
+          "recall": 1.0,
+          "f1-score": 0.6,
+          "support": 3.0
+        },
+        "Chilli": {
+          "precision": 0.8125,
+          "recall": 0.7647058823529411,
+          "f1-score": 0.7878787878787878,
+          "support": 17.0
+        },
+        "Citrus": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "Cowpea": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 1.0
+        },
+        "Groundnut": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1-score": 0.5,
+          "support": 4.0
+        },
+        "Guava": {
+          "precision": 0.25,
+          "recall": 0.5,
+          "f1-score": 0.3333333333333333,
+          "support": 2.0
+        },
+        "Maize": {
+          "precision": 0.8333333333333334,
+          "recall": 0.45454545454545453,
+          "f1-score": 0.5882352941176471,
+          "support": 11.0
+        },
+        "Mango": {
+          "precision": 0.16666666666666666,
+          "recall": 0.1111111111111111,
+          "f1-score": 0.13333333333333333,
+          "support": 9.0
+        },
+        "Mustard": {
+          "precision": 0.5,
+          "recall": 0.2,
+          "f1-score": 0.2857142857142857,
+          "support": 5.0
+        },
+        "Onion": {
+          "precision": 0.4,
+          "recall": 0.5,
+          "f1-score": 0.4444444444444444,
+          "support": 4.0
+        },
+        "Paddy": {
+          "precision": 0.2,
+          "recall": 0.5,
+          "f1-score": 0.2857142857142857,
+          "support": 2.0
+        },
+        "Papaya": {
+          "precision": 0.3333333333333333,
+          "recall": 0.3333333333333333,
+          "f1-score": 0.3333333333333333,
+          "support": 6.0
+        },
+        "Potato": {
+          "precision": 0.6666666666666666,
+          "recall": 0.42857142857142855,
+          "f1-score": 0.5217391304347826,
+          "support": 14.0
+        },
+        "Pumpkin": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1-score": 0.5,
+          "support": 2.0
+        },
+        "Rice": {
+          "precision": 0.5,
+          "recall": 0.3333333333333333,
+          "f1-score": 0.4,
+          "support": 3.0
+        },
+        "Rose": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "f1-score": 0.4,
+          "support": 2.0
+        },
+        "Tobacco": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1-score": 0.6666666666666666,
+          "support": 3.0
+        },
+        "Tomato": {
+          "precision": 0.25,
+          "recall": 0.14285714285714285,
+          "f1-score": 0.18181818181818182,
+          "support": 7.0
+        },
+        "Wheat": {
+          "precision": 0.5,
+          "recall": 0.3333333333333333,
+          "f1-score": 0.4,
+          "support": 6.0
+        },
+        "accuracy": 0.4621212121212121,
+        "macro avg": {
+          "precision": 0.3870333192448578,
+          "recall": 0.42058170587582355,
+          "f1-score": 0.38162350295342623,
+          "support": 132.0
+        },
+        "weighted avg": {
+          "precision": 0.5058819652569653,
+          "recall": 0.4621212121212121,
+          "f1-score": 0.4640609634279711,
+          "support": 132.0
+        }
+      },
+      "test_sample_count": 132
+    },
+    "disease": {
+      "micro_f1": 0.17702448210922786,
+      "macro_f1": 0.17857845933974087,
+      "micro_precision": 0.12207792207792208,
+      "micro_recall": 0.3219178082191781,
+      "subset_accuracy": 0.013888888888888888,
+      "label_count": 28,
+      "sample_count": 144
+    },
+    "test_split_source": "image_sha256_grouped_random_holdout"
+  },
+  "validation_threshold_metrics": {
+    "crop_accuracy": 0.5692307692307692,
+    "disease": {
+      "micro_f1": 0.29310344827586204,
+      "macro_f1": 0.40112659445697985,
+      "micro_precision": 0.19630484988452657,
+      "micro_recall": 0.5782312925170068,
+      "subset_accuracy": 0.02097902097902098,
+      "label_count": 28,
+      "sample_count": 143
+    }
+  },
+  "crop_threshold_validation": {
+    "target_precision": 0.7,
+    "accepted_precision": 0.7,
+    "coverage": 0.6153846153846154,
+    "accepted_validation_images": 80
+  },
+  "disease_threshold_validation": {
+    "Anthracnose": {
+      "threshold": 0.5777807831764221,
+      "validation_f1": 0.2222222222222222,
+      "validation_positive_count": 5
+    },
+    "Aphids": {
+      "threshold": 0.5577023029327393,
+      "validation_f1": 0.22641509433962265,
+      "validation_positive_count": 9
+    },
+    "Bacterial Wilt": {
+      "threshold": 0.41510534286499023,
+      "validation_f1": 0.16666666666666666,
+      "validation_positive_count": 2
+    },
+    "Common Scab": {
+      "threshold": 0.1,
+      "validation_f1": 0.05,
+      "validation_positive_count": 1
+    },
+    "Downy Mildew": {
+      "threshold": 0.018256114795804024,
+      "validation_f1": 0.032520325203252036,
+      "validation_positive_count": 2
+    },
+    "Early Blight": {
+      "threshold": 0.5231560468673706,
+      "validation_f1": 0.36363636363636365,
+      "validation_positive_count": 3
+    },
+    "Fall Armyworm": {
+      "threshold": 0.9,
+      "validation_f1": 0.75,
+      "validation_positive_count": 7
+    },
+    "Healthy": {
+      "threshold": 0.5668789148330688,
+      "validation_f1": 0.6075949367088608,
+      "validation_positive_count": 42
+    },
+    "Late Blight": {
+      "threshold": 0.4372488260269165,
+      "validation_f1": 0.18181818181818182,
+      "validation_positive_count": 2
+    },
+    "Leaf Curl Virus": {
+      "threshold": 0.89913010597229,
+      "validation_f1": 0.47619047619047616,
+      "validation_positive_count": 12
+    },
+    "Leaf Miner": {
+      "threshold": 0.5618254542350769,
+      "validation_f1": 0.2857142857142857,
+      "validation_positive_count": 3
+    },
+    "Leaf Spot": {
+      "threshold": 0.8,
+      "validation_f1": 0.6666666666666666,
+      "validation_positive_count": 2
+    },
+    "Mango Hopper": {
+      "threshold": 0.4,
+      "validation_f1": 0.4,
+      "validation_positive_count": 2
+    },
+    "Mealybugs": {
+      "threshold": 0.4610435962677002,
+      "validation_f1": 0.6666666666666666,
+      "validation_positive_count": 2
+    },
+    "Mites": {
+      "threshold": 0.7870624661445618,
+      "validation_f1": 0.35294117647058826,
+      "validation_positive_count": 7
+    },
+    "Mosaic Virus": {
+      "threshold": 0.8467568159103394,
+      "validation_f1": 0.4,
+      "validation_positive_count": 4
+    },
+    "Nitrogen Deficiency": {
+      "threshold": 0.5314421653747559,
+      "validation_f1": 0.4,
+      "validation_positive_count": 3
+    },
+    "Papaya Ring Spot Virus": {
+      "threshold": 0.6,
+      "validation_f1": 0.4,
+      "validation_positive_count": 3
+    },
+    "Phomopsis Blight": {
+      "threshold": 0.5916600823402405,
+      "validation_f1": 0.4,
+      "validation_positive_count": 2
+    },
+    "Potassium Deficiency": {
+      "threshold": 0.11578348278999329,
+      "validation_f1": 0.1,
+      "validation_positive_count": 2
+    },
+    "Powdery Mildew": {
+      "threshold": 0.7651239037513733,
+      "validation_f1": 0.3333333333333333,
+      "validation_positive_count": 7
+    },
+    "Shoot and Fruit Borer": {
+      "threshold": 0.7948516607284546,
+      "validation_f1": 0.5454545454545454,
+      "validation_positive_count": 4
+    },
+    "Sigatoka Leaf Spot": {
+      "threshold": 0.4867807626724243,
+      "validation_f1": 0.3333333333333333,
+      "validation_positive_count": 2
+    },
+    "Stem Borer": {
+      "threshold": 0.8,
+      "validation_f1": 0.5,
+      "validation_positive_count": 2
+    },
+    "Thrips": {
+      "threshold": 0.6923250555992126,
+      "validation_f1": 0.37037037037037035,
+      "validation_positive_count": 10
+    },
+    "Tobacco Mosaic Virus": {
+      "threshold": 0.9719635248184204,
+      "validation_f1": 1.0,
+      "validation_positive_count": 2
+    },
+    "Whiteflies": {
+      "threshold": 0.7,
+      "validation_f1": 0.5,
+      "validation_positive_count": 2
+    },
+    "Wilt": {
+      "threshold": 0.574665367603302,
+      "validation_f1": 0.5,
+      "validation_positive_count": 3
+    }
+  },
+  "disease_annotation_context": {
+    "Anthracnose": {
+      "evidence_type": "expert_annotation_dataset_label",
+      "source_url": "https://huggingface.co/datasets/DigiGreen/Crop_Disease_Images",
+      "image_examples": [
+        "images/00233.jpg",
+        "images/00069.jpg",
+        "images/00107.jpg"
+      ],
+      "annotation_examples": [
+        "Mango malformation (vegetative) \n\nSymptoms\nDeformed, compact inflorescences from internodes\n\nBunching (rosetting) of small leaves\n\nShort, thick malformed shoots/branches\n\nExcessive branching giving “witches’ broom” look\n\nPoor or no fruit set on affected panicles\n\nControl\nPrune and destroy malformed shoots/panicles 15–20 cm below affected part\n\nSpray NAA 200 ppm in October (pre-flowering)\n\nMaintain balanced nutrition (avoid excess nitrogen)\n\nKeep orchard clean and well aerated\n\nFollow regular monitoring and early removal",
+        "Chili Wilt Symptoms:\n\nWilting of leaves: Leaves droop and curl, especially during the heat of the day.\n\nYellowing: Yellowing of older leaves, starting from the tips.\n\nStunted growth: Plants may become stunted or fail to thrive.\n\nRoot rot: Dark, mushy roots when pulled from the soil, often accompanied by a foul smell.\n\nDieback: Death of growing tips or branches.\n\nControl Measures:\n\nResistant varieties: Use disease-resistant chili varieties.\n\nSoil drainage: Improve drainage to prevent waterlogging, which can lead to root rot.\n\nFungicide application: Apply fungicides like copper-based products or mancozeb to control fungal infections.\n\nSoil solarization: Heat the soil by covering it with plastic to kill pathogens.\n\nCrop rotation: Rotate crops to reduce pathogen buildup in the soil.\n\nProper irrigation: Avoid over-watering and ensure deep, infrequent watering.",
+        "Symptoms\nFloral: Flower clusters become thick, fleshy, and \"bunched up\" (witches' broom). They are sterile and bear no fruit.\n\nVegetative: Shoot tips grow small, crowded leaves in a \"bunchy top\" pattern, stunting growth.\n\nControl Measures\nPruning: Cut off affected panicles 15–20 cm below the cluster into healthy wood.\n\nSanitation: Burn or deeply bury all pruned material immediately.\n\nHormonal: Spray NAA (200 ppm) during the flower bud differentiation stage (typically Oct/Nov).\n\nChemical: Apply a fungicide like Carbendazim (0.1%) after pruning to prevent reinfection.\n\nMite Control: Use a miticide (e.g., Ethion) to kill bud mites that help spread the fungus."
+      ],
+      "guidance": "This class name comes from expert annotations. Verified disease-specific symptoms and treatment guidance are not included unless separately cited."
+    },
+    "Aphids": {
+      "evidence_type": "expert_annotation_dataset_label",
+      "source_url": "https://huggingface.co/datasets/DigiGreen/Crop_Disease_Images",
+      "image_examples": [
+        "images/00494.jpg",
+        "images/00311.jpg",
+        "images/00505.jpg"
+      ],
+      "annotation_examples": [
+        "The symptoms are of PLCV(Potato Leaf curl virus) at early stages, transmitted by Aphids. An integrated approach focusing on reducing the aphid vector and using certified, disease-free seed tubers. Removing affected plants and controlling aphid populations with insecticides(Imidachloprid 3ml/10liters of water or Neem oil,300ppm@5ml /liter of water) to control aphids ,to prevent virus spread.",
+        "Colonies of aphids on the leaves and pods",
+        "The cotton crop is severely infested with Mites, leaves shows typical reddish brown spots, coalesce to form bigger patches, whole leaf is affected and drops, boll is of small size and affects quality as seen in the picture"
+      ],
+      "guidance": "This class name comes from expert annotations. Verified disease-specific symptoms and treatment guidance are not included unless separately cited."
+    },
+    "Bacterial Wilt": {
+      "evidence_type": "expert_annotation_dataset_label",
+      "source_url": "https://huggingface.co/datasets/DigiGreen/Crop_Disease_Images",
+      "image_examples": [
+        "images/00789.jpg",
+        "images/00230.jpg",
+        "images/00228.jpg"
+      ],
+      "annotation_examples": [
+        "Bacterial Wilt\nCaused by Ralstonia solanacearum\n• Sudden wilting, no initial yellowing\n• Brown vascular tissue\n• Milky ooze from cut stem\n\nControl:\nRemove infected plants\nGood drainage\nCrop rotation",
+        "In the given image tomato wilt symptoms are noticed:\nYellowing of lower leaves, wilting, and drooping. Plants may die in severe cases.\n\nControl Measures:\nCultural: Use resistant varieties; rotate crops; remove and destroy infected plants; avoid waterlogging.\nBiological: Apply antagonistic fungi like Trichoderma spp. to soil.\n\nChemical: Soil drenching with fungicides like Carbendazim or Thiophanate-methyl (follow label instructions).",
+        "Potato plant dried up completely while neighboring plants are healthy\n\nProbable reasons\nBacterial wilt (Ralstonia solanacearum) – very common; sudden drying of a single plant\n\nStem/black scurf or collar rot (Rhizoctonia)\n\nTuber or stem borer damage (internal feeding cuts water flow)\n\nSevere root injury during interculture or hoeing\n\nKey symptoms to check\n\nSudden wilting and complete drying without yellowing of nearby plants\n\nWhen stem is cut and dipped in water → milky bacterial ooze (bacterial wilt)\n\nBlack lesions at collar region (Rhizoctonia)\n\nHoles or tunneling in stem (borer)\n\nControl / management\n\nUproot and destroy affected plant immediately\n\nSoil drench around affected spot with\n\nBleaching powder 10–12 kg/acre or\n\nCopper oxychloride 3 g/L (if fungal suspected)\n\nAvoid waterlogging; ensure good drainage\n\nFollow crop rotation with non-solanaceous crops\n\nUse disease-free seed tubers"
+      ],
+      "guidance": "This class name comes from expert annotations. Verified disease-specific symptoms and treatment guidance are not included unless separately cited."
+    },
+    "Common Scab": {
+      "evidence_type": "expert_annotation_dataset_label",
+      "source_url": "https://huggingface.co/datasets/DigiGreen/Crop_Disease_Images",
+      "image_examples": [
+        "images/00640.jpg",
+        "images/00846.jpg",
+        "images/00388.jpg"
+      ],
+      "annotation_examples": [
+        "symptom is not a scab \n\nPotato Leaf Roll Virus: younger leaves showing rolling \n\ncontrol measures:\nUse virus-free tubers, control aphids, and remove infected plants",
+        "Rotting of stored potatoes, typically caused by Fusarium (dry rot) or bacteria (soft rot), occurs due to high moisture, improper ventilation, and infection of wounded tubers. Prevent decay by curing at 10-15 degree centigrade\n for 10-14 days, maintaining cool (7–10°C) in dark, dry, and well-ventilated storage and promptly removing spoiled potatoes.",
+        "young leaf curling and reduced leaf size are commonly linked to potato leaf roll disease, caused by Potato leaf roll virus (PLRV)\n(option of PLRV can be added to the list of diseases this option can be added instead of scab)"
+      ],
+      "guidance": "This class name comes from expert annotations. Verified disease-specific symptoms and treatment guidance are not included unless separately cited."
+    },
+    "Downy Mildew": {
+      "evidence_type": "expert_annotation_dataset_label",
+      "source_url": "https://huggingface.co/datasets/DigiGreen/Crop_Disease_Images",
+      "image_examples": [
+        "images/00806.jpg",
+        "images/00178.jpg",
+        "images/00123.jpg"
+      ],
+      "annotation_examples": [
+        "aphid attack visible in maize leaf surface with symptoms like yellowing of leaves, the pest is not listed in the crop. which can controlled by seed treatment of thiamethoxam @3.5 gm/kg seed and conservation of natural enemies as coccinellids, chrysopids and syphids",
+        "Identified symptoms:\nWhite powdery and greyish spots on onion leaves indicate fungal diseases:\nPossible Causes\nPowdery Mildew (Leveillula taurica):\n\nWhite powdery growth on leaf surface.\nLeaves turn yellow and dry prematurely.\n\nDowny Mildew (Peronospora destructor):\nGreyish-purple mold on leaves, often with yellow patches.\nLeaves collapse under humid conditions.\n\nControl Measures\nCultural: Ensure good drainage, avoid overhead irrigation, and rotate crops.\nBiological: Spray neem oil (2%) or garlic extract as preventive.\nChemical:\nFor Powdery Mildew: Wettable sulfur (0.2%) or carbendazim (0.1%).\nFor Downy Mildew: Mancozeb (0.25%) or metalaxyl + mancozeb at 10–15 day intervals.",
+        "Ridge Gourd Downy Mildew \nSymptoms:\nYellow angular spots appear on upper leaf surfaces.\n\nGreyish or purplish mold growth on the lower side of leaves.\n\nInfected leaves turn brown, curl, and dry up.\n\nReduces photosynthesis and fruit yield.\n\nControl Measures:\nRemove and destroy infected leaves.\n\nEnsure good air circulation and avoid overhead irrigation.\n\nSpray Mancozeb 0.25% or Metalaxyl + Mancozeb 0.2%.\n\nGrow resistant or tolerant varieties if available."
+      ],
+      "guidance": "This class name comes from expert annotations. Verified disease-specific symptoms and treatment guidance are not included unless separately cited."
+    },
+    "Early Blight": {
+      "evidence_type": "expert_annotation_dataset_label",
+      "source_url": "https://huggingface.co/datasets/DigiGreen/Crop_Disease_Images",
+      "image_examples": [
+        "images/00527.jpg",
+        "images/00402.jpg",
+        "images/00591.jpg"
+      ],
+      "annotation_examples": [
+        "Early blight (Alternaria) – \n\nSymptoms:\nSmall brown spots with concentric rings\nStarts on lower leaves\nYellowing around spots\n\nControl:\nSpray Mancozeb / Chlorothalonil\nIf severe: Azoxystrobin / Tebuconazole\nRemove infected leaves",
+        "Symptoms: Notable symptoms include yellowing of the lower leaves, accompanied by the appearance of brown spots on them\n\nControl measures: Remove and destroy infected leaves; practice crop rotation and proper spacing for good air circulation.\n\nApply recommended fungicides (e.g., mancozeb or chlorothalonil) at regular intervals.",
+        "Potato Powdery Mildew — Symptoms and Control\n\nSymptoms\nWhite, powdery patches on leaves (mainly upper surface).\n\nPatches enlarge and cover leaf surface.\n\nLeaves turn yellow, dry and fall early.\n\nSevere cases reduce tuber yield.\n\nFavouring Conditions\nCool, dry weather with high humidity.\nDense crop canopy and poor air circulation.\n\nControl Measures\nEnsure proper spacing and field aeration.\nAvoid excess nitrogen fertilizer.\nSpray wettable sulphur 2 g/L at early stage.\nIf severe: spray hexaconazole 1 ml/L or penconazole 1 ml/L.\nRepeat spray at 10–12 day interval if needed.\nRemove heavily infected leaves."
+      ],
+      "guidance": "This class name comes from expert annotations. Verified disease-specific symptoms and treatment guidance are not included unless separately cited."
+    },
+    "Fall Armyworm": {
+      "evidence_type": "expert_annotation_dataset_label",
+      "source_url": "https://huggingface.co/datasets/DigiGreen/Crop_Disease_Images",
+      "image_examples": [
+        "images/00892.jpg",
+        "images/00806.jpg",
+        "images/00444.jpg"
+      ],
+      "annotation_examples": [
+        "Early infestations of FAW, apply biopesticides like azadirachtin or chemical insecticides such as chlorantraniliprole or flubendiamide to the plant's whorl.",
+        "aphid attack visible in maize leaf surface with symptoms like yellowing of leaves, the pest is not listed in the crop. which can controlled by seed treatment of thiamethoxam @3.5 gm/kg seed and conservation of natural enemies as coccinellids, chrysopids and syphids",
+        "Maize – Fall Armyworm\nPest: Spodoptera frugiperda\n\nSymptoms:\n• Window-pane damage on young leaves\n• Irregular holes in whorl leaves\n• Frass (sawdust-like excreta) inside whorl\n• Severe attack → damaged growing point\n\nControl:\nCultural:\n-Early sowing\n-Destroy egg masses & larvae\n\nBiological:\n-Spray Bt (Bacillus thuringiensis)\n-Release Trichogramma\n\nChemical (whorl application):\n-Emamectin benzoate 0.4 g/L\n-Chlorantraniliprole 0.3 ml/L\n\nSpray directed into whorl; repeat after 10–12 days if needed."
+      ],
+      "guidance": "This class name comes from expert annotations. Verified disease-specific symptoms and treatment guidance are not included unless separately cited."
+    },
+    "Healthy": {
+      "evidence_type": "expert_annotation_dataset_label",
+      "source_url": "https://huggingface.co/datasets/DigiGreen/Crop_Disease_Images",
+      "image_examples": [
+        "images/00119.jpg",
+        "images/00951.jpg",
+        "images/00630.jpg"
+      ],
+      "annotation_examples": [
+        "the crop is looking health",
+        "Rose plants leaves yellowing, may be due to Nitrogen deficiency, Application of FYM or nitrogen rich fertilisers helps to improve the fertility status of soil. Spray liquid nano urea@ 2.5 ml per liter of water to the rose plants.",
+        "Citrus leaves yellowing and curling usually indicate stress from improper watering (too much or too little), nutrient deficiencies (nitrogen, iron, magnesium), or pest infestations like aphids, thrips, or leaf miners. Immediate action includes checking soil moisture, checking for insects, and applying a balanced, micronutrient-rich citrus fertilizer."
+      ],
+      "guidance": "This class name comes from expert annotations. Verified disease-specific symptoms and treatment guidance are not included unless separately cited."
+    },
+    "Late Blight": {
+      "evidence_type": "expert_annotation_dataset_label",
+      "source_url": "https://huggingface.co/datasets/DigiGreen/Crop_Disease_Images",
+      "image_examples": [
+        "images/00506.jpg",
+        "images/00734.jpg",
+        "images/00061.jpg"
+      ],
+      "annotation_examples": [
+        "the visible issue in the potato field appears to be late blight exhibiting discoloration leading to rapid wilting and defoliation",
+        "Potato Late Blight\nCause: Phytophthora infestans\n\nSymptoms:\nWater-soaked spots on leaves\nBrown/black lesions spreading fast White fungal growth on underside\nTuber brown rot\n\nControl:\nPreventive: Mancozeb 2–2.5 g/L\nAfter appearance: Metalaxyl + Mancozeb 2 g/L\nSpray every 7–10 days in cool, humid weather\nEarly control is essential.",
+        "To treat tomato blight, immediately remove and destroy infected leaves, apply fungicides (like copper or chlorothalonil), and mulch soil to prevent splash-back."
+      ],
+      "guidance": "This class name comes from expert annotations. Verified disease-specific symptoms and treatment guidance are not included unless separately cited."
+    },
+    "Leaf Curl Virus": {
+      "evidence_type": "expert_annotation_dataset_label",
+      "source_url": "https://huggingface.co/datasets/DigiGreen/Crop_Disease_Images",
+      "image_examples": [
+        "images/00165.jpg",
+        "images/00170.jpg",
+        "images/00003.jpg"
+      ],
+      "annotation_examples": [
+        "leaf curling, crinkling, distorted and stunted growth poor flowering and fruiting",
+        "Chilli leaf curl virus has no direct chemical cure, making management entirely dependent on controlling the whitefly and aphids vector and removing infected plants. Control measures include using virus-resistant varieties, installing net barriers, deploying yellow sticky traps, and applying systemic insecticides like imidacloprid or neem oil.",
+        "causing severe leaf curling, puckering, and stunting.\ncontrol measure include\nUse of disease free seeds\nintercrop with pest resistant crop\nCrop rotation with non host crops"
+      ],
+      "guidance": "This class name comes from expert annotations. Verified disease-specific symptoms and treatment guidance are not included unless separately cited."
+    },
+    "Leaf Miner": {
+      "evidence_type": "expert_annotation_dataset_label",
+      "source_url": "https://huggingface.co/datasets/DigiGreen/Crop_Disease_Images",
+      "image_examples": [
+        "images/00578.jpg",
+        "images/00477.jpg",
+        "images/00403.jpg"
+      ],
+      "annotation_examples": [
+        "Spodoptera litura in Groundnut – Symptoms and Control\n\nSymptoms\nYoung larvae scrape the leaf surface, causing window-like feeding.\n\nOlder caterpillars eat large portions of leaves, leaving irregular holes.\n\nSevere infestation leads to heavy defoliation.\n\nPresence of green to dark brown caterpillars on leaves.\n\nCrop growth becomes weak due to loss of leaf area.\n\nControl Measures\n\nCultural control\n\nDeep summer ploughing to destroy pupae in soil.\n\nHand pick and destroy egg masses and larvae in early stages.\n\nInstall pheromone traps to monitor pest population.\n\nBiological control\n\nSpray Bacillus thuringiensis 1–2 g/L.\n\nRelease Trichogramma chilonis for biological control.\n\nBotanical control\n\nSpray Azadirachtin 2–3 ml/L.\n\nChemical control\n\nSpray Emamectin Benzoate 0.4 g/L\nor\nSpinosad 0.3 ml/L.\n\n Early management helps prevent severe leaf damage and yield loss in groundnut.",
+        "Making silvery appearance presence on the lower surface of leaves, Leaves-distorted and crinkled\ncontrol measures: Spraying of fenvalerate 0.2ml or dimethoate [Rogor] 2ml/l\nSpray application of NSKE 5%",
+        "Citrus Leaf Miner\n\nCause: Phyllocnistis citrella\n\nSymptoms\n\nSilvery zig-zag mines on young leaves\n\nLeaf curling and distortion\n\nTwisted tender flush\n\nReduced plant vigor\n\nControl\n\nAvoid excess nitrogen (reduces flush)\n\nPrune heavily infested shoots\n\nSpray neem oil (2–3 ml/L) on new flush\n\nInstall yellow sticky traps\n\nIf severe: spray abamectin or imidacloprid on tender leaves"
+      ],
+      "guidance": "This class name comes from expert annotations. Verified disease-specific symptoms and treatment guidance are not included unless separately cited."
+    },
+    "Leaf Spot": {
+      "evidence_type": "expert_annotation_dataset_label",
+      "source_url": "https://huggingface.co/datasets/DigiGreen/Crop_Disease_Images",
+      "image_examples": [
+        "images/00584.jpg",
+        "images/00288.jpg",
+        "images/00227.jpg"
+      ],
+      "annotation_examples": [
+        "the identified symptoms are \n-small holes on the leaves \n-leaf spots on the leaves \n\npossible causes  are;\nfor leaf holes are;\nPests:\nCaterpillars (e.g., Spodoptera): They feed on leaves, causing small holes.\n\nControl: Use Bacillus thuringiensis (Bt), Neem oil, or pyrethroids for caterpillar control.\n\nLeafhoppers: They cause leaf spots and small holes due to feeding.\n\nControl: Apply insecticidal soap or systemic insecticides for leafhopper management\n\nleaf spot symptoms are due to;\nEarly Leaf Spot (Cercospora arachidicola): Small spots that may grow larger, with yellow halos around them.\nControl: Apply fungicides (e.g., chlorothalonil) and practice crop rotation",
+        "Symptoms of Leaf spot with rust in Groundnut. At present  condition it can be controlled by foliar spray of Tebuconazole or Chlorothalonil@ 1ml per liter of water. For preventive measures\nSeed treatment: Before sowing, treat seeds with Trichoderma or Pseudomonas powder, or fungicides like Thiram (75%) or Indofil M-45 (75%) is very effective.",
+        "leaf spot and sunken, brown  spots on the leaves of the plant and also leaf miner infestation is visible"
+      ],
+      "guidance": "This class name comes from expert annotations. Verified disease-specific symptoms and treatment guidance are not included unless separately cited."
+    },
+    "Mango Hopper": {
+      "evidence_type": "expert_annotation_dataset_label",
+      "source_url": "https://huggingface.co/datasets/DigiGreen/Crop_Disease_Images",
+      "image_examples": [
+        "images/00175.jpg",
+        "images/00875.jpg",
+        "images/00468.jpg"
+      ],
+      "annotation_examples": [
+        "Mango Hopper \n\n\nSymptoms\n\nSap sucking on panicles\n\nFlower drying and drop\n\nHoneydew and sooty mould\n\nPoor fruit set\n\nControl\nSpray Neem oil 2–3 ml/L\n\nIf severe: Imidacloprid 0.3 ml/L or Thiamethoxam 0.25 g/L\n\nPrune canopy; keep orchard clean\n\nSpray at panicle emergence and pea stage",
+        "small blister like spots develop on the leaves and twigs. young leaves wither and dry tender twigs wither and dieback symptom appears. it can be managed by spraying P.flourescens at 3 weeks interval at 5g/ltr on flower brances also spray thiobendazole for 5 min.",
+        "symptoms looks like mango malformation appears as a \"bunchy top\" appearance where thickened, small shoots with rudimentally leaves form.Affects inflorescence (panicles), creating thick, compact, and deformed clusters that do not set fruit, often turning into a black, dry mass.control measure include spray of NAA @2/ltr"
+      ],
+      "guidance": "This class name comes from expert annotations. Verified disease-specific symptoms and treatment guidance are not included unless separately cited."
+    },
+    "Mealybugs": {
+      "evidence_type": "expert_annotation_dataset_label",
+      "source_url": "https://huggingface.co/datasets/DigiGreen/Crop_Disease_Images",
+      "image_examples": [
+        "images/00767.jpg",
+        "images/00126.jpg",
+        "images/00222.jpg"
+      ],
+      "annotation_examples": [
+        "Mealybug infested mango plants",
+        "leaves and leaf stalks are infected, severe infection cause defoliation and leaves may drop. control measure",
+        "the mango plant shows mealy bug infestation which looks like white, waxy colonies on stem"
+      ],
+      "guidance": "This class name comes from expert annotations. Verified disease-specific symptoms and treatment guidance are not included unless separately cited."
+    },
+    "Mites": {
+      "evidence_type": "expert_annotation_dataset_label",
+      "source_url": "https://huggingface.co/datasets/DigiGreen/Crop_Disease_Images",
+      "image_examples": [
+        "images/00016.jpg",
+        "images/00249.jpg",
+        "images/00438.jpg"
+      ],
+      "annotation_examples": [
+        "Brinjal mites \n\nSymptoms\nLeaves curl downward and become thick\nSilvery/bronzed leaf surface\nLeaf crinkling and narrowing\nStunted plant growth\nPoor flowering and fruit set\nMites seen on leaf underside (with lens)\n\nControl\nSpray spiromesifen 1 ml/L or propargite 2 ml/L\nAlternative: abamectin 0.5 ml/L\nBiological: neem oil 2–3 ml/L\nRemove heavily infested leaves\nAvoid excess nitrogen",
+        "symptoms eaves curl towards midrib and become deformed.\nStunted plant growth due to shortened internodes and leaves greatly reduced in size.\ncaused by whitefly\ncontrol measures : Apply Carbofuran 3G @ 4-5 Kg/acre in the mainfield to control sucking complex and insect vectors selectively.\nIf it is not possible spray the crop with systemic insecticides. Dimethoate 2ml of Acephate 1g per litre of water.",
+        "the image looks like hadda bettle/ spotted lady bird beetle which is not included i list- the leaves appear les cholorophyl/hopper burn symptoms and skeletonize entire surface.\ncontrol measure include carbaryl @3g/lt"
+      ],
+      "guidance": "This class name comes from expert annotations. Verified disease-specific symptoms and treatment guidance are not included unless separately cited."
+    },
+    "Mosaic Virus": {
+      "evidence_type": "expert_annotation_dataset_label",
+      "source_url": "https://huggingface.co/datasets/DigiGreen/Crop_Disease_Images",
+      "image_examples": [
+        "images/00906.jpg",
+        "images/00526.jpg",
+        "images/00041.jpg"
+      ],
+      "annotation_examples": [
+        "Cucumber – Powdery mildew\n\nSymptoms\n\nWhite, powdery patches on leaves\n\nYellowing, drying, and premature leaf fall\n\nReduced vine growth and yield\n\nControl\nSpray Wettable sulphur 2 g/L or Hexaconazole 1 ml/L\n\nAvoid overcrowding; ensure good air circulation\n\nCucumber – Mosaic virus\nSymptoms\nLight and dark green mosaic pattern on leaves\n\nLeaf curling, distortion, and reduced leaf size\n\nStunted plants and deformed fruits\n\nControl\nRemove and destroy infected plants\n\nControl aphids: Imidacloprid / Thiamethoxam (label dose)\n\nSpray Neem oil 2–3 ml/L regularly",
+        "irregular yellow green mottling on leaves with puckered appearence\nlesions enlarge becoming dark brown \nstunted growth",
+        "Managing Cowpea Mosaic Virus (CPMV) involves an integrated approach focusing on controlling beetle vectors, using resistant varieties, and removing infected plants early. Key strategies include spraying insecticides like imidacloprid, lambda-cyhalothrin, or neem oil, rogueing infected plants within 30 days, using virus-free seeds and managing alternate weed hosts"
+      ],
+      "guidance": "This class name comes from expert annotations. Verified disease-specific symptoms and treatment guidance are not included unless separately cited."
+    },
+    "Nitrogen Deficiency": {
+      "evidence_type": "expert_annotation_dataset_label",
+      "source_url": "https://huggingface.co/datasets/DigiGreen/Crop_Disease_Images",
+      "image_examples": [
+        "images/00454.jpg",
+        "images/00112.jpg",
+        "images/00673.jpg"
+      ],
+      "annotation_examples": [
+        "yellow discoloration and leaf damage is seen. it may be a nutrient deficiency or disease",
+        "Typical Nitrogen deficiency with yellowing of leaves and crop health is poor. Which can be controlled by use of balance fertiliser having Nitrogen. For immediate result apply foliar spray of Nano DAP@ 2.5 ml per liter of water.",
+        "the visible issue is leaf curl and possibly some yellowing or stunted growth"
+      ],
+      "guidance": "This class name comes from expert annotations. Verified disease-specific symptoms and treatment guidance are not included unless separately cited."
+    },
+    "Papaya Ring Spot Virus": {
+      "evidence_type": "expert_annotation_dataset_label",
+      "source_url": "https://huggingface.co/datasets/DigiGreen/Crop_Disease_Images",
+      "image_examples": [
+        "images/00393.jpg",
+        "images/00453.jpg",
+        "images/00031.jpg"
+      ],
+      "annotation_examples": [
+        "Leaf margin yellowing (chlorosis)\n\nSmall brown spots or necrotic patches\n\nSlight curling at the edges",
+        "Papaya Ringspot Virus (PRSV) Symptoms:\n\nYellowing of leaves, especially older ones.\n\nDeformed, distorted leaves with a mottled appearance.\n\nDark green spots or rings on yellowed leaves.\n\nStunted growth and reduced fruit yield.\n\nWidespread plant decline in advanced stages.\n\nControl Measures:\n\nRemove and destroy infected plants to prevent spread.\n\nUse resistant varieties of papaya.\n\nControl aphid vectors with insecticides or neem oil.\n\nProper spacing and crop rotation to reduce virus transmission.\n\nDisinfect tools to avoid cross-contamination.",
+        "yellow mosaic pattern on leaves \nwater-soaked spots and streaks on trunk and stem it is a virus caused by aphids (or) it may be a herbicide growth damage"
+      ],
+      "guidance": "This class name comes from expert annotations. Verified disease-specific symptoms and treatment guidance are not included unless separately cited."
+    },
+    "Phomopsis Blight": {
+      "evidence_type": "expert_annotation_dataset_label",
+      "source_url": "https://huggingface.co/datasets/DigiGreen/Crop_Disease_Images",
+      "image_examples": [
+        "images/00304.jpg",
+        "images/00438.jpg",
+        "images/00859.jpg"
+      ],
+      "annotation_examples": [
+        "collar rot: Decortications is the main symptom.\ncontrol measure: Seed treatment with 4 g of Trichoderma viride formulation per kg seed will help in reducing the disease.\nSpraying with Mancozeb @ 2g/Litre of water.",
+        "the image looks like hadda bettle/ spotted lady bird beetle which is not included i list- the leaves appear les cholorophyl/hopper burn symptoms and skeletonize entire surface.\ncontrol measure include carbaryl @3g/lt",
+        "Leaf spot in brinjal – symptoms & control\n\nSymptoms\nSmall circular brown to dark spots on leaves\n\nSpots enlarge with yellow halo\n\nSevere cases: spots merge and leaves dry/fall\n\nReduced plant vigour\n\nControl\nCultural\nRemove and destroy infected leaves\nAvoid overhead irrigation\nMaintain proper spacing and field sanitation\n\nChemical\nMancozeb 2–2.5 g/L\nChlorothalonil 2 g/L\nCarbendazim 1 g/L (if fungal leaf spot suspected)\n\nStart spray at first appearance and repeat at 10–12 day intervals if needed."
+      ],
+      "guidance": "This class name comes from expert annotations. Verified disease-specific symptoms and treatment guidance are not included unless separately cited."
+    },
+    "Potassium Deficiency": {
+      "evidence_type": "expert_annotation_dataset_label",
+      "source_url": "https://huggingface.co/datasets/DigiGreen/Crop_Disease_Images",
+      "image_examples": [
+        "images/00046.jpg",
+        "images/00056.jpg",
+        "images/00420.jpg"
+      ],
+      "annotation_examples": [
+        "the image suggests that tomato plant is likely suffering from potassium defeciency and symptoms of blossom drop and early blight disease can also be seen",
+        "Dark green plants with yellowish Leaf tips and margins",
+        "As per symptoms the guava plant leaves are having Potassium deficiency as well as leaf and bark eating caterpillar infestation. Spray water soluble Potash(KCL or KNO3)@ 2gm per liter of water. To control caterpillars spray Neem oil, 300ppm @ 5ml per liter of water or Chlorpyrifos, 20 EC@ 2ml per liter of water."
+      ],
+      "guidance": "This class name comes from expert annotations. Verified disease-specific symptoms and treatment guidance are not included unless separately cited."
+    },
+    "Powdery Mildew": {
+      "evidence_type": "expert_annotation_dataset_label",
+      "source_url": "https://huggingface.co/datasets/DigiGreen/Crop_Disease_Images",
+      "image_examples": [
+        "images/00546.jpg",
+        "images/00906.jpg",
+        "images/00125.jpg"
+      ],
+      "annotation_examples": [
+        "Powdery mildew infestation in pumpkin, which can be controlled by  application of Wettable sulphur @ 0.2%.. Preventive measures by spray of Neem oil,300ppm @ 5ml per liter of water at early stages of growth.",
+        "Cucumber – Powdery mildew\n\nSymptoms\n\nWhite, powdery patches on leaves\n\nYellowing, drying, and premature leaf fall\n\nReduced vine growth and yield\n\nControl\nSpray Wettable sulphur 2 g/L or Hexaconazole 1 ml/L\n\nAvoid overcrowding; ensure good air circulation\n\nCucumber – Mosaic virus\nSymptoms\nLight and dark green mosaic pattern on leaves\n\nLeaf curling, distortion, and reduced leaf size\n\nStunted plants and deformed fruits\n\nControl\nRemove and destroy infected plants\n\nControl aphids: Imidacloprid / Thiamethoxam (label dose)\n\nSpray Neem oil 2–3 ml/L regularly",
+        "Mango plant having severe powdery mildew. Apply neem oil, carbonic acid, or even milk (whey) for natural control. Dust with fine sulfur powder or spray Wettable Sulfur (0.2%) before flowering starts for chemical control."
+      ],
+      "guidance": "This class name comes from expert annotations. Verified disease-specific symptoms and treatment guidance are not included unless separately cited."
+    },
+    "Shoot and Fruit Borer": {
+      "evidence_type": "expert_annotation_dataset_label",
+      "source_url": "https://huggingface.co/datasets/DigiGreen/Crop_Disease_Images",
+      "image_examples": [
+        "images/00904.jpg",
+        "images/00396.jpg",
+        "images/00304.jpg"
+      ],
+      "annotation_examples": [
+        "Holes in the leaves, seems like shoot borer caterpillar and leaf eating caterpillar have eaten the leaves",
+        "Large holes on brinjal (eggplant) leaves are often caused by:\nCauses:\nCaterpillars (e.g., armyworms, fruit and shoot borer) – Feed on leaves, causing large holes.\n\nSnails and slugs – They chew holes in soft tissue.\n\nGrasshoppers – Can cause significant leaf damage by eating large chunks.\n\nControl Measures:\nHandpicking – Remove caterpillars, snails, and slugs manually.\n\nNeem oil or spinosad – Organic pesticides for caterpillars and insects.\n\nDiatomaceous earth – Apply around plants to control slugs and snails.\n\nInsecticidal soap – For soft-bodied pests like aphids or larvae.\n\nCrop rotation – Helps reduce pest buildup and prevents repeated infestations.",
+        "Fruit & Shoot Borer (Leucinodes orbonalis) and Brinjal leaf curl virus\n\nSymptoms\nTender shoots wilt and dry (dead heart).\n\nSmall holes on fruits with frass outside.\n\nLarva tunnels inside shoots and fruits.\n\nFruits become deformed and unfit for market.\n\nControl\nRemove and destroy infested shoots and fruits weekly.\n\nInstall pheromone traps (12–15/acre).\n\nSpray neem oil 2–3 ml/L or NSKE 5%.\n\nIf severe: spray emamectin benzoate 0.4 g/L or spinosad 0.3 ml/L at 7–10 day interval.\n\nAvoid continuous brinjal cropping.\n\n2) Leaf Curl Virus (Whitefly-borne)\n\nSymptoms\n\nUpward curling and crinkling of young leaves.\n\nLeaves become small, thick and puckered.\n\nPlant becomes stunted and bushy.\n\nPoor flowering and fruit set.\n\nControl\nRogue and destroy infected plants early.\n\nControl whiteflies:\nNeem oil 2–3 ml/L\n\nImidacloprid 0.3 ml/L or thiamethoxam 0.25 g/L\n\nInstall yellow sticky traps (8–10/acre).\n\nMaintain weed-free field."
+      ],
+      "guidance": "This class name comes from expert annotations. Verified disease-specific symptoms and treatment guidance are not included unless separately cited."
+    },
+    "Sigatoka Leaf Spot": {
+      "evidence_type": "expert_annotation_dataset_label",
+      "source_url": "https://huggingface.co/datasets/DigiGreen/Crop_Disease_Images",
+      "image_examples": [
+        "images/00556.jpg",
+        "images/00131.jpg",
+        "images/00854.jpg"
+      ],
+      "annotation_examples": [
+        "leaves show ellipthical spots where the centre of these spots turns to light grey color surrounded byhalo. forms irregular patches, rapid drying occurs\ncan be controlled by spraying propiconazole and mancozeb at 10-15 days interval",
+        "The symptoms as visible are most likely caused by Sigatoka, a fungal disease. Spray 3 times with Carbendazim 0.1 per cent or Propicanozole 0.1 % or Mancozeb 0.25% and teepol (sticking agent) at 10-15 days interval, as the disease starting from initial appearance of leaf specks .",
+        "Symptoms:\nRusty spots on the underside of banana leaves are usually caused by Sigatoka disease (Yellow Sigatoka), a fungal infection caused by Mycosphaerella musicola.\n\n-Symptoms: Rusty or yellow streaks/spots on the underside of leaves, later turning brown.\nCause: High humidity and poor air circulation favor fungal growth.\n\n-Management:\nRemove and destroy infected leaves.\nApply fungicides like mancozeb or copper-based sprays as per recommended guidelines.\nImprove spacing and drainage to reduce humidity."
+      ],
+      "guidance": "This class name comes from expert annotations. Verified disease-specific symptoms and treatment guidance are not included unless separately cited."
+    },
+    "Stem Borer": {
+      "evidence_type": "expert_annotation_dataset_label",
+      "source_url": "https://huggingface.co/datasets/DigiGreen/Crop_Disease_Images",
+      "image_examples": [
+        "images/00065.jpg",
+        "images/00522.jpg",
+        "images/00570.jpg"
+      ],
+      "annotation_examples": [
+        "Paddy tillers infested with stem borer, white ear-heads visible",
+        "Presence of white ear or chaffy grains during the reproductive stage of Rice crop.",
+        "symptoms: Withering and drying of central shoot -“dead heart”\nRed mining in the midrib\nBore holes visible on the stem near the nodes. Affected parts of stem may show internally tunneling of caterpillars\ncontrol measures: Spray on Carbaryl 50 WP 1.00 kg/ha (500 l spray fluid/ ha).\nMix any one of the following insecticides with sand to make\nup a total quantity of 50 kg/ha and apply in the leaf whorls :\nPhorate 10 G 8 kg/ha\nCarbofuran 3 G 17 kg/ha"
+      ],
+      "guidance": "This class name comes from expert annotations. Verified disease-specific symptoms and treatment guidance are not included unless separately cited."
+    },
+    "Thrips": {
+      "evidence_type": "expert_annotation_dataset_label",
+      "source_url": "https://huggingface.co/datasets/DigiGreen/Crop_Disease_Images",
+      "image_examples": [
+        "images/00170.jpg",
+        "images/00387.jpg",
+        "images/00457.jpg"
+      ],
+      "annotation_examples": [
+        "Chilli leaf curl virus has no direct chemical cure, making management entirely dependent on controlling the whitefly and aphids vector and removing infected plants. Control measures include using virus-resistant varieties, installing net barriers, deploying yellow sticky traps, and applying systemic insecticides like imidacloprid or neem oil.",
+        "Upward curling and deformation of leaves. Stunted growth.",
+        "Chilli – Thrips & Leaf Curl \nThrips\nPest: Scirtothrips dorsalis\nSymptoms:\n• Silvery streaks\n• Upward curling\n• Leaf tip drying\n\nControl:\n-Spinosad 0.3 ml/L\n-Neem oil 3 ml/L\n-Blue sticky traps\n\nLeaf Curl Virus\nCause: Chilli leaf curl virus\nSymptoms:\n• Severe curling\n• Small thick leaves\n• Stunted growth\n\nControl:\n-Remove infected plants\n-Control whiteflies (Imidacloprid 0.3 ml/L)\n-Yellow sticky traps\n\nThrips → silvery marks\nVirus → stunting + severe curl."
+      ],
+      "guidance": "This class name comes from expert annotations. Verified disease-specific symptoms and treatment guidance are not included unless separately cited."
+    },
+    "Tobacco Mosaic Virus": {
+      "evidence_type": "expert_annotation_dataset_label",
+      "source_url": "https://huggingface.co/datasets/DigiGreen/Crop_Disease_Images",
+      "image_examples": [
+        "images/00342.jpg",
+        "images/00588.jpg",
+        "images/00540.jpg"
+      ],
+      "annotation_examples": [
+        "Tobacco Leaf Curl Virus (TLCV)\n\nCause: Virus transmitted mainly by whiteflies.\n\nSymptoms\nUpward curling and crinkling of young leaves.\nLeaves become thick, small and leathery.\nVein thickening and vein clearing.\nPlant becomes stunted and bushy.\nPoor leaf size and reduced yield.\n\nControl Measures\nRemove and destroy infected plants early.\nControl whiteflies:\nNeem oil 2–3 ml/L\nImidacloprid 0.3 ml/L or thiamethoxam 0.25 g/L\nInstall yellow sticky traps (8–10/acre).\nMaintain weed-free field (remove alternate hosts).\nAvoid excess nitrogen",
+        "Tobacco Leaf Curl Virus – Symptoms & Control\n\nSymptoms\n\nSevere upward or downward curling of leaves\n\nLeaves become thick, crinkled, and leathery\n\nYellowing of veins and leaf margins\n\nPlants become stunted and bushy\n\nReduced leaf size and poor leaf quality\n\nIn severe cases, plants show bunchy top appearance\n\nControl Measures\n\nCultural\n\nUse healthy, virus-free seedlings\n\nRemove and destroy infected plants early\n\nMaintain proper spacing for good aeration\n\nKeep field weed-free (remove alternate hosts)\n\nUse tolerant varieties where available\n\nVector Management (Whitefly control – very important)\nThe virus spreads mainly through whiteflies.\n\nChemical (spray any one)\n\nImidacloprid 17.8 SL @ 0.3 ml/liter\n\nThiamethoxam 25 WG @ 0.25 g/liter\n\nAcetamiprid 20 SP @ 0.2 g/liter\n\nRepeat spray at 10–12 day intervals depending on whitefly population.\n\nBotanical / Integrated\n\nNeem oil @ 2–3 ml/liter\n\nNSKE 5% spray\n\nInstall yellow sticky traps (8–10 per acre)\n\nUse reflective (silver) mulch to repel whiteflies\n\nImportant: Virus cannot be cured after infection — only prevent spread by controlling whiteflies",
+        "Tobacco Leaf Curl Virus \n\nVirus: Tobacco leaf curl virus\nVector: Bemisia tabaci\n\nSymptoms: Upward curling, thick small leaves, vein thickening, stunted plants.\n\nControl:\nRemove infected plants\nYellow sticky traps\nSpray Imidacloprid 0.3 ml/L or Thiamethoxam 0.25 g/L\nMaintain field sanitation"
+      ],
+      "guidance": "This class name comes from expert annotations. Verified disease-specific symptoms and treatment guidance are not included unless separately cited."
+    },
+    "Whiteflies": {
+      "evidence_type": "expert_annotation_dataset_label",
+      "source_url": "https://huggingface.co/datasets/DigiGreen/Crop_Disease_Images",
+      "image_examples": [
+        "images/00003.jpg",
+        "images/00849.jpg",
+        "images/00526.jpg"
+      ],
+      "annotation_examples": [
+        "causing severe leaf curling, puckering, and stunting.\ncontrol measure include\nUse of disease free seeds\nintercrop with pest resistant crop\nCrop rotation with non host crops",
+        "white flies",
+        "Blackgram yellow mosaic virus \n\nSymptoms\nYellow mosaic mottling on leaves\nLeaf puckering and stunting\nReduced pod formation\n\nVector\nWhitefly\n\nControl\nUse resistant varieties\nRemove infected plants\nInstall yellow sticky traps\nSpray imidacloprid 0.3 ml/L or thiamethoxam 0.25 g/L+\nSpray neem oil 2–3 ml/L"
+      ],
+      "guidance": "This class name comes from expert annotations. Verified disease-specific symptoms and treatment guidance are not included unless separately cited."
+    },
+    "Wilt": {
+      "evidence_type": "expert_annotation_dataset_label",
+      "source_url": "https://huggingface.co/datasets/DigiGreen/Crop_Disease_Images",
+      "image_examples": [
+        "images/00843.jpg",
+        "images/00221.jpg",
+        "images/00704.jpg"
+      ],
+      "annotation_examples": [
+        "Powdery mildew in Brinjal crop, powdery mildew can be controlled by spraying Neem oil, 300ppm @ 5ml per liter of water or application of wettable sulfur (2000 ppm)@ 1gm per liter of water is effective.",
+        "Fusarium wilt / root rot in brinjal \n\nSymptoms\nGradual yellowing of lower leaves\nProgressive wilting of plant\nBrown vascular discoloration in stem\nRoot browning/rot\nPlants remain stunted\n\nControl\nUse healthy seedlings\nEnsure good drainage\nSoil application/drench Trichoderma viride 5 g/L\nDrench carbendazim 1 g/L or thiophanate methyl 1 g/L\nFollow crop rotation\nAvoid waterlogging",
+        "mites infection is visible, making a web like appearance all over the leaves. mites can be controlled by application of wettable sulfur or dicofol and biologically can be controlled by spraying predatory mites, lady beetles and lacewings"
+      ],
+      "guidance": "This class name comes from expert annotations. Verified disease-specific symptoms and treatment guidance are not included unless separately cited."
+    }
+  },
+  "augmentation": {
+    "training_only": true,
+    "saved_synthetic_images": false,
+    "transforms": [
+      "resize",
+      "horizontal/vertical flip",
+      "rotation",
+      "brightness/contrast/saturation/hue",
+      "mild Gaussian blur",
+      "low-amplitude sensor noise"
+    ]
+  },
+  "caveats": [
+    "Evaluation is from a small, source-provided dataset and image-grouped random split.",
+    "Confidence values are sigmoid/softmax model scores, not calibrated probabilities unless validation evidence says otherwise.",
+    "Disease labels are multi-label; merged expert annotations remain multi-label.",
+    "Disease detail text is not used to invent treatment or prevention advice."
+  ]
+}

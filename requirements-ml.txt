@@ -1,0 +1,6 @@
+# Install this optional set only in an environment with a compatible PyTorch wheel.
+# The core application remains usable without deep-learning dependencies.
+torch>=2.6
+torchvision>=0.21
+huggingface_hub>=0.34,<1.0
+datasets>=3.3,<5

@@ -1,0 +1,109 @@
+{
+  "dataset": "DigiGreen/Crop_Disease_Images",
+  "items": [
+    {
+      "name": "Arhar",
+      "unique_image_count": 8
+    },
+    {
+      "name": "Banana",
+      "unique_image_count": 20
+    },
+    {
+      "name": "Bean",
+      "unique_image_count": 29
+    },
+    {
+      "name": "Bitter gourd",
+      "unique_image_count": 9
+    },
+    {
+      "name": "Bottle gourd",
+      "unique_image_count": 11
+    },
+    {
+      "name": "Brinjal",
+      "unique_image_count": 80
+    },
+    {
+      "name": "Cauliflower",
+      "unique_image_count": 25
+    },
+    {
+      "name": "Chickpea",
+      "unique_image_count": 17
+    },
+    {
+      "name": "Chilli",
+      "unique_image_count": 116
+    },
+    {
+      "name": "Citrus",
+      "unique_image_count": 12
+    },
+    {
+      "name": "Cowpea",
+      "unique_image_count": 8
+    },
+    {
+      "name": "Groundnut",
+      "unique_image_count": 26
+    },
+    {
+      "name": "Guava",
+      "unique_image_count": 16
+    },
+    {
+      "name": "Maize",
+      "unique_image_count": 74
+    },
+    {
+      "name": "Mango",
+      "unique_image_count": 63
+    },
+    {
+      "name": "Mustard",
+      "unique_image_count": 32
+    },
+    {
+      "name": "Onion",
+      "unique_image_count": 23
+    },
+    {
+      "name": "Paddy",
+      "unique_image_count": 12
+    },
+    {
+      "name": "Papaya",
+      "unique_image_count": 42
+    },
+    {
+      "name": "Potato",
+      "unique_image_count": 96
+    },
+    {
+      "name": "Pumpkin",
+      "unique_image_count": 14
+    },
+    {
+      "name": "Rice",
+      "unique_image_count": 18
+    },
+    {
+      "name": "Rose",
+      "unique_image_count": 8
+    },
+    {
+      "name": "Tobacco",
+      "unique_image_count": 21
+    },
+    {
+      "name": "Tomato",
+      "unique_image_count": 47
+    },
+    {
+      "name": "Wheat",
+      "unique_image_count": 38
+    }
+  ]
+}
