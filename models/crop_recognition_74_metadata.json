@@ -1,0 +1,1460 @@
+{
+  "model": "MobileNetV3 Small",
+  "model_version": "digigreen-74crop-v1",
+  "classes": [
+    "Aparajita",
+    "Arhar",
+    "Banana",
+    "Barley",
+    "Bean",
+    "Bhindi",
+    "Bitter gourd",
+    "Bottle gourd",
+    "Brinjal",
+    "Broad bean",
+    "Cabbage",
+    "Canola",
+    "Capsicum",
+    "Carrot",
+    "Cauliflower",
+    "Chickpea",
+    "Chikoo",
+    "Chili",
+    "Chilli",
+    "Citrus",
+    "Coriander",
+    "Cotton",
+    "Cowpea",
+    "Crossandra",
+    "Cucumber",
+    "Curry leaf",
+    "Custard apple",
+    "Fruit trees",
+    "Garlic",
+    "Gram",
+    "Green gram",
+    "Groundnut",
+    "Guava",
+    "Gum",
+    "Jamun",
+    "Kidney bean",
+    "Lemon",
+    "Lemongrass",
+    "Maize",
+    "Mango",
+    "Marigold",
+    "Medicinal plants",
+    "Moong",
+    "Moringa",
+    "Mustard",
+    "Okra",
+    "Onion",
+    "Paddy",
+    "Papaya",
+    "Pea",
+    "Pearl millet",
+    "Peas",
+    "Pepper",
+    "Pigeon Pea",
+    "Pomegranate",
+    "Potato",
+    "Pumpkin",
+    "Radish",
+    "Rahi",
+    "Red gram",
+    "Rice",
+    "Ridge gourd",
+    "Rose",
+    "Sorghum",
+    "Soybean",
+    "Spinach",
+    "Sponge gourd",
+    "Squash",
+    "Strawberry",
+    "Tobacco",
+    "Tomato",
+    "Turmeric",
+    "Watermelon",
+    "Wheat"
+  ],
+  "class_counts": {
+    "Potato": {
+      "unique_images": 96,
+      "train": 72,
+      "validation": 10,
+      "test": 14,
+      "evaluation_status": "held_out"
+    },
+    "Chickpea": {
+      "unique_images": 17,
+      "train": 12,
+      "validation": 2,
+      "test": 3,
+      "evaluation_status": "held_out"
+    },
+    "Rose": {
+      "unique_images": 8,
+      "train": 6,
+      "validation": 1,
+      "test": 1,
+      "evaluation_status": "held_out"
+    },
+    "Lemon": {
+      "unique_images": 4,
+      "train": 2,
+      "validation": 1,
+      "test": 1,
+      "evaluation_status": "held_out"
+    },
+    "Wheat": {
+      "unique_images": 38,
+      "train": 28,
+      "validation": 4,
+      "test": 6,
+      "evaluation_status": "held_out"
+    },
+    "Groundnut": {
+      "unique_images": 26,
+      "train": 19,
+      "validation": 3,
+      "test": 4,
+      "evaluation_status": "held_out"
+    },
+    "Mango": {
+      "unique_images": 63,
+      "train": 48,
+      "validation": 6,
+      "test": 9,
+      "evaluation_status": "held_out"
+    },
+    "Mustard": {
+      "unique_images": 32,
+      "train": 24,
+      "validation": 3,
+      "test": 5,
+      "evaluation_status": "held_out"
+    },
+    "Chilli": {
+      "unique_images": 116,
+      "train": 87,
+      "validation": 12,
+      "test": 17,
+      "evaluation_status": "held_out"
+    },
+    "Banana": {
+      "unique_images": 20,
+      "train": 15,
+      "validation": 2,
+      "test": 3,
+      "evaluation_status": "held_out"
+    },
+    "Paddy": {
+      "unique_images": 12,
+      "train": 9,
+      "validation": 1,
+      "test": 2,
+      "evaluation_status": "held_out"
+    },
+    "Tomato": {
+      "unique_images": 47,
+      "train": 35,
+      "validation": 5,
+      "test": 7,
+      "evaluation_status": "held_out"
+    },
+    "Papaya": {
+      "unique_images": 42,
+      "train": 32,
+      "validation": 4,
+      "test": 6,
+      "evaluation_status": "held_out"
+    },
+    "Bean": {
+      "unique_images": 29,
+      "train": 22,
+      "validation": 3,
+      "test": 4,
+      "evaluation_status": "held_out"
+    },
+    "Citrus": {
+      "unique_images": 12,
+      "train": 9,
+      "validation": 1,
+      "test": 2,
+      "evaluation_status": "held_out"
+    },
+    "Cotton": {
+      "unique_images": 4,
+      "train": 2,
+      "validation": 1,
+      "test": 1,
+      "evaluation_status": "held_out"
+    },
+    "Brinjal": {
+      "unique_images": 80,
+      "train": 60,
+      "validation": 8,
+      "test": 12,
+      "evaluation_status": "held_out"
+    },
+    "Rice": {
+      "unique_images": 18,
+      "train": 13,
+      "validation": 2,
+      "test": 3,
+      "evaluation_status": "held_out"
+    },
+    "Cauliflower": {
+      "unique_images": 25,
+      "train": 19,
+      "validation": 2,
+      "test": 4,
+      "evaluation_status": "held_out"
+    },
+    "Cucumber": {
+      "unique_images": 4,
+      "train": 2,
+      "validation": 1,
+      "test": 1,
+      "evaluation_status": "held_out"
+    },
+    "Maize": {
+      "unique_images": 74,
+      "train": 56,
+      "validation": 7,
+      "test": 11,
+      "evaluation_status": "held_out"
+    },
+    "Spinach": {
+      "unique_images": 1,
+      "train": 1,
+      "validation": 0,
+      "test": 0,
+      "evaluation_status": "training_only_insufficient_images"
+    },
+    "Pumpkin": {
+      "unique_images": 14,
+      "train": 11,
+      "validation": 1,
+      "test": 2,
+      "evaluation_status": "held_out"
+    },
+    "Onion": {
+      "unique_images": 23,
+      "train": 18,
+      "validation": 2,
+      "test": 3,
+      "evaluation_status": "held_out"
+    },
+    "Pepper": {
+      "unique_images": 1,
+      "train": 1,
+      "validation": 0,
+      "test": 0,
+      "evaluation_status": "training_only_insufficient_images"
+    },
+    "Kidney bean": {
+      "unique_images": 4,
+      "train": 2,
+      "validation": 1,
+      "test": 1,
+      "evaluation_status": "held_out"
+    },
+    "Guava": {
+      "unique_images": 16,
+      "train": 12,
+      "validation": 2,
+      "test": 2,
+      "evaluation_status": "held_out"
+    },
+    "Canola": {
+      "unique_images": 3,
+      "train": 3,
+      "validation": 0,
+      "test": 0,
+      "evaluation_status": "training_only_insufficient_images"
+    },
+    "Cowpea": {
+      "unique_images": 8,
+      "train": 6,
+      "validation": 1,
+      "test": 1,
+      "evaluation_status": "held_out"
+    },
+    "Arhar": {
+      "unique_images": 8,
+      "train": 6,
+      "validation": 1,
+      "test": 1,
+      "evaluation_status": "held_out"
+    },
+    "Radish": {
+      "unique_images": 2,
+      "train": 1,
+      "validation": 0,
+      "test": 1,
+      "evaluation_status": "held_out"
+    },
+    "Tobacco": {
+      "unique_images": 21,
+      "train": 16,
+      "validation": 2,
+      "test": 3,
+      "evaluation_status": "held_out"
+    },
+    "Okra": {
+      "unique_images": 2,
+      "train": 1,
+      "validation": 0,
+      "test": 1,
+      "evaluation_status": "held_out"
+    },
+    "Bhindi": {
+      "unique_images": 3,
+      "train": 3,
+      "validation": 0,
+      "test": 0,
+      "evaluation_status": "training_only_insufficient_images"
+    },
+    "Pearl millet": {
+      "unique_images": 1,
+      "train": 1,
+      "validation": 0,
+      "test": 0,
+      "evaluation_status": "training_only_insufficient_images"
+    },
+    "Coriander": {
+      "unique_images": 3,
+      "train": 3,
+      "validation": 0,
+      "test": 0,
+      "evaluation_status": "training_only_insufficient_images"
+    },
+    "Cabbage": {
+      "unique_images": 7,
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "evaluation_status": "held_out"
+    },
+    "Sorghum": {
+      "unique_images": 1,
+      "train": 1,
+      "validation": 0,
+      "test": 0,
+      "evaluation_status": "training_only_insufficient_images"
+    },
+    "Gum": {
+      "unique_images": 1,
+      "train": 1,
+      "validation": 0,
+      "test": 0,
+      "evaluation_status": "training_only_insufficient_images"
+    },
+    "Ridge gourd": {
+      "unique_images": 6,
+      "train": 4,
+      "validation": 1,
+      "test": 1,
+      "evaluation_status": "held_out"
+    },
+    "Garlic": {
+      "unique_images": 6,
+      "train": 4,
+      "validation": 1,
+      "test": 1,
+      "evaluation_status": "held_out"
+    },
+    "Bitter gourd": {
+      "unique_images": 9,
+      "train": 7,
+      "validation": 1,
+      "test": 1,
+      "evaluation_status": "held_out"
+    },
+    "Carrot": {
+      "unique_images": 1,
+      "train": 1,
+      "validation": 0,
+      "test": 0,
+      "evaluation_status": "training_only_insufficient_images"
+    },
+    "Aparajita": {
+      "unique_images": 1,
+      "train": 1,
+      "validation": 0,
+      "test": 0,
+      "evaluation_status": "training_only_insufficient_images"
+    },
+    "Chili": {
+      "unique_images": 1,
+      "train": 1,
+      "validation": 0,
+      "test": 0,
+      "evaluation_status": "training_only_insufficient_images"
+    },
+    "Bottle gourd": {
+      "unique_images": 11,
+      "train": 8,
+      "validation": 1,
+      "test": 2,
+      "evaluation_status": "held_out"
+    },
+    "Turmeric": {
+      "unique_images": 2,
+      "train": 1,
+      "validation": 0,
+      "test": 1,
+      "evaluation_status": "held_out"
+    },
+    "Peas": {
+      "unique_images": 5,
+      "train": 3,
+      "validation": 1,
+      "test": 1,
+      "evaluation_status": "held_out"
+    },
+    "Rahi": {
+      "unique_images": 1,
+      "train": 1,
+      "validation": 0,
+      "test": 0,
+      "evaluation_status": "training_only_insufficient_images"
+    },
+    "Green gram": {
+      "unique_images": 1,
+      "train": 1,
+      "validation": 0,
+      "test": 0,
+      "evaluation_status": "training_only_insufficient_images"
+    },
+    "Watermelon": {
+      "unique_images": 3,
+      "train": 3,
+      "validation": 0,
+      "test": 0,
+      "evaluation_status": "training_only_insufficient_images"
+    },
+    "Pigeon Pea": {
+      "unique_images": 2,
+      "train": 1,
+      "validation": 0,
+      "test": 1,
+      "evaluation_status": "held_out"
+    },
+    "Custard apple": {
+      "unique_images": 1,
+      "train": 1,
+      "validation": 0,
+      "test": 0,
+      "evaluation_status": "training_only_insufficient_images"
+    },
+    "Chikoo": {
+      "unique_images": 1,
+      "train": 1,
+      "validation": 0,
+      "test": 0,
+      "evaluation_status": "training_only_insufficient_images"
+    },
+    "Squash": {
+      "unique_images": 1,
+      "train": 1,
+      "validation": 0,
+      "test": 0,
+      "evaluation_status": "training_only_insufficient_images"
+    },
+    "Marigold": {
+      "unique_images": 1,
+      "train": 1,
+      "validation": 0,
+      "test": 0,
+      "evaluation_status": "training_only_insufficient_images"
+    },
+    "Fruit trees": {
+      "unique_images": 1,
+      "train": 1,
+      "validation": 0,
+      "test": 0,
+      "evaluation_status": "training_only_insufficient_images"
+    },
+    "Pomegranate": {
+      "unique_images": 2,
+      "train": 1,
+      "validation": 0,
+      "test": 1,
+      "evaluation_status": "held_out"
+    },
+    "Strawberry": {
+      "unique_images": 1,
+      "train": 1,
+      "validation": 0,
+      "test": 0,
+      "evaluation_status": "training_only_insufficient_images"
+    },
+    "Moringa": {
+      "unique_images": 2,
+      "train": 1,
+      "validation": 0,
+      "test": 1,
+      "evaluation_status": "held_out"
+    },
+    "Barley": {
+      "unique_images": 1,
+      "train": 1,
+      "validation": 0,
+      "test": 0,
+      "evaluation_status": "training_only_insufficient_images"
+    },
+    "Red gram": {
+      "unique_images": 2,
+      "train": 1,
+      "validation": 0,
+      "test": 1,
+      "evaluation_status": "held_out"
+    },
+    "Sponge gourd": {
+      "unique_images": 2,
+      "train": 1,
+      "validation": 0,
+      "test": 1,
+      "evaluation_status": "held_out"
+    },
+    "Curry leaf": {
+      "unique_images": 1,
+      "train": 1,
+      "validation": 0,
+      "test": 0,
+      "evaluation_status": "training_only_insufficient_images"
+    },
+    "Pea": {
+      "unique_images": 3,
+      "train": 3,
+      "validation": 0,
+      "test": 0,
+      "evaluation_status": "training_only_insufficient_images"
+    },
+    "Medicinal plants": {
+      "unique_images": 1,
+      "train": 1,
+      "validation": 0,
+      "test": 0,
+      "evaluation_status": "training_only_insufficient_images"
+    },
+    "Moong": {
+      "unique_images": 1,
+      "train": 1,
+      "validation": 0,
+      "test": 0,
+      "evaluation_status": "training_only_insufficient_images"
+    },
+    "Lemongrass": {
+      "unique_images": 1,
+      "train": 1,
+      "validation": 0,
+      "test": 0,
+      "evaluation_status": "training_only_insufficient_images"
+    },
+    "Soybean": {
+      "unique_images": 2,
+      "train": 1,
+      "validation": 0,
+      "test": 1,
+      "evaluation_status": "held_out"
+    },
+    "Capsicum": {
+      "unique_images": 1,
+      "train": 1,
+      "validation": 0,
+      "test": 0,
+      "evaluation_status": "training_only_insufficient_images"
+    },
+    "Broad bean": {
+      "unique_images": 1,
+      "train": 1,
+      "validation": 0,
+      "test": 0,
+      "evaluation_status": "training_only_insufficient_images"
+    },
+    "Jamun": {
+      "unique_images": 1,
+      "train": 1,
+      "validation": 0,
+      "test": 0,
+      "evaluation_status": "training_only_insufficient_images"
+    },
+    "Crossandra": {
+      "unique_images": 1,
+      "train": 1,
+      "validation": 0,
+      "test": 0,
+      "evaluation_status": "training_only_insufficient_images"
+    },
+    "Gram": {
+      "unique_images": 2,
+      "train": 1,
+      "validation": 0,
+      "test": 1,
+      "evaluation_status": "held_out"
+    }
+  },
+  "image_size": 160,
+  "normalization": {
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "split_unit": "SHA-256 unique image id, disjoint splits",
+  "augmentation": "training-only random flips/rotation/color jitter; class-balanced replacement sampler; no synthetic images written",
+  "pretrained_checkpoint": "mobilenet_v3_small-047dcff4.pth",
+  "device": "cpu",
+  "epochs": 12,
+  "best_validation_accuracy": 0.2736842105263158,
+  "evaluation": {
+    "test_images": 146,
+    "accuracy": 0.2328767123287671,
+    "classification_report": {
+      "Aparajita": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "Arhar": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "Banana": {
+        "precision": 0.2222222222222222,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.3333333333333333,
+        "support": 3.0
+      },
+      "Barley": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "Bean": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 4.0
+      },
+      "Bhindi": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "Bitter gourd": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "Bottle gourd": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 2.0
+      },
+      "Brinjal": {
+        "precision": 0.375,
+        "recall": 0.25,
+        "f1-score": 0.3,
+        "support": 12.0
+      },
+      "Broad bean": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "Cabbage": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "Canola": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "Capsicum": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "Carrot": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "Cauliflower": {
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1-score": 0.5,
+        "support": 4.0
+      },
+      "Chickpea": {
+        "precision": 0.16666666666666666,
+        "recall": 0.3333333333333333,
+        "f1-score": 0.2222222222222222,
+        "support": 3.0
+      },
+      "Chikoo": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "Chili": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "Chilli": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 17.0
+      },
+      "Citrus": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 2.0
+      },
+      "Coriander": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "Cotton": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "Cowpea": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "Crossandra": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "Cucumber": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "Curry leaf": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "Custard apple": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "Fruit trees": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "Garlic": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "Gram": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "Green gram": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "Groundnut": {
+        "precision": 0.25,
+        "recall": 0.5,
+        "f1-score": 0.3333333333333333,
+        "support": 4.0
+      },
+      "Guava": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 2.0
+      },
+      "Gum": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "Jamun": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "Kidney bean": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "Lemon": {
+        "precision": 0.2,
+        "recall": 1.0,
+        "f1-score": 0.3333333333333333,
+        "support": 1.0
+      },
+      "Lemongrass": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "Maize": {
+        "precision": 0.5384615384615384,
+        "recall": 0.6363636363636364,
+        "f1-score": 0.5833333333333334,
+        "support": 11.0
+      },
+      "Mango": {
+        "precision": 0.6,
+        "recall": 0.3333333333333333,
+        "f1-score": 0.42857142857142855,
+        "support": 9.0
+      },
+      "Marigold": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "Medicinal plants": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "Moong": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "Moringa": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "Mustard": {
+        "precision": 0.5,
+        "recall": 0.2,
+        "f1-score": 0.2857142857142857,
+        "support": 5.0
+      },
+      "Okra": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "Onion": {
+        "precision": 0.3333333333333333,
+        "recall": 0.3333333333333333,
+        "f1-score": 0.3333333333333333,
+        "support": 3.0
+      },
+      "Paddy": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1-score": 0.6666666666666666,
+        "support": 2.0
+      },
+      "Papaya": {
+        "precision": 0.5,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.5714285714285714,
+        "support": 6.0
+      },
+      "Pea": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "Pearl millet": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "Peas": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "Pepper": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "Pigeon Pea": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "Pomegranate": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "Potato": {
+        "precision": 0.15384615384615385,
+        "recall": 0.14285714285714285,
+        "f1-score": 0.14814814814814814,
+        "support": 14.0
+      },
+      "Pumpkin": {
+        "precision": 0.25,
+        "recall": 0.5,
+        "f1-score": 0.3333333333333333,
+        "support": 2.0
+      },
+      "Radish": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "Rahi": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "Red gram": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "Rice": {
+        "precision": 0.16666666666666666,
+        "recall": 0.3333333333333333,
+        "f1-score": 0.2222222222222222,
+        "support": 3.0
+      },
+      "Ridge gourd": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "Rose": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "Sorghum": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "Soybean": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "Spinach": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "Sponge gourd": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "Squash": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "Strawberry": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "Tobacco": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 3.0
+      },
+      "Tomato": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 7.0
+      },
+      "Turmeric": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "Watermelon": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "Wheat": {
+        "precision": 0.25,
+        "recall": 0.16666666666666666,
+        "f1-score": 0.2,
+        "support": 6.0
+      },
+      "accuracy": 0.2328767123287671,
+      "macro avg": {
+        "precision": 0.07440806190806191,
+        "recall": 0.10219667719667719,
+        "f1-score": 0.07831045331045332,
+        "support": 146.0
+      },
+      "weighted avg": {
+        "precision": 0.22153143659992977,
+        "recall": 0.2328767123287671,
+        "f1-score": 0.21236319489744146,
+        "support": 146.0
+      }
+    },
+    "per_crop": {
+      "Aparajita": {
+        "support": 0,
+        "accuracy": null,
+        "status": "not_testable_insufficient_images"
+      },
+      "Arhar": {
+        "support": 1,
+        "accuracy": 0.0,
+        "status": "held_out"
+      },
+      "Banana": {
+        "support": 3,
+        "accuracy": 0.6666666666666666,
+        "status": "held_out"
+      },
+      "Barley": {
+        "support": 0,
+        "accuracy": null,
+        "status": "not_testable_insufficient_images"
+      },
+      "Bean": {
+        "support": 4,
+        "accuracy": 0.0,
+        "status": "held_out"
+      },
+      "Bhindi": {
+        "support": 0,
+        "accuracy": null,
+        "status": "not_testable_insufficient_images"
+      },
+      "Bitter gourd": {
+        "support": 1,
+        "accuracy": 0.0,
+        "status": "held_out"
+      },
+      "Bottle gourd": {
+        "support": 2,
+        "accuracy": 0.0,
+        "status": "held_out"
+      },
+      "Brinjal": {
+        "support": 12,
+        "accuracy": 0.25,
+        "status": "held_out"
+      },
+      "Broad bean": {
+        "support": 0,
+        "accuracy": null,
+        "status": "not_testable_insufficient_images"
+      },
+      "Cabbage": {
+        "support": 1,
+        "accuracy": 0.0,
+        "status": "held_out"
+      },
+      "Canola": {
+        "support": 0,
+        "accuracy": null,
+        "status": "not_testable_insufficient_images"
+      },
+      "Capsicum": {
+        "support": 0,
+        "accuracy": null,
+        "status": "not_testable_insufficient_images"
+      },
+      "Carrot": {
+        "support": 0,
+        "accuracy": null,
+        "status": "not_testable_insufficient_images"
+      },
+      "Cauliflower": {
+        "support": 4,
+        "accuracy": 0.5,
+        "status": "held_out"
+      },
+      "Chickpea": {
+        "support": 3,
+        "accuracy": 0.3333333333333333,
+        "status": "held_out"
+      },
+      "Chikoo": {
+        "support": 0,
+        "accuracy": null,
+        "status": "not_testable_insufficient_images"
+      },
+      "Chili": {
+        "support": 0,
+        "accuracy": null,
+        "status": "not_testable_insufficient_images"
+      },
+      "Chilli": {
+        "support": 17,
+        "accuracy": 0.0,
+        "status": "held_out"
+      },
+      "Citrus": {
+        "support": 2,
+        "accuracy": 0.0,
+        "status": "held_out"
+      },
+      "Coriander": {
+        "support": 0,
+        "accuracy": null,
+        "status": "not_testable_insufficient_images"
+      },
+      "Cotton": {
+        "support": 1,
+        "accuracy": 0.0,
+        "status": "held_out"
+      },
+      "Cowpea": {
+        "support": 1,
+        "accuracy": 0.0,
+        "status": "held_out"
+      },
+      "Crossandra": {
+        "support": 0,
+        "accuracy": null,
+        "status": "not_testable_insufficient_images"
+      },
+      "Cucumber": {
+        "support": 1,
+        "accuracy": 0.0,
+        "status": "held_out"
+      },
+      "Curry leaf": {
+        "support": 0,
+        "accuracy": null,
+        "status": "not_testable_insufficient_images"
+      },
+      "Custard apple": {
+        "support": 0,
+        "accuracy": null,
+        "status": "not_testable_insufficient_images"
+      },
+      "Fruit trees": {
+        "support": 0,
+        "accuracy": null,
+        "status": "not_testable_insufficient_images"
+      },
+      "Garlic": {
+        "support": 1,
+        "accuracy": 0.0,
+        "status": "held_out"
+      },
+      "Gram": {
+        "support": 1,
+        "accuracy": 0.0,
+        "status": "held_out"
+      },
+      "Green gram": {
+        "support": 0,
+        "accuracy": null,
+        "status": "not_testable_insufficient_images"
+      },
+      "Groundnut": {
+        "support": 4,
+        "accuracy": 0.5,
+        "status": "held_out"
+      },
+      "Guava": {
+        "support": 2,
+        "accuracy": 0.0,
+        "status": "held_out"
+      },
+      "Gum": {
+        "support": 0,
+        "accuracy": null,
+        "status": "not_testable_insufficient_images"
+      },
+      "Jamun": {
+        "support": 0,
+        "accuracy": null,
+        "status": "not_testable_insufficient_images"
+      },
+      "Kidney bean": {
+        "support": 1,
+        "accuracy": 0.0,
+        "status": "held_out"
+      },
+      "Lemon": {
+        "support": 1,
+        "accuracy": 1.0,
+        "status": "held_out"
+      },
+      "Lemongrass": {
+        "support": 0,
+        "accuracy": null,
+        "status": "not_testable_insufficient_images"
+      },
+      "Maize": {
+        "support": 11,
+        "accuracy": 0.6363636363636364,
+        "status": "held_out"
+      },
+      "Mango": {
+        "support": 9,
+        "accuracy": 0.3333333333333333,
+        "status": "held_out"
+      },
+      "Marigold": {
+        "support": 0,
+        "accuracy": null,
+        "status": "not_testable_insufficient_images"
+      },
+      "Medicinal plants": {
+        "support": 0,
+        "accuracy": null,
+        "status": "not_testable_insufficient_images"
+      },
+      "Moong": {
+        "support": 0,
+        "accuracy": null,
+        "status": "not_testable_insufficient_images"
+      },
+      "Moringa": {
+        "support": 1,
+        "accuracy": 0.0,
+        "status": "held_out"
+      },
+      "Mustard": {
+        "support": 5,
+        "accuracy": 0.2,
+        "status": "held_out"
+      },
+      "Okra": {
+        "support": 1,
+        "accuracy": 0.0,
+        "status": "held_out"
+      },
+      "Onion": {
+        "support": 3,
+        "accuracy": 0.3333333333333333,
+        "status": "held_out"
+      },
+      "Paddy": {
+        "support": 2,
+        "accuracy": 1.0,
+        "status": "held_out"
+      },
+      "Papaya": {
+        "support": 6,
+        "accuracy": 0.6666666666666666,
+        "status": "held_out"
+      },
+      "Pea": {
+        "support": 0,
+        "accuracy": null,
+        "status": "not_testable_insufficient_images"
+      },
+      "Pearl millet": {
+        "support": 0,
+        "accuracy": null,
+        "status": "not_testable_insufficient_images"
+      },
+      "Peas": {
+        "support": 1,
+        "accuracy": 0.0,
+        "status": "held_out"
+      },
+      "Pepper": {
+        "support": 0,
+        "accuracy": null,
+        "status": "not_testable_insufficient_images"
+      },
+      "Pigeon Pea": {
+        "support": 1,
+        "accuracy": 0.0,
+        "status": "held_out"
+      },
+      "Pomegranate": {
+        "support": 1,
+        "accuracy": 0.0,
+        "status": "held_out"
+      },
+      "Potato": {
+        "support": 14,
+        "accuracy": 0.14285714285714285,
+        "status": "held_out"
+      },
+      "Pumpkin": {
+        "support": 2,
+        "accuracy": 0.5,
+        "status": "held_out"
+      },
+      "Radish": {
+        "support": 1,
+        "accuracy": 0.0,
+        "status": "held_out"
+      },
+      "Rahi": {
+        "support": 0,
+        "accuracy": null,
+        "status": "not_testable_insufficient_images"
+      },
+      "Red gram": {
+        "support": 1,
+        "accuracy": 0.0,
+        "status": "held_out"
+      },
+      "Rice": {
+        "support": 3,
+        "accuracy": 0.3333333333333333,
+        "status": "held_out"
+      },
+      "Ridge gourd": {
+        "support": 1,
+        "accuracy": 0.0,
+        "status": "held_out"
+      },
+      "Rose": {
+        "support": 1,
+        "accuracy": 0.0,
+        "status": "held_out"
+      },
+      "Sorghum": {
+        "support": 0,
+        "accuracy": null,
+        "status": "not_testable_insufficient_images"
+      },
+      "Soybean": {
+        "support": 1,
+        "accuracy": 0.0,
+        "status": "held_out"
+      },
+      "Spinach": {
+        "support": 0,
+        "accuracy": null,
+        "status": "not_testable_insufficient_images"
+      },
+      "Sponge gourd": {
+        "support": 1,
+        "accuracy": 0.0,
+        "status": "held_out"
+      },
+      "Squash": {
+        "support": 0,
+        "accuracy": null,
+        "status": "not_testable_insufficient_images"
+      },
+      "Strawberry": {
+        "support": 0,
+        "accuracy": null,
+        "status": "not_testable_insufficient_images"
+      },
+      "Tobacco": {
+        "support": 3,
+        "accuracy": 0.0,
+        "status": "held_out"
+      },
+      "Tomato": {
+        "support": 7,
+        "accuracy": 0.0,
+        "status": "held_out"
+      },
+      "Turmeric": {
+        "support": 1,
+        "accuracy": 0.0,
+        "status": "held_out"
+      },
+      "Watermelon": {
+        "support": 0,
+        "accuracy": null,
+        "status": "not_testable_insufficient_images"
+      },
+      "Wheat": {
+        "support": 6,
+        "accuracy": 0.16666666666666666,
+        "status": "held_out"
+      }
+    }
+  },
+  "trained_seconds": 389.46,
+  "caveats": [
+    "Synthetic views are augmentations of original photos, not independent evidence.",
+    "Crops without held-out originals are marked not_testable.",
+    "Rare classes can be memorized; scores are not calibrated probabilities or field validation."
+  ]
+}

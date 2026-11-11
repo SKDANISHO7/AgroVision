@@ -73,6 +73,8 @@ Cleaning creates `data/processed/cleaned_annotations.csv`, `reports/dataset_qual
 
 The current trained EfficientNet-B0 supports 26 crops and 28 diagnosis labels. On a SHA256 image-grouped 144-image test split (seed 42), crop accuracy was 46.2% (132 crop-labeled photos) and disease macro-F1 was 17.9%. This is an initial baseline, not field validation; labels with fewer than eight unique photos are excluded. Full class metrics and architecture comparisons are stored in `reports/disease_model_evaluation.json` and `models/disease_model_metadata.json`.
 
+Crop recognition is a separate MobileNetV3 Small model initialized from the locally cached TorchVision ImageNet checkpoint and fine-tuned on all 74 DigiGreen crop labels. Run `python scripts/train_crop_recognizer_74.py --epochs 12 --batch-size 32` after dataset preparation. Training uses class-balanced sampling and random transforms online on training images only; no synthetic files are written and SHA-256 image IDs remain disjoint across train, validation and test splits. The last run trained on 724 images, validated on 95 and tested on 146: 27.4% best validation accuracy and 23.3% held-out accuracy. Only 44 crop classes have held-out samples; the per-crop report marks the others unevaluated. This model proposes crop names only; the existing disease model remains limited to its 26 trained crops. See `reports/crop_recognition_74_evaluation.json`.
+
 ## Data generation and validation
 
 ```powershell

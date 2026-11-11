@@ -17,5 +17,6 @@ data/synthetic/*.csv
 models/*.joblib
 models/*.pt
 !models/disease_classifier.pt
+!models/crop_recognition_74.pt
 data/plant_disease/*
 !data/plant_disease/README.md

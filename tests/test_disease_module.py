@@ -167,6 +167,22 @@ def test_rare_crop_returns_insufficient_training_instead_of_prediction():
     assert result["diagnosis"] is None and result["predictions"] == []
 
 
+def test_trained_mobile_crop_recognizer_covers_74_dataset_labels():
+    from PIL import Image
+    from backend.crop_recognition import recognize_crop
+
+    metadata, rows = _metadata_and_rows()
+    row, path = _heldout(metadata, rows)
+    recognizer_metadata = json.loads((ROOT / "models" / "crop_recognition_74_metadata.json").read_text(encoding="utf-8"))
+    assert len(recognizer_metadata["classes"]) == 74
+    with Image.open(path) as image:
+        result = recognize_crop(image)
+    assert result["available"] is True
+    assert result["recognizer"] == "digigreen_74_class_mobilenet_v3_small"
+    assert all(item["crop"] in recognizer_metadata["classes"] for item in result["predictions"])
+    assert all(0 <= item["confidence"] <= 1 for item in result["predictions"])
+
+
 def test_disease_api_routes_and_frontend_share_the_new_contract():
     from backend import app as api
 
