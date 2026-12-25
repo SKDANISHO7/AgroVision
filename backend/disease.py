@@ -39,6 +39,8 @@ _image_cache: OrderedDict[str, dict[str, Any]] = OrderedDict()
 _image_cache_lock = threading.RLock()
 _image_inflight: dict[str, threading.Event] = {}
 _image_cache_limit = 64
+_DISEASE_MIN_VALIDATION_POSITIVES = 5
+_DISEASE_MIN_VALIDATION_F1 = 0.20
 
 
 def _paths() -> tuple[Path, Path]:
@@ -400,6 +402,22 @@ def disease_status() -> dict[str, Any]:
         knowledge = knowledge_status()
     except Exception as exc:
         knowledge = {"available": False, "reason": str(exc), "entry_count": 0}
+    crop_recognition = {"available": False, "classes": 0, "test_accuracy": None,
+                        "test_images": 0, "held_out_classes": 0}
+    crop_recognition_path = ROOT / "models" / "crop_recognition_74_metadata.json"
+    if crop_recognition_path.is_file():
+        try:
+            crop_meta = json.loads(crop_recognition_path.read_text(encoding="utf-8"))
+            crop_eval = crop_meta.get("evaluation") or {}
+            crop_recognition = {"available": True, "model": crop_meta.get("model"),
+                                "model_version": crop_meta.get("model_version"),
+                                "classes": len(crop_meta.get("classes", [])),
+                                "test_accuracy": crop_eval.get("accuracy"),
+                                "test_images": crop_eval.get("test_images", 0),
+                                "held_out_classes": sum(item.get("status") == "held_out"
+                                                         for item in crop_eval.get("per_crop", {}).values())}
+        except (OSError, ValueError, TypeError):
+            pass
     return {"domain": "plant_disease", "available": loaded, "ready_for_inference": loaded,
             "description_available": bool(knowledge.get("available") and labels and crops),
             "dependencies": _dependency_status(), "configured": weights_available and metadata_available,
@@ -413,6 +431,7 @@ def disease_status() -> dict[str, Any]:
             "inference_threads": _inference_thread_count(),
             "model_load_seconds": round(_load_seconds, 3) if _load_seconds is not None else None,
             "disease_knowledge": knowledge,
+            "crop_recognition": crop_recognition,
             "evaluation": metadata.get("evaluation"), "split": metadata.get("split"),
             "reason": reason, "last_load_error": _model_error,
             "dataset_provenance": metadata.get("dataset_provenance")}
@@ -465,6 +484,8 @@ def _predict_image_uncached(filename: str | None, content_type: str | None, body
                       if _normalized(item["name"]) == selected_key), 0)
         return base | {"selected_crop": selected_crop, "detected_crop": None,
                        "crop_confidence": None, "disease_model_available": False,
+                       "diagnosis": None, "predictions": [], "candidate_predictions": [],
+                       "result_status": "unsupported_crop",
                        "unique_training_images": count,
                        "message": f"Disease model not sufficiently trained for {selected_crop}.",
                        "reason": "insufficient_training_data"}
@@ -489,8 +510,18 @@ def _predict_image_uncached(filename: str | None, content_type: str | None, body
         crop_disease_map = metadata.get("disease_crop_map") or {}
         compatible = {_normalized(value)
                       for value in crop_disease_map.get(selected_crop, [])}
+        compatible &= {_normalized(name) for name in disease_names}
+        if not compatible:
+            return base | {"selected_crop": selected_crop, "detected_crop": None,
+                           "crop_confidence": None, "disease_model_available": False,
+                           "diagnosis": None, "predictions": [], "candidate_predictions": [],
+                           "result_status": "unsupported_crop_disease_labels",
+                           "message": f"Disease labels are not sufficiently supported for {selected_crop}.",
+                           "reason": "unsupported_crop_disease_labels",
+                           "model_version": metadata.get("model_version")}
         thresholds = metadata.get(
             "disease_thresholds") or [.5] * len(disease_names)
+        validation_details = metadata.get("disease_threshold_validation") or {}
         scored = []
         for index, disease in enumerate(disease_names):
             if compatible and _normalized(disease) not in compatible:
@@ -498,23 +529,46 @@ def _predict_image_uncached(filename: str | None, content_type: str | None, body
             score = float(disease_scores[index])
             cutoff = float(thresholds[index]) if index < len(
                 thresholds) else .5
+            validation = validation_details.get(disease, {})
+            validation_positives = int(validation.get("validation_positive_count", 0))
+            validation_f1 = validation.get("validation_f1")
+            validation_supported = (
+                validation_positives >= _DISEASE_MIN_VALIDATION_POSITIVES
+                and validation_f1 is not None
+                and float(validation_f1) >= _DISEASE_MIN_VALIDATION_F1)
+            score_passed = score >= cutoff
+            accepted_label = score_passed and validation_supported
+            if not score_passed:
+                rejection_reason = "below_existing_validation_selected_threshold"
+            elif not validation_supported:
+                rejection_reason = "insufficient_validation_evidence"
+            else:
+                rejection_reason = None
             scored.append({"class": disease, "confidence": round(score, 6),
-                           "threshold": round(cutoff, 6), "accepted": score >= cutoff,
-                           "score_type": "sigmoid_multilabel_model_score"})
+                           "threshold": round(cutoff, 6), "accepted": accepted_label,
+                           "rejection_reason": rejection_reason,
+                           "validation_positive_count": validation_positives,
+                           "validation_f1": (round(float(validation_f1), 6)
+                                             if validation_f1 is not None else None),
+                           "score_type": "sigmoid_multilabel_model_score",
+                           "score_is_probability": False,
+                           "threshold_source": "existing_validation_selected_per_label_threshold_plus_minimum_validation_evidence"})
         scored.sort(key=lambda item: item["confidence"], reverse=True)
-        alternatives = scored[:3]
+        accepted = [item for item in scored if item["accepted"]]
+        accepted.sort(key=lambda item: item["confidence"], reverse=True)
+        predictions = accepted[:3]
+        candidates = [item for item in scored if not item["accepted"]][:3]
         try:
             from .disease_knowledge import shared_record
-            for item in alternatives:
+            for item in predictions + candidates:
                 item["knowledge"] = shared_record(selected_crop, item["class"],
                                                   {_normalized(name) for name in disease_names})
         except Exception:
             # Inference remains available if the optional annotation registry
             # is missing; status and description APIs report that separately.
             pass
-        accepted = [item for item in scored if item["accepted"]]
         details = metadata.get("disease_annotation_context") or {}
-        selected_details = {item["class"]: details.get(item["class"]) for item in accepted[:3]
+        selected_details = {item["class"]: details.get(item["class"]) for item in predictions
                             if item["class"] in details}
         mismatch_warning = (f"The disease model's crop head detected {detected_crop} ({crop_score:.1%}), while you selected {selected_crop}. Results below are routed using your selected crop."
                             if mismatch else None)
@@ -522,19 +576,28 @@ def _predict_image_uncached(filename: str | None, content_type: str | None, body
             return base | {"available": True, "selected_crop": selected_crop,
                            "detected_crop": detected_crop, "crop_confidence": round(crop_score, 6),
                            "crop_score_type": score_type, "diagnosis": "Unknown / uncertain",
-                           "predictions": alternatives, "reason": "disease_uncertain",
-                           "message": mismatch_warning or "Unable to confidently identify the disease. Please upload a clearer image or consult an agricultural expert.",
+                           "predictions": [], "candidate_predictions": candidates,
+                           "result_status": "uncertain", "reason": "disease_uncertain",
+                           "message": mismatch_warning or "No crop-specific disease label met its existing validation-selected acceptance threshold. This result is uncertain; the displayed candidates are not diagnoses.",
                            "crop_mismatch_warning": mismatch_warning,
                            "disease_model_available": True,
                            "model_version": metadata.get("model_version"),
                            "disease_annotation_context": selected_details,
-                           "uncertainty_note": "Disease scores use per-label validation-selected thresholds; they are not calibrated probabilities."}
-        accepted.sort(key=lambda item: item["confidence"], reverse=True)
+                           "uncertainty_note": "Candidate scores are sigmoid model outputs, not calibrated probabilities. A candidate is not a diagnosis unless it clears its unchanged validation-selected score threshold and has at least 5 validation positives with validation F1 of at least 0.20."}
+        accepted_names = {_normalized(item["class"]) for item in accepted}
+        has_healthy = _normalized("Healthy") in accepted_names
+        has_disease = any(name != _normalized("Healthy") for name in accepted_names)
+        mixed_evidence = has_healthy and has_disease
+        result_status = ("mixed_evidence_uncertain" if mixed_evidence else
+                         "healthy" if has_healthy else "disease_detected")
+        diagnosis = "Unknown / uncertain" if mixed_evidence else predictions[0]["class"]
         return base | {"available": True, "selected_crop": selected_crop,
                        "detected_crop": detected_crop, "crop_confidence": round(crop_score, 6),
                        "crop_score_type": score_type,
-                       "diagnosis": accepted[0]["class"], "predictions": alternatives,
-                       "additional_diagnoses": [item["class"] for item in accepted[1:]],
+                       "diagnosis": diagnosis, "predictions": predictions,
+                       "candidate_predictions": candidates,
+                       "result_status": result_status,
+                       "additional_diagnoses": [item["class"] for item in accepted[3:]],
                        "disease_annotation_context": selected_details,
                        "model_version": metadata.get("model_version"),
                        "evaluation": metadata.get("evaluation"),
@@ -542,7 +605,7 @@ def _predict_image_uncached(filename: str | None, content_type: str | None, body
                        "crop_mismatch_warning": mismatch_warning,
                        "disease_model_available": True,
                        "guidance_note": "Training-set annotation examples are not treatment instructions. Verified treatment and prevention guidance is only shown when separately cited.",
-                       "uncertainty_note": "Scores are model outputs, not calibrated probabilities; unsupported photographs may still receive a high score."}
+                       "uncertainty_note": ("Healthy and disease labels both exceeded their thresholds; treat this as conflicting evidence, not a diagnosis." if mixed_evidence else "Scores are model outputs, not calibrated probabilities; unsupported photographs may still receive a high score.")}
     except Exception as exc:
         return base | {"selected_crop": selected_crop, "message": "Plant image inference failed.",
                        "reason": "inference_failed", "detail": str(exc)}
