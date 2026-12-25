@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: agrovision-demo
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python run.py
+    healthCheckPath: /api/health
+    envVars:
+      - key: AGROVISION_HOST
+        value: 0.0.0.0
+      - key: WEATHER_AUTO_UPDATE
+        value: "false"

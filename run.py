@@ -77,7 +77,9 @@ def main():
             'CREATE TABLE IF NOT EXISTS activity (id INTEGER PRIMARY KEY, action TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP)')
     print('SQLite initialized.', flush=True)
     host = os.environ.get('AGROVISION_HOST', '127.0.0.1')
-    port = int(os.environ.get('AGROVISION_PORT', '8000'))
+    # Managed app hosts (including Render) inject PORT at runtime. Keep the
+    # existing local AGROVISION_PORT override for developers.
+    port = int(os.environ.get('PORT', os.environ.get('AGROVISION_PORT', '8000')))
     print(
         f'AgroVision is ready at http://{host}:{port}  |  API docs: http://{host}:{port}/docs', flush=True)
     import uvicorn
